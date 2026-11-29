@@ -113,13 +113,13 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_3
 
-    const/16 v1, 0x3a98
+    const/16 v1, 0x61a8
 
     .line 294
     :try_start_1
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    const/16 v1, 0x4e20
+    const v1, 0x88b8
 
     .line 295
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V

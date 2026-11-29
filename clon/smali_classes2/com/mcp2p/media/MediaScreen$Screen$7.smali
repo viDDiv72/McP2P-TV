@@ -54,7 +54,7 @@
 
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$7;->f$4:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, v2, v3, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$openMovie$18$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2, v3, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$openMovie$20$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;Ljava/lang/String;)V
 
     return-void
 .end method

@@ -36,7 +36,7 @@
 
     iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$39;->f$1:Ljava/lang/String;
 
-    invoke-virtual {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$render$18$com-mcp2p-tv-HomeScreen$Home(Ljava/lang/String;)V
+    invoke-virtual {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$render$19$com-mcp2p-tv-HomeScreen$Home(Ljava/lang/String;)V
 
     return-void
 .end method

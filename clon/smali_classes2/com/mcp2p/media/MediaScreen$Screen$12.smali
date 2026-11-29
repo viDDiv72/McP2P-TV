@@ -3,34 +3,34 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:Ljava/lang/Runnable;
+.field public final synthetic f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/Runnable;)V
+.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen$12;->f$0:Ljava/lang/Runnable;
+    iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen$12;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
+.method public final run()V
     .locals 0
 
     .line 0
-    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$12;->f$0:Ljava/lang/Runnable;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$12;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    invoke-static {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$askSearch$12(Ljava/lang/Runnable;Landroid/view/View;)V
+    invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$refreshSoon$11$com-mcp2p-media-MediaScreen$Screen()V
 
     return-void
 .end method

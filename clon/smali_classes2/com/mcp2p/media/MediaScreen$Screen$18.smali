@@ -9,19 +9,13 @@
 # instance fields
 .field public final synthetic f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-.field public final synthetic f$1:I
+.field public final synthetic f$1:Landroid/widget/EditText;
 
-.field public final synthetic f$2:Lcom/mcp2p/media/Sources$Stream;
-
-.field public final synthetic f$3:Lcom/mcp2p/media/Catalog$Movie;
-
-.field public final synthetic f$4:Landroid/app/Activity;
-
-.field public final synthetic f$5:Z
+.field public final synthetic f$2:Landroid/app/AlertDialog;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;ILcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;Landroid/app/Activity;Z)V
+.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;Landroid/widget/EditText;Landroid/app/AlertDialog;)V
     .locals 0
 
     .line 0
@@ -29,15 +23,9 @@
 
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    iput p2, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$1:I
+    iput-object p2, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$1:Landroid/widget/EditText;
 
-    iput-object p3, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$2:Lcom/mcp2p/media/Sources$Stream;
-
-    iput-object p4, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$3:Lcom/mcp2p/media/Catalog$Movie;
-
-    iput-object p5, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$4:Landroid/app/Activity;
-
-    iput-boolean p6, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$5:Z
+    iput-object p3, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$2:Landroid/app/AlertDialog;
 
     return-void
 .end method
@@ -45,22 +33,16 @@
 
 # virtual methods
 .method public final run()V
-    .locals 6
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    iget v1, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$1:I
+    iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$1:Landroid/widget/EditText;
 
-    iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$2:Lcom/mcp2p/media/Sources$Stream;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$2:Landroid/app/AlertDialog;
 
-    iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$3:Lcom/mcp2p/media/Catalog$Movie;
-
-    iget-object v4, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$4:Landroid/app/Activity;
-
-    iget-boolean v5, p0, Lcom/mcp2p/media/MediaScreen$Screen$18;->f$5:Z
-
-    invoke-virtual/range {v0 .. v5}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$watch$23$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;Landroid/app/Activity;Z)V
+    invoke-virtual {v0, v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$askSearch$12$com-mcp2p-media-MediaScreen$Screen(Landroid/widget/EditText;Landroid/app/AlertDialog;)V
 
     return-void
 .end method

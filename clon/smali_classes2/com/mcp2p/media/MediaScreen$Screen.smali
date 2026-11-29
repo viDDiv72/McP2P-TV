@@ -185,10 +185,10 @@
 .method constructor <init>(Landroid/app/Activity;)V
     .locals 5
 
-    .line 274
+    .line 322
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 243
+    .line 291
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -199,40 +199,40 @@
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
-    .line 253
+    .line 301
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
 
-    .line 255
+    .line 303
     const-string v0, "popular"
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->kind:Ljava/lang/String;
 
-    .line 258
+    .line 306
     new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->counts:Ljava/util/Map;
 
-    .line 259
+    .line 307
     new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->found:Ljava/util/Map;
 
-    .line 260
+    .line 308
     new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->foundAt:Ljava/util/Map;
 
-    .line 261
+    .line 309
     new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
@@ -243,24 +243,24 @@
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->checking:Ljava/util/Set;
 
-    .line 932
+    .line 989
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->shownStreams:Ljava/util/List;
 
-    .line 934
+    .line 991
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tried:Ljava/util/Set;
 
-    .line 275
+    .line 323
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
-    .line 276
+    .line 324
     invoke-virtual {p1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -273,22 +273,22 @@
 
     iput v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->d:F
 
-    .line 277
+    .line 325
     invoke-static {p1}, Lcom/mcp2p/media/MediaScreen;->trimTorrentCache(Landroid/content/Context;)V
 
-    .line 278
+    .line 326
     invoke-static {p1}, Lcom/mcp2p/dlna/DlnaRenderer;->isTv(Landroid/content/Context;)Z
 
     move-result v1
 
     iput-boolean v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
-    .line 279
+    .line 327
     invoke-static {p1}, Lcom/mcp2p/tv/AppInfo;->lowMemory(Landroid/content/Context;)Z
 
     move-result v2
 
-    .line 280
+    .line 328
     sput-boolean v2, Lcom/mcp2p/media/Sources;->lowMemory:Z
 
     const/4 v3, 0x2
@@ -302,7 +302,7 @@
     :cond_0
     move v4, v3
 
-    .line 282
+    .line 330
     :goto_0
     invoke-static {v4}, Ljava/util/concurrent/Executors;->newFixedThreadPool(I)Ljava/util/concurrent/ExecutorService;
 
@@ -319,7 +319,7 @@
     :cond_1
     const/4 v2, 0x4
 
-    .line 283
+    .line 331
     :goto_1
     invoke-static {v2}, Ljava/util/concurrent/Executors;->newFixedThreadPool(I)Ljava/util/concurrent/ExecutorService;
 
@@ -327,7 +327,7 @@
 
     iput-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->checks:Ljava/util/concurrent/ExecutorService;
 
-    .line 284
+    .line 332
     invoke-virtual {p1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -353,7 +353,7 @@
     :cond_2
     const/16 v2, 0x70
 
-    .line 285
+    .line 333
     :goto_2
     div-int/2addr v0, v2
 
@@ -380,7 +380,7 @@
     :cond_3
     const/high16 v2, 0x41600000    # 14.0f
 
-    .line 286
+    .line 334
     :goto_3
     invoke-virtual {p0, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
@@ -402,7 +402,7 @@
 
     move-result v1
 
-    .line 287
+    .line 335
     invoke-virtual {p1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -425,21 +425,21 @@
 
     iput p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->colW:I
 
-    .line 288
+    .line 336
     new-instance p1, Lcom/mcp2p/media/MediaScreen$MovieAdapter;
 
     invoke-direct {p1, p0}, Lcom/mcp2p/media/MediaScreen$MovieAdapter;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movieAdapter:Lcom/mcp2p/media/MediaScreen$MovieAdapter;
 
-    .line 289
+    .line 337
     new-instance p1, Lcom/mcp2p/media/MediaScreen$SourceAdapter;
 
     invoke-direct {p1, p0}, Lcom/mcp2p/media/MediaScreen$SourceAdapter;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->sourceAdapter:Lcom/mcp2p/media/MediaScreen$SourceAdapter;
 
-    .line 290
+    .line 338
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->makeCatalog()V
 
     return-void
@@ -448,7 +448,7 @@
 .method static exec(Ljava/util/concurrent/ExecutorService;Ljava/lang/Runnable;)V
     .locals 0
 
-    .line 300
+    .line 348
     :try_start_0
     invoke-interface {p0, p1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
     :try_end_0
@@ -458,7 +458,7 @@
     return-void
 .end method
 
-.method static synthetic lambda$askSearch$11(Ljava/lang/Runnable;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
+.method static synthetic lambda$askSearch$13(Ljava/lang/Runnable;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
     .locals 0
 
     const/4 p1, 0x3
@@ -476,7 +476,7 @@
 
     return p0
 
-    .line 568
+    .line 625
     :cond_1
     :goto_0
     invoke-interface {p0}, Ljava/lang/Runnable;->run()V
@@ -486,28 +486,28 @@
     return p0
 .end method
 
-.method static synthetic lambda$askSearch$12(Ljava/lang/Runnable;Landroid/view/View;)V
+.method static synthetic lambda$askSearch$14(Ljava/lang/Runnable;Landroid/view/View;)V
     .locals 0
 
-    .line 573
+    .line 630
     invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method
 
-.method static synthetic lambda$askSearch$13(Landroid/app/AlertDialog;Ljava/lang/Runnable;Landroid/content/DialogInterface;)V
+.method static synthetic lambda$askSearch$15(Landroid/app/AlertDialog;Ljava/lang/Runnable;Landroid/content/DialogInterface;)V
     .locals 0
 
     const/4 p2, -0x1
 
-    .line 573
+    .line 630
     invoke-virtual {p0, p2}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
 
     move-result-object p0
 
-    new-instance p2, Lcom/mcp2p/media/MediaScreen$Screen$12;
+    new-instance p2, Lcom/mcp2p/media/MediaScreen$Screen$17;
 
-    invoke-direct {p2, p1}, Lcom/mcp2p/media/MediaScreen$Screen$12;-><init>(Ljava/lang/Runnable;)V
+    invoke-direct {p2, p1}, Lcom/mcp2p/media/MediaScreen$Screen$17;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {p0, p2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -517,7 +517,7 @@
 .method static poster(Lcom/mcp2p/media/Catalog$Movie;)Ljava/lang/String;
     .locals 2
 
-    .line 1060
+    .line 1117
     iget-object v0, p0, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
 
     if-eqz v0, :cond_0
@@ -536,7 +536,7 @@
 
     return-object p0
 
-    .line 1061
+    .line 1118
     :cond_0
     iget-object v0, p0, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
 
@@ -569,7 +569,7 @@
 .method addMovie(Lcom/mcp2p/media/Catalog$Movie;)V
     .locals 5
 
-    .line 509
+    .line 566
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -599,7 +599,7 @@
 
     goto :goto_0
 
-    .line 510
+    .line 567
     :cond_1
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
 
@@ -607,31 +607,31 @@
 
     move-result v0
 
-    .line 511
+    .line 568
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
 
     invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 512
+    .line 569
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->status:Landroid/widget/TextView;
 
     const-string v1, ""
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 513
+    .line 570
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movieAdapter:Lcom/mcp2p/media/MediaScreen$MovieAdapter;
 
     invoke-virtual {p1}, Lcom/mcp2p/media/MediaScreen$MovieAdapter;->notifyDataSetChanged()V
 
     if-eqz v0, :cond_2
 
-    .line 514
+    .line 571
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
-    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$17;
+    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$16;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/media/MediaScreen$Screen$17;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+    invoke-direct {v0, p0}, Lcom/mcp2p/media/MediaScreen$Screen$16;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
     invoke-virtual {p1, v0}, Landroid/widget/GridView;->post(Ljava/lang/Runnable;)Z
 
@@ -643,7 +643,7 @@
 .method askSearch()V
     .locals 4
 
-    .line 550
+    .line 607
     new-instance v0, Landroid/widget/EditText;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -652,27 +652,27 @@
 
     const/4 v1, 0x1
 
-    .line 551
+    .line 608
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 552
+    .line 609
     const-string v1, "T\u00edtulo de la pel\u00edcula"
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
     const/4 v1, 0x3
 
-    .line 553
+    .line 610
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setImeOptions(I)V
 
-    .line 554
+    .line 611
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->query:Ljava/lang/String;
 
     if-eqz v1, :cond_0
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 555
+    .line 612
     :cond_0
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
@@ -684,7 +684,7 @@
 
     const-string v2, "Buscar pel\u00edcula"
 
-    .line 556
+    .line 613
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
@@ -701,7 +701,7 @@
 
     const/4 v3, 0x0
 
-    .line 557
+    .line 614
     invoke-virtual {v1, v2, v3}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
@@ -716,26 +716,26 @@
 
     move-result-object v1
 
-    .line 558
-    new-instance v2, Lcom/mcp2p/media/MediaScreen$Screen$19;
+    .line 615
+    new-instance v2, Lcom/mcp2p/media/MediaScreen$Screen$18;
 
-    invoke-direct {v2, p0, v0, v1}, Lcom/mcp2p/media/MediaScreen$Screen$19;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;Landroid/widget/EditText;Landroid/app/AlertDialog;)V
+    invoke-direct {v2, p0, v0, v1}, Lcom/mcp2p/media/MediaScreen$Screen$18;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;Landroid/widget/EditText;Landroid/app/AlertDialog;)V
 
-    .line 566
-    new-instance p0, Lcom/mcp2p/media/MediaScreen$Screen$20;
+    .line 623
+    new-instance p0, Lcom/mcp2p/media/MediaScreen$Screen$19;
 
-    invoke-direct {p0, v2}, Lcom/mcp2p/media/MediaScreen$Screen$20;-><init>(Ljava/lang/Runnable;)V
+    invoke-direct {p0, v2}, Lcom/mcp2p/media/MediaScreen$Screen$19;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, p0}, Landroid/widget/EditText;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V
 
-    .line 573
-    new-instance p0, Lcom/mcp2p/media/MediaScreen$Screen$21;
+    .line 630
+    new-instance p0, Lcom/mcp2p/media/MediaScreen$Screen$20;
 
-    invoke-direct {p0, v1, v2}, Lcom/mcp2p/media/MediaScreen$Screen$21;-><init>(Landroid/app/AlertDialog;Ljava/lang/Runnable;)V
+    invoke-direct {p0, v1, v2}, Lcom/mcp2p/media/MediaScreen$Screen$20;-><init>(Landroid/app/AlertDialog;Ljava/lang/Runnable;)V
 
     invoke-virtual {v1, p0}, Landroid/app/AlertDialog;->setOnShowListener(Landroid/content/DialogInterface$OnShowListener;)V
 
-    .line 574
+    .line 631
     invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
     return-void
@@ -744,7 +744,7 @@
 .method askSources()V
     .locals 7
 
-    .line 579
+    .line 636
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     const-string v1, "mcp2p_media"
@@ -755,7 +755,7 @@
 
     move-result-object v0
 
-    .line 580
+    .line 637
     new-instance v1, Landroid/widget/LinearLayout;
 
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -764,12 +764,12 @@
 
     const/4 v3, 0x1
 
-    .line 581
+    .line 638
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     const/high16 v3, 0x41b00000    # 22.0f
 
-    .line 582
+    .line 639
     invoke-virtual {p0, v3}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v4
@@ -790,17 +790,17 @@
 
     const v4, -0x726d56
 
-    .line 583
+    .line 640
     const-string v5, "Pega la URL que genera la p\u00e1gina de configuraci\u00f3n de cada addon (config.peerflix.mov y torrentio.strem.fun). D\u00e9jala vac\u00eda para usar la predeterminada. Solo se muestran fuentes en castellano."
 
     invoke-virtual {p0, v5, v3, v4, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
-    .line 586
+    .line 643
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 587
+    .line 644
     const-string v2, "peerflix_url"
 
     const-string v3, ""
@@ -815,7 +815,7 @@
 
     move-result-object v2
 
-    .line 588
+    .line 645
     const-string v4, "torrentio_url"
 
     invoke-interface {v0, v4, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -828,13 +828,13 @@
 
     move-result-object v3
 
-    .line 589
+    .line 646
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 590
+    .line 647
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 591
+    .line 648
     new-instance v4, Landroid/app/AlertDialog$Builder;
 
     iget-object v5, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -845,7 +845,7 @@
 
     const-string v5, "Fuentes de la Mediateca"
 
-    .line 592
+    .line 649
     invoke-virtual {v4, v5}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v4
@@ -858,34 +858,34 @@
 
     const/4 v5, 0x0
 
-    .line 593
+    .line 650
     invoke-virtual {v1, v4, v5}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    new-instance v4, Lcom/mcp2p/media/MediaScreen$Screen$5;
+    new-instance v4, Lcom/mcp2p/media/MediaScreen$Screen$9;
 
-    invoke-direct {v4, p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen$5;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;Landroid/content/SharedPreferences;)V
+    invoke-direct {v4, p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen$9;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;Landroid/content/SharedPreferences;)V
 
-    .line 594
+    .line 651
     const-string v5, "Restablecer"
 
     invoke-virtual {v1, v5, v4}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    new-instance v4, Lcom/mcp2p/media/MediaScreen$Screen$6;
+    new-instance v4, Lcom/mcp2p/media/MediaScreen$Screen$10;
 
-    invoke-direct {v4, p0, v0, v2, v3}, Lcom/mcp2p/media/MediaScreen$Screen$6;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;Landroid/content/SharedPreferences;Landroid/widget/EditText;Landroid/widget/EditText;)V
+    invoke-direct {v4, p0, v0, v2, v3}, Lcom/mcp2p/media/MediaScreen$Screen$10;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;Landroid/content/SharedPreferences;Landroid/widget/EditText;Landroid/widget/EditText;)V
 
-    .line 595
+    .line 652
     const-string p0, "Guardar"
 
     invoke-virtual {v1, p0, v4}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    .line 596
+    .line 653
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
@@ -894,7 +894,7 @@
 .method buildCatalog()V
     .locals 14
 
-    .line 340
+    .line 388
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -905,10 +905,10 @@
 
     const/4 v1, 0x1
 
-    .line 341
+    .line 389
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 342
+    .line 390
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->catalogView:Landroid/widget/LinearLayout;
 
     iget-boolean v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
@@ -969,7 +969,7 @@
 
     invoke-virtual {v0, v2, v5, v3, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 344
+    .line 392
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -978,10 +978,10 @@
 
     const/16 v2, 0x10
 
-    .line 345
+    .line 393
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 346
+    .line 394
     sget-boolean v2, Lcom/mcp2p/media/MediaScreen;->TELEGRAM:Z
 
     if-eqz v2, :cond_3
@@ -1012,7 +1012,7 @@
 
     move-result-object v2
 
-    .line 347
+    .line 395
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, -0x2
@@ -1023,7 +1023,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 348
+    .line 396
     iget-boolean v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v2, :cond_5
@@ -1036,9 +1036,9 @@
     const-string v2, "\u2315"
 
     :goto_5
-    new-instance v3, Lcom/mcp2p/media/MediaScreen$Screen$1;
+    new-instance v3, Lcom/mcp2p/media/MediaScreen$Screen$3;
 
-    invoke-direct {v3, p0}, Lcom/mcp2p/media/MediaScreen$Screen$1;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+    invoke-direct {v3, p0}, Lcom/mcp2p/media/MediaScreen$Screen$3;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
     invoke-virtual {p0, v2, v3}, Lcom/mcp2p/media/MediaScreen$Screen;->pill(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
@@ -1046,22 +1046,22 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 349
+    .line 397
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->catalogView:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 351
+    .line 399
     new-instance v0, Landroid/widget/HorizontalScrollView;
 
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {v0, v2}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 352
+    .line 400
     invoke-virtual {v0, v8}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
 
-    .line 353
+    .line 401
     new-instance v2, Landroid/widget/LinearLayout;
 
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -1070,7 +1070,7 @@
 
     iput-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tabsRow:Landroid/widget/LinearLayout;
 
-    .line 354
+    .line 402
     sget-object v2, Lcom/mcp2p/media/MediaScreen;->TABS:[[Ljava/lang/String;
 
     array-length v3, v2
@@ -1082,23 +1082,23 @@
 
     aget-object v11, v2, v10
 
-    .line 355
+    .line 403
     aget-object v12, v11, v1
 
-    new-instance v13, Lcom/mcp2p/media/MediaScreen$Screen$2;
+    new-instance v13, Lcom/mcp2p/media/MediaScreen$Screen$4;
 
-    invoke-direct {v13, p0, v11}, Lcom/mcp2p/media/MediaScreen$Screen$2;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;[Ljava/lang/String;)V
+    invoke-direct {v13, p0, v11}, Lcom/mcp2p/media/MediaScreen$Screen$4;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;[Ljava/lang/String;)V
 
     invoke-virtual {p0, v12, v13}, Lcom/mcp2p/media/MediaScreen$Screen;->chip(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
     move-result-object v12
 
-    .line 356
+    .line 404
     aget-object v11, v11, v8
 
     invoke-virtual {v12, v11}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
-    .line 357
+    .line 405
     iget-object v11, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tabsRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v11, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
@@ -1107,13 +1107,13 @@
 
     goto :goto_6
 
-    .line 359
+    .line 407
     :cond_6
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tabsRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v2}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;)V
 
-    .line 360
+    .line 408
     sget-boolean v2, Lcom/mcp2p/media/MediaScreen;->TELEGRAM:Z
 
     if-eqz v2, :cond_7
@@ -1122,7 +1122,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/HorizontalScrollView;->setVisibility(I)V
 
-    .line 361
+    .line 409
     :cond_7
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -1130,7 +1130,7 @@
 
     invoke-direct {v2, v3, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 362
+    .line 410
     iget-boolean v5, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v5, :cond_8
@@ -1147,7 +1147,7 @@
 
     iput v5, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 363
+    .line 411
     iget-object v5, p0, Lcom/mcp2p/media/MediaScreen$Screen;->catalogView:Landroid/widget/LinearLayout;
 
     invoke-virtual {v5, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
@@ -1156,7 +1156,7 @@
 
     const v2, -0x726d56
 
-    .line 365
+    .line 413
     const-string v5, ""
 
     invoke-virtual {p0, v5, v0, v2, v8}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
@@ -1167,7 +1167,7 @@
 
     const/high16 v2, 0x40000000    # 2.0f
 
-    .line 366
+    .line 414
     invoke-virtual {p0, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v2
@@ -1186,14 +1186,14 @@
 
     invoke-virtual {v0, v2, v5, v8, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 367
+    .line 415
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->catalogView:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->status:Landroid/widget/TextView;
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 369
+    .line 417
     new-instance v0, Landroid/widget/GridView;
 
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -1202,12 +1202,12 @@
 
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
-    .line 370
+    .line 418
     iget v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cols:I
 
     invoke-virtual {v0, v2}, Landroid/widget/GridView;->setNumColumns(I)V
 
-    .line 371
+    .line 419
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     iget-boolean v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
@@ -1228,7 +1228,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/GridView;->setHorizontalSpacing(I)V
 
-    .line 372
+    .line 420
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     iget-boolean v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
@@ -1244,14 +1244,14 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/GridView;->setVerticalSpacing(I)V
 
-    .line 373
+    .line 421
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     const/4 v2, 0x2
 
     invoke-virtual {v0, v2}, Landroid/widget/GridView;->setStretchMode(I)V
 
-    .line 374
+    .line 422
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     const/16 v2, 0xc
@@ -1262,17 +1262,17 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/GridView;->setSelector(Landroid/graphics/drawable/Drawable;)V
 
-    .line 375
+    .line 423
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     invoke-virtual {v0, v1}, Landroid/widget/GridView;->setDrawSelectorOnTop(Z)V
 
-    .line 376
+    .line 424
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     invoke-virtual {v0, v8}, Landroid/widget/GridView;->setClipToPadding(Z)V
 
-    .line 377
+    .line 425
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     const/high16 v1, 0x40c00000    # 6.0f
@@ -1287,28 +1287,28 @@
 
     invoke-virtual {v0, v8, v1, v8, v2}, Landroid/widget/GridView;->setPadding(IIII)V
 
-    .line 378
+    .line 426
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     invoke-virtual {v0, v8}, Landroid/widget/GridView;->setVerticalScrollBarEnabled(Z)V
 
-    .line 379
+    .line 427
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movieAdapter:Lcom/mcp2p/media/MediaScreen$MovieAdapter;
 
     invoke-virtual {v0, v1}, Landroid/widget/GridView;->setAdapter(Landroid/widget/ListAdapter;)V
 
-    .line 380
+    .line 428
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
-    new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$3;
+    new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$5;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen$3;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen$5;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/GridView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
 
-    .line 383
+    .line 431
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     new-instance v1, Lcom/mcp2p/media/MediaScreen$MoreOnScroll;
@@ -1317,7 +1317,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/GridView;->setOnScrollListener(Landroid/widget/AbsListView$OnScrollListener;)V
 
-    .line 384
+    .line 432
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->catalogView:Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
@@ -1328,7 +1328,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 385
+    .line 433
     iget-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v0, :cond_b
@@ -1356,7 +1356,7 @@
 .method buildDetail()V
     .locals 7
 
-    .line 630
+    .line 687
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -1367,10 +1367,10 @@
 
     const/4 v1, 0x1
 
-    .line 631
+    .line 688
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 632
+    .line 689
     new-instance v0, Landroid/widget/ListView;
 
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -1381,10 +1381,10 @@
 
     const/4 v2, 0x0
 
-    .line 633
+    .line 690
     invoke-virtual {v0, v2}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
 
-    .line 634
+    .line 691
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     iget-boolean v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
@@ -1405,12 +1405,12 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/ListView;->setDividerHeight(I)V
 
-    .line 635
+    .line 692
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setItemsCanFocus(Z)V
 
-    .line 636
+    .line 693
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
@@ -1419,14 +1419,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setSelector(Landroid/graphics/drawable/Drawable;)V
 
-    .line 637
+    .line 694
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setClipToPadding(Z)V
 
-    .line 638
+    .line 695
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     iget-boolean v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
@@ -1471,12 +1471,12 @@
 
     invoke-virtual {v0, v3, v1, v4, v5}, Landroid/widget/ListView;->setPadding(IIII)V
 
-    .line 639
+    .line 696
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setVerticalScrollBarEnabled(Z)V
 
-    .line 640
+    .line 697
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->buildHero()Landroid/view/View;
@@ -1485,14 +1485,14 @@
 
     invoke-virtual {v0, v3, v2, v1}, Landroid/widget/ListView;->addHeaderView(Landroid/view/View;Ljava/lang/Object;Z)V
 
-    .line 641
+    .line 698
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->sourceAdapter:Lcom/mcp2p/media/MediaScreen$SourceAdapter;
 
     invoke-virtual {v0, v2}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
 
-    .line 642
+    .line 699
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailView:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
@@ -1507,7 +1507,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 643
+    .line 700
     iget-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v0, :cond_3
@@ -1537,7 +1537,7 @@
 
     move-object/from16 v0, p0
 
-    .line 647
+    .line 704
     new-instance v1, Landroid/widget/LinearLayout;
 
     iget-object v2, v0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -1546,10 +1546,10 @@
 
     const/4 v2, 0x1
 
-    .line 648
+    .line 705
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 649
+    .line 706
     iget-boolean v3, v0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     const/high16 v4, 0x41600000    # 14.0f
@@ -1568,14 +1568,14 @@
 
     move-result v3
 
-    .line 651
+    .line 708
     new-instance v5, Landroid/widget/FrameLayout;
 
     iget-object v6, v0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {v5, v6}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 652
+    .line 709
     new-instance v6, Landroid/widget/ImageView;
 
     iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -1584,12 +1584,12 @@
 
     iput-object v6, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroBg:Landroid/widget/ImageView;
 
-    .line 653
+    .line 710
     sget-object v7, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v6, v7}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 654
+    .line 711
     iget-object v6, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroBg:Landroid/widget/ImageView;
 
     new-instance v7, Landroid/widget/FrameLayout$LayoutParams;
@@ -1600,19 +1600,19 @@
 
     invoke-virtual {v5, v6, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 655
+    .line 712
     new-instance v6, Landroid/view/View;
 
     iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {v6, v7}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 656
+    .line 713
     new-instance v7, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v9, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
 
-    .line 657
+    .line 714
     iget-boolean v10, v0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v10, :cond_1
@@ -1635,24 +1635,24 @@
 
     invoke-direct {v7, v9, v10}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 656
+    .line 713
     invoke-virtual {v6, v7}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 658
+    .line 715
     new-instance v7, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v7, v8, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v5, v6, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 659
+    .line 716
     new-instance v6, Landroid/view/View;
 
     iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {v6, v7}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 660
+    .line 717
     new-instance v7, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v9, Landroid/graphics/drawable/GradientDrawable$Orientation;->BOTTOM_TOP:Landroid/graphics/drawable/GradientDrawable$Orientation;
@@ -1667,21 +1667,21 @@
 
     invoke-virtual {v6, v7}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 662
+    .line 719
     new-instance v7, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v7, v8, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v5, v6, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 664
+    .line 721
     new-instance v6, Landroid/widget/LinearLayout;
 
     iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {v6, v7}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 665
+    .line 722
     invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v7
@@ -1712,7 +1712,7 @@
 
     invoke-virtual {v6, v7, v9, v3, v11}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 666
+    .line 723
     new-instance v3, Landroid/widget/ImageView;
 
     iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -1721,17 +1721,17 @@
 
     iput-object v3, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroPoster:Landroid/widget/ImageView;
 
-    .line 667
+    .line 724
     sget-object v7, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v3, v7}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 668
+    .line 725
     iget-boolean v3, v0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v3, :cond_3
 
-    .line 669
+    .line 726
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v7, 0x43160000    # 150.0f
@@ -1748,26 +1748,26 @@
 
     invoke-direct {v3, v7, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 670
+    .line 727
     invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v7
 
     iput v7, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 671
+    .line 728
     invoke-virtual {v0, v10}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v7
 
     iput v7, v3, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 672
+    .line 729
     iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroPoster:Landroid/widget/ImageView;
 
     invoke-virtual {v6, v7, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 674
+    .line 731
     :cond_3
     new-instance v3, Landroid/widget/LinearLayout;
 
@@ -1775,99 +1775,104 @@
 
     invoke-direct {v3, v7}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 675
+    .line 732
     invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 676
+    .line 733
     const-string v7, "\u2039  Mediateca"
 
     const v9, -0x726d56
 
-    const/4 v11, 0x0
+    const/4 v10, 0x0
 
-    invoke-virtual {v0, v7, v4, v9, v11}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v0, v7, v4, v9, v10}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v7
 
-    .line 677
+    .line 734
     invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
-    move-result v12
+    move-result v11
 
-    const/high16 v13, 0x40c00000    # 6.0f
+    const/high16 v12, 0x40c00000    # 6.0f
 
-    invoke-virtual {v0, v13}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
-
-    move-result v14
-
-    invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
-
-    move-result v15
-
-    invoke-virtual {v0, v13}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
+    invoke-virtual {v0, v12}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v13
 
-    invoke-virtual {v7, v12, v14, v15, v13}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
-    .line 678
+    move-result v14
+
+    invoke-virtual {v0, v12}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
+
+    move-result v12
+
+    invoke-virtual {v7, v11, v13, v14, v12}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 735
     invoke-virtual {v7, v2}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    .line 679
+    .line 736
     invoke-virtual {v7, v2}, Landroid/widget/TextView;->setClickable(Z)V
 
-    const v12, -0xe4e1cf
+    const v11, -0xe4e1cf
 
-    const/16 v13, 0xa
+    const/16 v12, 0xa
 
-    .line 680
-    invoke-virtual {v0, v11, v12, v13}, Lcom/mcp2p/media/MediaScreen$Screen;->states(III)Landroid/graphics/drawable/StateListDrawable;
+    .line 737
+    invoke-virtual {v0, v10, v11, v12}, Lcom/mcp2p/media/MediaScreen$Screen;->states(III)Landroid/graphics/drawable/StateListDrawable;
 
-    move-result-object v12
+    move-result-object v11
 
-    invoke-virtual {v7, v12}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v7, v11}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 681
-    new-instance v12, Lcom/mcp2p/media/MediaScreen$Screen$14;
+    .line 738
+    new-instance v11, Lcom/mcp2p/media/MediaScreen$Screen$13;
 
-    invoke-direct {v12, v0}, Lcom/mcp2p/media/MediaScreen$Screen$14;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+    invoke-direct {v11, v0}, Lcom/mcp2p/media/MediaScreen$Screen$13;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
-    invoke-virtual {v7, v12}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v7, v11}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 682
+    .line 739
     invoke-static {v7}, Lcom/mcp2p/tv/TvFocus;->markOwnStyle(Landroid/view/View;)V
 
-    .line 683
+    .line 740
     iput-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->backBtn:Landroid/widget/TextView;
 
-    .line 684
-    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
+    .line 741
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v13, -0x2
+    const/4 v12, -0x2
 
-    invoke-direct {v12, v13, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v11, v12, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v3, v7, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v7, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 685
+    .line 742
     iget-boolean v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v7, :cond_4
 
-    const/high16 v10, 0x41e00000    # 28.0f
+    const/high16 v7, 0x41d00000    # 26.0f
+
+    goto :goto_3
 
     :cond_4
-    const-string v7, ""
+    const/high16 v7, 0x41a00000    # 20.0f
 
-    const v12, -0x110f08
+    :goto_3
+    const-string v11, ""
 
-    invoke-virtual {v0, v7, v10, v12, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    const v13, -0x110f08
 
-    move-result-object v10
+    invoke-virtual {v0, v11, v7, v13, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
-    iput-object v10, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroTitle:Landroid/widget/TextView;
+    move-result-object v7
 
-    .line 686
+    iput-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroTitle:Landroid/widget/TextView;
+
+    .line 743
     invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v14
@@ -1878,12 +1883,12 @@
 
     const/high16 v15, 0x41000000    # 8.0f
 
-    goto :goto_3
+    goto :goto_4
 
     :cond_5
     const/high16 v15, 0x42700000    # 60.0f
 
-    :goto_3
+    :goto_4
     invoke-virtual {v0, v15}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v15
@@ -1892,65 +1897,65 @@
 
     invoke-virtual {v0, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
-    move-result v12
+    move-result v13
 
-    invoke-virtual {v10, v14, v15, v11, v12}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v7, v14, v15, v10, v13}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 687
-    iget-object v10, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroTitle:Landroid/widget/TextView;
+    .line 744
+    iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroTitle:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const/high16 v10, 0x41580000    # 13.5f
+    const/high16 v7, 0x41580000    # 13.5f
 
-    .line 688
-    invoke-virtual {v0, v7, v10, v9, v11}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    .line 745
+    invoke-virtual {v0, v11, v7, v9, v10}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
-    move-result-object v12
+    move-result-object v13
 
-    iput-object v12, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroMeta:Landroid/widget/TextView;
+    iput-object v13, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroMeta:Landroid/widget/TextView;
 
-    .line 689
+    .line 746
     invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v14
 
-    invoke-virtual {v12, v14, v11, v11, v11}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v13, v14, v10, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 690
-    iget-object v12, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroMeta:Landroid/widget/TextView;
+    .line 747
+    iget-object v13, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroMeta:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 691
-    invoke-virtual {v0, v7, v10, v9, v11}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    .line 748
+    invoke-virtual {v0, v11, v7, v9, v10}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
-    move-result-object v9
+    move-result-object v7
 
-    iput-object v9, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
+    iput-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
 
-    const/4 v10, 0x3
+    const/4 v9, 0x3
 
-    .line 692
-    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setMaxLines(I)V
+    .line 749
+    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 693
-    iget-object v9, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
+    .line 750
+    iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
 
-    sget-object v10, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    sget-object v9, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 694
-    iget-object v9, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
+    .line 751
+    iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
 
     invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
-    move-result v10
+    move-result v9
 
-    const/high16 v12, 0x41200000    # 10.0f
+    const/high16 v13, 0x41200000    # 10.0f
 
-    invoke-virtual {v0, v12}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
+    invoke-virtual {v0, v13}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v14
 
@@ -1960,90 +1965,90 @@
 
     const/high16 v15, 0x42f00000    # 120.0f
 
-    goto :goto_4
+    goto :goto_5
 
     :cond_6
     const/4 v15, 0x0
 
-    :goto_4
+    :goto_5
     invoke-virtual {v0, v15}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v15
 
-    invoke-virtual {v9, v10, v14, v15, v11}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v7, v9, v14, v15, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 695
-    iget-object v9, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
+    .line 752
+    iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
 
-    const/high16 v10, 0x40000000    # 2.0f
+    const/high16 v9, 0x40000000    # 2.0f
 
-    invoke-virtual {v0, v10}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
+    invoke-virtual {v0, v9}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
-    move-result v10
+    move-result v9
 
-    int-to-float v10, v10
+    int-to-float v9, v9
 
     const/high16 v14, 0x3f800000    # 1.0f
 
-    invoke-virtual {v9, v10, v14}, Landroid/widget/TextView;->setLineSpacing(FF)V
+    invoke-virtual {v7, v9, v14}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 696
-    iget-object v9, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
+    .line 753
+    iget-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 697
-    new-instance v9, Lcom/mcp2p/media/MediaScreen$Screen$15;
+    .line 754
+    new-instance v7, Lcom/mcp2p/media/MediaScreen$Screen$14;
 
-    invoke-direct {v9, v0}, Lcom/mcp2p/media/MediaScreen$Screen$15;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+    invoke-direct {v7, v0}, Lcom/mcp2p/media/MediaScreen$Screen$14;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
-    const-string v10, "\u2606 A\u00f1adir a favoritas"
+    const-string v9, "\u2606 A\u00f1adir a favoritas"
 
-    invoke-virtual {v0, v10, v9}, Lcom/mcp2p/media/MediaScreen$Screen;->chip(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    invoke-virtual {v0, v9, v7}, Lcom/mcp2p/media/MediaScreen$Screen;->chip(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
-    move-result-object v9
+    move-result-object v7
 
-    iput-object v9, v0, Lcom/mcp2p/media/MediaScreen$Screen;->favBtn:Landroid/widget/TextView;
+    iput-object v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->favBtn:Landroid/widget/TextView;
 
-    .line 703
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    .line 760
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v9, v13, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v7, v12, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 704
+    .line 761
     invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v4
 
-    iput v4, v9, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v4, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 705
-    invoke-virtual {v0, v12}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
+    .line 762
+    invoke-virtual {v0, v13}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v4
 
-    iput v4, v9, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v4, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 706
+    .line 763
     iget-object v4, v0, Lcom/mcp2p/media/MediaScreen$Screen;->favBtn:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v4, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 707
+    .line 764
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v4, v11, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v4, v10, v12, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v6, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 708
+    .line 765
     new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v3, v8, v13}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v8, v12}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v5, v6, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 709
+    .line 766
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     iget-boolean v4, v0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
@@ -2052,12 +2057,12 @@
 
     const/high16 v4, 0x43960000    # 300.0f
 
-    goto :goto_5
+    goto :goto_6
 
     :cond_7
     const/high16 v4, 0x438c0000    # 280.0f
 
-    :goto_5
+    :goto_6
     invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v4
@@ -2066,25 +2071,25 @@
 
     invoke-virtual {v1, v5, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 711
+    .line 768
     new-instance v3, Landroid/widget/LinearLayout;
 
     iget-object v4, v0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {v3, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 712
+    .line 769
     invoke-virtual {v0, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v2
 
-    invoke-virtual {v0, v12}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
+    invoke-virtual {v0, v13}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v4
 
-    invoke-virtual {v3, v11, v2, v11, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v3, v10, v2, v10, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 713
+    .line 770
     new-instance v2, Landroid/widget/LinearLayout;
 
     iget-object v4, v0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -2093,19 +2098,19 @@
 
     const/16 v4, 0x50
 
-    .line 714
+    .line 771
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 715
+    .line 772
     const-string v4, "Mejores fuentes en castellano"
 
     const/high16 v5, 0x41800000    # 16.0f
 
     const v6, -0x110f08
 
-    const/4 v8, 0x1
+    const/4 v7, 0x1
 
-    invoke-virtual {v0, v4, v5, v6, v8}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v0, v4, v5, v6, v7}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v4
 
@@ -2115,8 +2120,8 @@
 
     const v5, -0xa29d86
 
-    .line 716
-    invoke-virtual {v0, v7, v4, v5, v11}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    .line 773
+    invoke-virtual {v0, v11, v4, v5, v10}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v4
 
@@ -2124,7 +2129,7 @@
 
     const/high16 v5, 0x41000000    # 8.0f
 
-    .line 717
+    .line 774
     invoke-virtual {v0, v5}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v5
@@ -2133,21 +2138,21 @@
 
     move-result v6
 
-    invoke-virtual {v4, v5, v11, v11, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v4, v5, v10, v10, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 718
+    .line 775
     iget-object v0, v0, Lcom/mcp2p/media/MediaScreen$Screen;->srcCount:Landroid/widget/TextView;
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 719
+    .line 776
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v0, v11, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v0, v10, v12, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v3, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 720
+    .line 777
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     return-object v1
@@ -2156,7 +2161,7 @@
 .method cachedCount(J)Ljava/lang/Integer;
     .locals 6
 
-    .line 522
+    .line 579
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     const-string v0, "mcp2p_media"
@@ -2189,7 +2194,7 @@
 
     return-object p2
 
-    .line 525
+    .line 582
     :cond_0
     :try_start_0
     const-string p1, ":"
@@ -2198,7 +2203,7 @@
 
     move-result-object p0
 
-    .line 526
+    .line 583
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
@@ -2221,7 +2226,7 @@
 
     return-object p2
 
-    .line 527
+    .line 584
     :cond_1
     aget-object p0, p0, v1
 
@@ -2250,14 +2255,14 @@
 
     const/4 v2, 0x0
 
-    .line 1087
+    .line 1144
     invoke-virtual {p0, p1, v0, v1, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object p1
 
     const/high16 v0, 0x41700000    # 15.0f
 
-    .line 1088
+    .line 1145
     invoke-virtual {p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v1
@@ -2280,36 +2285,36 @@
 
     const/4 v0, 0x1
 
-    .line 1089
+    .line 1146
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    .line 1090
+    .line 1147
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 1091
+    .line 1148
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1092
+    .line 1149
     invoke-static {p1}, Lcom/mcp2p/tv/TvFocus;->markOwnStyle(Landroid/view/View;)V
 
-    .line 1093
+    .line 1150
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v0, -0x2
 
     invoke-direct {p2, v0, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1094
+    .line 1151
     invoke-virtual {p0, v3}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v0
 
     iput v0, p2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 1095
+    .line 1152
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1096
+    .line 1153
     invoke-virtual {p0, p1, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->styleChip(Landroid/widget/TextView;Z)V
 
     return-object p1
@@ -2318,7 +2323,7 @@
 .method clearCountCache()V
     .locals 3
 
-    .line 611
+    .line 668
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     const-string v0, "mcp2p_media"
@@ -2329,12 +2334,12 @@
 
     move-result-object p0
 
-    .line 612
+    .line 669
     invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
-    .line 613
+    .line 670
     invoke-interface {p0}, Landroid/content/SharedPreferences;->getAll()Ljava/util/Map;
 
     move-result-object p0
@@ -2373,7 +2378,7 @@
 
     goto :goto_0
 
-    .line 614
+    .line 671
     :cond_1
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
@@ -2383,28 +2388,28 @@
 .method closeMovie()V
     .locals 2
 
-    .line 819
+    .line 876
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailGen:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailGen:I
 
-    .line 820
+    .line 877
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailView:Landroid/widget/LinearLayout;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 821
+    .line 878
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->catalogView:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 822
+    .line 879
     const-string v0, "fav"
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->kind:Ljava/lang/String;
@@ -2419,18 +2424,18 @@
 
     return-void
 
-    .line 823
+    .line 880
     :cond_0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movieAdapter:Lcom/mcp2p/media/MediaScreen$MovieAdapter;
 
     invoke-virtual {v0}, Lcom/mcp2p/media/MediaScreen$MovieAdapter;->notifyDataSetChanged()V
 
-    .line 824
+    .line 881
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cur:Lcom/mcp2p/media/Catalog$Movie;
 
     if-eqz v0, :cond_1
 
-    .line 825
+    .line 882
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
@@ -2439,12 +2444,12 @@
 
     if-ltz v0, :cond_1
 
-    .line 826
+    .line 883
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     invoke-virtual {v1, v0}, Landroid/widget/GridView;->setSelection(I)V
 
-    .line 828
+    .line 885
     :cond_1
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
@@ -2456,7 +2461,7 @@
 .method dp(F)I
     .locals 0
 
-    .line 294
+    .line 342
     iget p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->d:F
 
     mul-float/2addr p1, p0
@@ -2473,7 +2478,7 @@
 .method enrichTelegram(Lcom/mcp2p/media/Catalog$Movie;I)V
     .locals 2
 
-    .line 833
+    .line 890
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->io:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$25;
@@ -2488,7 +2493,7 @@
 .method fallback(ILcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;Landroid/app/Activity;Z)V
     .locals 12
 
-    .line 991
+    .line 1048
     iget v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->watchGen:I
 
     if-ne p1, v1, :cond_c
@@ -2499,7 +2504,7 @@
 
     goto/16 :goto_7
 
-    .line 992
+    .line 1049
     :cond_0
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->triedFor:Lcom/mcp2p/media/Catalog$Movie;
 
@@ -2511,7 +2516,7 @@
 
     iput-object p3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->triedFor:Lcom/mcp2p/media/Catalog$Movie;
 
-    .line 993
+    .line 1050
     :cond_1
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tried:Ljava/util/Set;
 
@@ -2519,7 +2524,7 @@
 
     invoke-interface {p1, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 994
+    .line 1051
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->shownStreams:Ljava/util/List;
 
     invoke-interface {p1, p2}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
@@ -2530,7 +2535,7 @@
 
     if-eqz p5, :cond_3
 
-    .line 997
+    .line 1054
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->shownStreams:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2550,7 +2555,7 @@
 
     check-cast v5, Lcom/mcp2p/media/Sources$Stream;
 
-    .line 998
+    .line 1055
     iget-object v6, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tried:Ljava/util/Set;
 
     iget-object v7, v5, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
@@ -2601,7 +2606,7 @@
 
     add-int/2addr p1, v1
 
-    .line 1005
+    .line 1062
     :goto_1
     iget-object v6, p0, Lcom/mcp2p/media/MediaScreen$Screen;->shownStreams:Ljava/util/List;
 
@@ -2611,7 +2616,7 @@
 
     if-ge p1, v6, :cond_5
 
-    .line 1006
+    .line 1063
     iget-object v6, p0, Lcom/mcp2p/media/MediaScreen$Screen;->shownStreams:Ljava/util/List;
 
     invoke-interface {v6, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2620,7 +2625,7 @@
 
     check-cast v6, Lcom/mcp2p/media/Sources$Stream;
 
-    .line 1007
+    .line 1064
     iget-object v7, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tried:Ljava/util/Set;
 
     iget-object v8, v6, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
@@ -2641,7 +2646,7 @@
     :cond_5
     move-object v6, v5
 
-    .line 1010
+    .line 1067
     :goto_2
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -2683,7 +2688,7 @@
 
     goto :goto_4
 
-    .line 1011
+    .line 1068
     :cond_7
     invoke-static/range {p4 .. p4}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->vlcTime(Landroid/app/Activity;)J
 
@@ -2707,13 +2712,13 @@
     :cond_8
     move-wide v7, v3
 
-    .line 1012
+    .line 1069
     :goto_5
     iput-wide v7, p0, Lcom/mcp2p/media/MediaScreen$Screen;->resumeMs:J
 
     if-eqz p4, :cond_9
 
-    .line 1013
+    .line 1070
     invoke-virtual/range {p4 .. p4}, Landroid/app/Activity;->isFinishing()Z
 
     move-result p1
@@ -2722,13 +2727,13 @@
 
     invoke-virtual/range {p4 .. p4}, Landroid/app/Activity;->finish()V
 
-    .line 1018
+    .line 1075
     :cond_9
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     if-nez v6, :cond_a
 
-    .line 1015
+    .line 1072
     const-string p0, "Ninguna fuente ha respondido ahora mismo. Prueba m\u00e1s tarde u otra pel\u00edcula."
 
     invoke-static {p1, p0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -2742,39 +2747,39 @@
     :cond_a
     if-eqz p5, :cond_b
 
-    .line 1018
+    .line 1075
     const-string v0, "Esa versi\u00f3n va demasiado lenta para tu conexi\u00f3n: probando una m\u00e1s ligera\u2026"
 
     goto :goto_6
 
-    .line 1019
+    .line 1076
     :cond_b
     const-string v0, "Esa fuente no responde: probando la siguiente\u2026"
 
-    .line 1018
+    .line 1075
     :goto_6
     invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p1
 
-    .line 1019
+    .line 1076
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1021
+    .line 1078
     iget p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->watchGen:I
 
-    .line 1022
+    .line 1079
     iget-wide v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->resumeMs:J
 
-    .line 1023
+    .line 1080
     iput-wide v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->resumeMs:J
 
-    .line 1024
+    .line 1081
     iget-object v7, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
     move-wide v4, v0
 
-    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$4;
+    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$6;
 
     move-object v1, p0
 
@@ -2782,7 +2787,7 @@
 
     move-object v2, p3
 
-    invoke-direct/range {v0 .. v6}, Lcom/mcp2p/media/MediaScreen$Screen$4;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;Lcom/mcp2p/media/Catalog$Movie;IJLcom/mcp2p/media/Sources$Stream;)V
+    invoke-direct/range {v0 .. v6}, Lcom/mcp2p/media/MediaScreen$Screen$6;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;Lcom/mcp2p/media/Catalog$Movie;IJLcom/mcp2p/media/Sources$Stream;)V
 
     const-wide/16 p0, 0x320
 
@@ -2798,7 +2803,7 @@
 
     const/4 v0, 0x0
 
-    .line 809
+    .line 866
     :goto_0
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
@@ -2808,14 +2813,14 @@
 
     if-ge v0, v1, :cond_1
 
-    .line 810
+    .line 867
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     invoke-virtual {v1, v0}, Landroid/widget/ListView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 811
+    .line 868
     sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     const v3, 0x6d637035
@@ -2830,7 +2835,7 @@
 
     if-eqz v2, :cond_0
 
-    .line 812
+    .line 869
     invoke-virtual {v1}, Landroid/view/View;->requestFocus()Z
 
     return-void
@@ -2847,19 +2852,19 @@
 .method focusRing(I)Landroid/graphics/drawable/StateListDrawable;
     .locals 2
 
-    .line 1157
+    .line 1214
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     const/4 v1, 0x0
 
-    .line 1158
+    .line 1215
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     int-to-float p1, p1
 
-    .line 1159
+    .line 1216
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result p1
@@ -2870,7 +2875,7 @@
 
     const/high16 p1, 0x40400000    # 3.0f
 
-    .line 1160
+    .line 1217
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result p0
@@ -2879,14 +2884,14 @@
 
     invoke-virtual {v0, p0, p1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 1161
+    .line 1218
     new-instance p0, Landroid/graphics/drawable/StateListDrawable;
 
     invoke-direct {p0}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
 
     const p1, 0x101009c
 
-    .line 1162
+    .line 1219
     filled-new-array {p1}, [I
 
     move-result-object p1
@@ -2895,7 +2900,7 @@
 
     const p1, 0x10100a7
 
-    .line 1163
+    .line 1220
     filled-new-array {p1}, [I
 
     move-result-object p1
@@ -2904,14 +2909,14 @@
 
     const p1, 0x10100a1
 
-    .line 1164
+    .line 1221
     filled-new-array {p1}, [I
 
     move-result-object p1
 
     invoke-virtual {p0, p1, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    .line 1165
+    .line 1222
     new-array p1, v1, [I
 
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
@@ -2926,7 +2931,7 @@
 .method hint(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
     .locals 6
 
-    .line 1107
+    .line 1164
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -2935,10 +2940,10 @@
 
     const/16 v1, 0x10
 
-    .line 1108
+    .line 1165
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1109
+    .line 1166
     iget-boolean v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v1, :cond_0
@@ -2971,7 +2976,7 @@
 
     invoke-virtual {v0, v1, v2, v4, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1110
+    .line 1167
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->key(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object p1
@@ -2982,21 +2987,21 @@
 
     const v1, -0xa29d86
 
-    .line 1111
+    .line 1168
     invoke-virtual {p0, p2, p1, v1, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object p2
 
     invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1112
+    .line 1169
     new-instance p2, Landroid/view/View;
 
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {p2, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1113
+    .line 1170
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v3, 0x41a00000    # 20.0f
@@ -3011,14 +3016,14 @@
 
     invoke-virtual {v0, p2, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1114
+    .line 1171
     invoke-virtual {p0, p3}, Lcom/mcp2p/media/MediaScreen$Screen;->key(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object p2
 
     invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1115
+    .line 1172
     invoke-virtual {p0, p4, p1, v1, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object p0
@@ -3037,14 +3042,14 @@
 
     const/high16 v2, 0x41300000    # 11.0f
 
-    .line 1120
+    .line 1177
     invoke-virtual {p0, p1, v2, v0, v1}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object p1
 
     const/high16 v0, 0x40e00000    # 7.0f
 
-    .line 1121
+    .line 1178
     invoke-virtual {p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v1
@@ -3065,14 +3070,14 @@
 
     invoke-virtual {p1, v1, v3, v4, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1122
+    .line 1179
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     const/high16 v2, 0x3f800000    # 1.0f
 
-    .line 1123
+    .line 1180
     invoke-virtual {p0, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v2
@@ -3083,7 +3088,7 @@
 
     const/high16 v2, 0x40c00000    # 6.0f
 
-    .line 1124
+    .line 1181
     invoke-virtual {p0, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v2
@@ -3092,40 +3097,40 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1125
+    .line 1182
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1126
+    .line 1183
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x2
 
     invoke-direct {v1, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1127
+    .line 1184
     invoke-virtual {p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result p0
 
     iput p0, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 1128
+    .line 1185
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     return-object p1
 .end method
 
-.method synthetic lambda$addMovie$7$com-mcp2p-media-MediaScreen$Screen()V
+.method synthetic lambda$addMovie$9$com-mcp2p-media-MediaScreen$Screen()V
     .locals 2
 
-    .line 515
+    .line 572
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->grid:Landroid/widget/GridView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/GridView;->setSelection(I)V
 
-    .line 516
+    .line 573
     iget-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v0, :cond_0
@@ -3138,10 +3143,10 @@
     return-void
 .end method
 
-.method synthetic lambda$askSearch$10$com-mcp2p-media-MediaScreen$Screen(Landroid/widget/EditText;Landroid/app/AlertDialog;)V
+.method synthetic lambda$askSearch$12$com-mcp2p-media-MediaScreen$Screen(Landroid/widget/EditText;Landroid/app/AlertDialog;)V
     .locals 1
 
-    .line 559
+    .line 616
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object v0
@@ -3165,7 +3170,7 @@
 
     move-result-object p1
 
-    .line 560
+    .line 617
     :goto_0
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
@@ -3175,18 +3180,18 @@
 
     return-void
 
-    .line 561
+    .line 618
     :cond_1
     invoke-virtual {p2}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 562
+    .line 619
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->query:Ljava/lang/String;
 
     const/4 p1, 0x0
 
     move p2, p1
 
-    .line 563
+    .line 620
     :goto_1
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tabsRow:Landroid/widget/LinearLayout;
 
@@ -3210,17 +3215,17 @@
 
     goto :goto_1
 
-    .line 564
+    .line 621
     :cond_2
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->reload()V
 
     return-void
 .end method
 
-.method synthetic lambda$askSources$14$com-mcp2p-media-MediaScreen$Screen(Landroid/content/SharedPreferences;Landroid/content/DialogInterface;I)V
+.method synthetic lambda$askSources$16$com-mcp2p-media-MediaScreen$Screen(Landroid/content/SharedPreferences;Landroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 594
+    .line 651
     const-string p2, ""
 
     invoke-virtual {p0, p1, p2, p2}, Lcom/mcp2p/media/MediaScreen$Screen;->saveSources(Landroid/content/SharedPreferences;Ljava/lang/String;Ljava/lang/String;)V
@@ -3228,10 +3233,10 @@
     return-void
 .end method
 
-.method synthetic lambda$askSources$15$com-mcp2p-media-MediaScreen$Screen(Landroid/content/SharedPreferences;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/content/DialogInterface;I)V
+.method synthetic lambda$askSources$17$com-mcp2p-media-MediaScreen$Screen(Landroid/content/SharedPreferences;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 595
+    .line 652
     invoke-virtual {p2}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object p2
@@ -3256,7 +3261,7 @@
 .method synthetic lambda$buildCatalog$0$com-mcp2p-media-MediaScreen$Screen(Landroid/view/View;)V
     .locals 0
 
-    .line 348
+    .line 396
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->askSearch()V
 
     return-void
@@ -3268,7 +3273,7 @@
     .line 0
     const/4 p2, 0x0
 
-    .line 355
+    .line 403
     aget-object p1, p1, p2
 
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->selectTab(Ljava/lang/String;)V
@@ -3279,7 +3284,7 @@
 .method synthetic lambda$buildCatalog$2$com-mcp2p-media-MediaScreen$Screen(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
     .locals 0
 
-    .line 381
+    .line 429
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->size()I
@@ -3302,26 +3307,26 @@
     return-void
 .end method
 
-.method synthetic lambda$buildHero$16$com-mcp2p-media-MediaScreen$Screen(Landroid/view/View;)V
+.method synthetic lambda$buildHero$18$com-mcp2p-media-MediaScreen$Screen(Landroid/view/View;)V
     .locals 0
 
-    .line 681
+    .line 738
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->closeMovie()V
 
     return-void
 .end method
 
-.method synthetic lambda$buildHero$17$com-mcp2p-media-MediaScreen$Screen(Landroid/view/View;)V
+.method synthetic lambda$buildHero$19$com-mcp2p-media-MediaScreen$Screen(Landroid/view/View;)V
     .locals 2
 
-    .line 698
+    .line 755
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cur:Lcom/mcp2p/media/Catalog$Movie;
 
     if-nez p1, :cond_0
 
     return-void
 
-    .line 699
+    .line 756
     :cond_0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
@@ -3329,7 +3334,7 @@
 
     move-result p1
 
-    .line 700
+    .line 757
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->favBtn:Landroid/widget/TextView;
 
     if-eqz p1, :cond_1
@@ -3344,7 +3349,7 @@
     :goto_0
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 701
+    .line 758
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     if-eqz p1, :cond_2
@@ -3368,10 +3373,10 @@
     return-void
 .end method
 
-.method synthetic lambda$enrichTelegram$21$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;)V
+.method synthetic lambda$enrichTelegram$23$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;)V
     .locals 2
 
-    .line 864
+    .line 921
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailGen:I
 
     if-ne p1, v0, :cond_2
@@ -3382,7 +3387,7 @@
 
     goto :goto_1
 
-    .line 865
+    .line 922
     :cond_0
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
 
@@ -3404,7 +3409,7 @@
     :goto_0
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 866
+    .line 923
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->heroMeta:Landroid/widget/TextView;
 
     invoke-virtual {p0, p2}, Lcom/mcp2p/media/MediaScreen$Screen;->meta(Lcom/mcp2p/media/Catalog$Movie;)Ljava/lang/String;
@@ -3413,7 +3418,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 867
+    .line 924
     iget-object p1, p2, Lcom/mcp2p/media/Catalog$Movie;->backdrop:Ljava/lang/String;
 
     if-eqz p1, :cond_2
@@ -3447,7 +3452,7 @@
     return-void
 .end method
 
-.method synthetic lambda$enrichTelegram$22$com-mcp2p-media-MediaScreen$Screen(Lcom/mcp2p/media/Catalog$Movie;I)V
+.method synthetic lambda$enrichTelegram$24$com-mcp2p-media-MediaScreen$Screen(Lcom/mcp2p/media/Catalog$Movie;I)V
     .locals 10
 
     .line 0
@@ -3460,14 +3465,14 @@
     :goto_0
     const/4 v3, 0x2
 
-    .line 837
+    .line 894
     const-string v4, "Mcp2pMedia"
 
     if-gt v2, v3, :cond_5
 
     if-nez v0, :cond_5
 
-    .line 838
+    .line 895
     :try_start_0
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
 
@@ -3494,7 +3499,7 @@
 
     check-cast v5, Lcom/mcp2p/media/Catalog$Movie;
 
-    .line 839
+    .line 896
     iget-object v6, v5, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
 
     const/4 v7, 0x0
@@ -3522,7 +3527,7 @@
     :cond_1
     move v6, v7
 
-    .line 840
+    .line 897
     :goto_1
     iget v8, p1, Lcom/mcp2p/media/Catalog$Movie;->year:I
 
@@ -3566,7 +3571,7 @@
     :cond_5
     if-nez v0, :cond_7
 
-    .line 845
+    .line 902
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
 
     iget-object v3, p1, Lcom/mcp2p/media/Catalog$Movie;->title:Ljava/lang/String;
@@ -3592,7 +3597,7 @@
 
     check-cast v2, Lcom/mcp2p/media/Catalog$Movie;
 
-    .line 846
+    .line 903
     iget-object v3, v2, Lcom/mcp2p/media/Catalog$Movie;->title:Ljava/lang/String;
 
     if-eqz v3, :cond_6
@@ -3620,7 +3625,7 @@
     :goto_2
     if-nez v0, :cond_8
 
-    .line 849
+    .line 906
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3654,44 +3659,44 @@
     :cond_8
     if-eqz v0, :cond_9
 
-    .line 851
+    .line 908
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
 
     invoke-virtual {v1, v0}, Lcom/mcp2p/media/Catalog;->details(Lcom/mcp2p/media/Catalog$Movie;)V
 
-    .line 852
+    .line 909
     iget-object v1, v0, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
     iput-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
-    .line 853
+    .line 910
     iget v1, v0, Lcom/mcp2p/media/Catalog$Movie;->runtime:I
 
     iput v1, p1, Lcom/mcp2p/media/Catalog$Movie;->runtime:I
 
-    .line 854
+    .line 911
     iget-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->genres:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->clear()V
 
-    .line 855
+    .line 912
     iget-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->genres:Ljava/util/List;
 
     iget-object v2, v0, Lcom/mcp2p/media/Catalog$Movie;->genres:Ljava/util/List;
 
     invoke-interface {v1, v2}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 856
+    .line 913
     iget-object v1, v0, Lcom/mcp2p/media/Catalog$Movie;->backdrop:Ljava/lang/String;
 
     iput-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->backdrop:Ljava/lang/String;
 
-    .line 857
+    .line 914
     iget-wide v1, v0, Lcom/mcp2p/media/Catalog$Movie;->vote:D
 
     iput-wide v1, p1, Lcom/mcp2p/media/Catalog$Movie;->vote:D
 
-    .line 858
+    .line 915
     iget v1, p1, Lcom/mcp2p/media/Catalog$Movie;->year:I
 
     if-nez v1, :cond_9
@@ -3704,7 +3709,7 @@
 
     goto :goto_4
 
-    .line 861
+    .line 918
     :goto_3
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -3722,24 +3727,24 @@
 
     invoke-static {v4, v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 863
+    .line 920
     :cond_9
     :goto_4
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
-    new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$10;
+    new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$11;
 
-    invoke-direct {v1, p0, p2, p1}, Lcom/mcp2p/media/MediaScreen$Screen$10;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;ILcom/mcp2p/media/Catalog$Movie;)V
+    invoke-direct {v1, p0, p2, p1}, Lcom/mcp2p/media/MediaScreen$Screen$11;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;ILcom/mcp2p/media/Catalog$Movie;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     return-void
 .end method
 
-.method synthetic lambda$fallback$25$com-mcp2p-media-MediaScreen$Screen(Lcom/mcp2p/media/Catalog$Movie;IJLcom/mcp2p/media/Sources$Stream;)V
+.method synthetic lambda$fallback$27$com-mcp2p-media-MediaScreen$Screen(Lcom/mcp2p/media/Catalog$Movie;IJLcom/mcp2p/media/Sources$Stream;)V
     .locals 1
 
-    .line 1026
+    .line 1083
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cur:Lcom/mcp2p/media/Catalog$Movie;
 
     if-ne p1, v0, :cond_0
@@ -3748,20 +3753,103 @@
 
     if-ne p2, p1, :cond_0
 
-    .line 1027
+    .line 1084
     iput-wide p3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->startAt:J
 
-    .line 1028
+    .line 1085
     invoke-virtual {p0, p5}, Lcom/mcp2p/media/MediaScreen$Screen;->play(Lcom/mcp2p/media/Sources$Stream;)V
 
     :cond_0
     return-void
 .end method
 
-.method synthetic lambda$loadMore$3$com-mcp2p-media-MediaScreen$Screen(ILjava/util/List;I)V
+.method synthetic lambda$loadMore$3$com-mcp2p-media-MediaScreen$Screen(Ljava/util/List;)V
+    .locals 1
+
+    .line 0
+    const/4 v0, 0x0
+
+    .line 469
+    iput-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->loading:Z
+
+    .line 470
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/mcp2p/media/Catalog$Movie;
+
+    invoke-virtual {p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->addMovie(Lcom/mcp2p/media/Catalog$Movie;)V
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p1, 0x1
+
+    .line 471
+    iput-boolean p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->end:Z
+
+    .line 472
+    iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->status:Landroid/widget/TextView;
+
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
+
+    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    const-string p0, "No hay pel\u00edculas de Telegram en 4K, 1080p, 720p o BluRay."
+
+    goto :goto_1
+
+    :cond_1
+    const-string p0, ""
+
+    :goto_1
+    invoke-virtual {p1, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    return-void
+.end method
+
+.method synthetic lambda$loadMore$4$com-mcp2p-media-MediaScreen$Screen()V
+    .locals 3
+
+    .line 467
+    iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
+
+    invoke-static {v0}, Lcom/mcp2p/media/MediaScreen;->telegramMovies(Landroid/content/Context;)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 468
+    iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
+
+    new-instance v2, Lcom/mcp2p/media/MediaScreen$Screen$0;
+
+    invoke-direct {v2, p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen$0;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;Ljava/util/List;)V
+
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method synthetic lambda$loadMore$5$com-mcp2p-media-MediaScreen$Screen(ILjava/util/List;I)V
     .locals 4
 
-    .line 440
+    .line 497
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->gen:I
 
     if-eq p1, v0, :cond_0
@@ -3773,10 +3861,10 @@
 
     const/4 p1, 0x0
 
-    .line 442
+    .line 499
     iput-boolean p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->loading:Z
 
-    .line 443
+    .line 500
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->status:Landroid/widget/TextView;
 
     const-string p1, "No se pudo cargar el cat\u00e1logo. Comprueba la conexi\u00f3n."
@@ -3785,11 +3873,11 @@
 
     return-void
 
-    .line 446
+    .line 503
     :cond_1
     iput p3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->page:I
 
-    .line 447
+    .line 504
     invoke-interface {p2}, Ljava/util/List;->isEmpty()Z
 
     move-result p3
@@ -3800,7 +3888,7 @@
 
     iput-boolean p3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->end:Z
 
-    .line 448
+    .line 505
     :cond_2
     invoke-interface {p2}, Ljava/util/List;->size()I
 
@@ -3810,10 +3898,10 @@
 
     if-nez p3, :cond_3
 
-    .line 449
+    .line 506
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->pageDone(I)V
 
-    .line 450
+    .line 507
     :cond_3
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -3832,7 +3920,7 @@
 
     check-cast p3, Lcom/mcp2p/media/Catalog$Movie;
 
-    .line 451
+    .line 508
     iget-wide v0, p3, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
     invoke-virtual {p0, v0, v1}, Lcom/mcp2p/media/MediaScreen$Screen;->cachedCount(J)Ljava/lang/Integer;
@@ -3841,7 +3929,7 @@
 
     if-eqz v0, :cond_5
 
-    .line 453
+    .line 510
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->counts:Ljava/util/Map;
 
     iget-wide v2, p3, Lcom/mcp2p/media/Catalog$Movie;->id:J
@@ -3852,7 +3940,7 @@
 
     invoke-interface {v1, v2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 454
+    .line 511
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
     move-result v0
@@ -3861,13 +3949,13 @@
 
     invoke-virtual {p0, p3}, Lcom/mcp2p/media/MediaScreen$Screen;->addMovie(Lcom/mcp2p/media/Catalog$Movie;)V
 
-    .line 455
+    .line 512
     :cond_4
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->pageDone(I)V
 
     goto :goto_0
 
-    .line 457
+    .line 514
     :cond_5
     invoke-virtual {p0, p3, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->verify(Lcom/mcp2p/media/Catalog$Movie;I)V
 
@@ -3878,10 +3966,10 @@
     return-void
 .end method
 
-.method synthetic lambda$loadMore$4$com-mcp2p-media-MediaScreen$Screen(Ljava/lang/String;ILjava/lang/String;I)V
+.method synthetic lambda$loadMore$6$com-mcp2p-media-MediaScreen$Screen(Ljava/lang/String;ILjava/lang/String;I)V
     .locals 1
 
-    .line 434
+    .line 491
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
 
     if-eqz p1, :cond_0
@@ -3905,7 +3993,7 @@
     :catchall_0
     move-exception p1
 
-    .line 436
+    .line 493
     const-string p3, "Mcp2pMedia"
 
     const-string v0, "No se pudo cargar el cat\u00e1logo"
@@ -3914,23 +4002,23 @@
 
     const/4 p1, 0x0
 
-    .line 439
+    .line 496
     :goto_0
     iget-object p3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
-    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$9;
+    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$28;
 
-    invoke-direct {v0, p0, p4, p1, p2}, Lcom/mcp2p/media/MediaScreen$Screen$9;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;ILjava/util/List;I)V
+    invoke-direct {v0, p0, p4, p1, p2}, Lcom/mcp2p/media/MediaScreen$Screen$28;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;ILjava/util/List;I)V
 
     invoke-virtual {p3, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     return-void
 .end method
 
-.method synthetic lambda$openMovie$18$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;Ljava/lang/String;)V
+.method synthetic lambda$openMovie$20$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;Ljava/lang/String;)V
     .locals 1
 
-    .line 766
+    .line 823
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailGen:I
 
     if-ne p1, v0, :cond_2
@@ -3941,7 +4029,7 @@
 
     goto :goto_0
 
-    .line 767
+    .line 824
     :cond_0
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->heroMeta:Landroid/widget/TextView;
 
@@ -3953,7 +4041,7 @@
 
     if-nez p3, :cond_1
 
-    .line 768
+    .line 825
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->sourceAdapter:Lcom/mcp2p/media/MediaScreen$SourceAdapter;
 
     const/4 p1, 0x0
@@ -3962,7 +4050,7 @@
 
     return-void
 
-    .line 769
+    .line 826
     :cond_1
     invoke-virtual {p0, p3}, Lcom/mcp2p/media/MediaScreen$Screen;->showSources(Lcom/mcp2p/media/Catalog$Found;)V
 
@@ -3971,10 +4059,10 @@
     return-void
 .end method
 
-.method synthetic lambda$openMovie$19$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;)V
+.method synthetic lambda$openMovie$21$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;)V
     .locals 1
 
-    .line 786
+    .line 843
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailGen:I
 
     if-ne p1, v0, :cond_1
@@ -3985,7 +4073,7 @@
 
     goto :goto_0
 
-    .line 787
+    .line 844
     :cond_0
     invoke-virtual {p0, p3}, Lcom/mcp2p/media/MediaScreen$Screen;->showSources(Lcom/mcp2p/media/Catalog$Found;)V
 
@@ -3994,15 +4082,15 @@
     return-void
 .end method
 
-.method synthetic lambda$openMovie$20$com-mcp2p-media-MediaScreen$Screen(Lcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;I)V
+.method synthetic lambda$openMovie$22$com-mcp2p-media-MediaScreen$Screen(Lcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;I)V
     .locals 9
 
-    .line 754
+    .line 811
     const-string v1, "Mcp2pMedia"
 
     const/4 v2, 0x0
 
-    .line 757
+    .line 814
     :try_start_0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
 
@@ -4012,7 +4100,7 @@
 
     goto :goto_0
 
-    .line 758
+    .line 815
     :cond_0
     iget-object p2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
 
@@ -4034,19 +4122,19 @@
 
     move-object p2, v0
 
-    .line 760
+    .line 817
     const-string v0, "No se pudieron obtener las fuentes"
 
     invoke-static {v1, v0, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 761
+    .line 818
     const-string p2, "No se ha podido conectar con Peerflix ni con Torrentio. Comprueba la conexi\u00f3n y vuelve a entrar."
 
     move-object v8, p2
 
     move-object v7, v2
 
-    .line 765
+    .line 822
     :goto_1
     iget-object p2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
@@ -4066,7 +4154,7 @@
 
     return-void
 
-    .line 775
+    .line 832
     :cond_1
     :try_start_1
     iget-object p0, v4, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
@@ -4094,12 +4182,12 @@
 
     move-object p0, v0
 
-    .line 777
+    .line 834
     const-string p1, "Comprobaci\u00f3n de fuentes fallida; se quedan las no comprobadas"
 
     invoke-static {v1, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 781
+    .line 838
     :goto_2
     iget-object p0, v4, Lcom/mcp2p/media/MediaScreen$Screen;->found:Ljava/util/Map;
 
@@ -4111,7 +4199,7 @@
 
     invoke-interface {p0, p1, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 782
+    .line 839
     iget-object p0, v4, Lcom/mcp2p/media/MediaScreen$Screen;->foundAt:Ljava/util/Map;
 
     iget-wide p1, v6, Lcom/mcp2p/media/Catalog$Movie;->id:J
@@ -4130,7 +4218,7 @@
 
     invoke-interface {p0, p1, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 783
+    .line 840
     iget-object p0, v4, Lcom/mcp2p/media/MediaScreen$Screen;->counts:Ljava/util/Map;
 
     iget-wide p1, v6, Lcom/mcp2p/media/Catalog$Movie;->id:J
@@ -4151,7 +4239,7 @@
 
     invoke-interface {p0, p1, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 784
+    .line 841
     iget-wide p0, v6, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
     iget-object p2, v7, Lcom/mcp2p/media/Catalog$Found;->streams:Ljava/util/List;
@@ -4162,7 +4250,7 @@
 
     invoke-virtual {v4, p0, p1, p2}, Lcom/mcp2p/media/MediaScreen$Screen;->saveCount(JI)V
 
-    .line 785
+    .line 842
     iget-object p0, v4, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
     new-instance p1, Lcom/mcp2p/media/MediaScreen$Screen$8;
@@ -4174,16 +4262,16 @@
     return-void
 .end method
 
-.method synthetic lambda$refreshSoon$8$com-mcp2p-media-MediaScreen$Screen()V
+.method synthetic lambda$refreshSoon$10$com-mcp2p-media-MediaScreen$Screen()V
     .locals 1
 
     .line 0
     const/4 v0, 0x0
 
-    .line 543
+    .line 600
     iput-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->refreshPosted:Z
 
-    .line 544
+    .line 601
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movieAdapter:Lcom/mcp2p/media/MediaScreen$MovieAdapter;
 
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$MovieAdapter;->notifyDataSetChanged()V
@@ -4191,10 +4279,10 @@
     return-void
 .end method
 
-.method synthetic lambda$refreshSoon$9$com-mcp2p-media-MediaScreen$Screen()V
+.method synthetic lambda$refreshSoon$11$com-mcp2p-media-MediaScreen$Screen()V
     .locals 4
 
-    .line 540
+    .line 597
     iget-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->refreshPosted:Z
 
     if-eqz v0, :cond_0
@@ -4204,15 +4292,15 @@
     :cond_0
     const/4 v0, 0x1
 
-    .line 541
+    .line 598
     iput-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->refreshPosted:Z
 
-    .line 542
+    .line 599
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
-    new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$13;
+    new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$27;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen$13;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen$27;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
     const-wide/16 v2, 0x190
 
@@ -4221,10 +4309,10 @@
     return-void
 .end method
 
-.method synthetic lambda$verify$5$com-mcp2p-media-MediaScreen$Screen(IILcom/mcp2p/media/Catalog$Movie;)V
+.method synthetic lambda$verify$7$com-mcp2p-media-MediaScreen$Screen(IILcom/mcp2p/media/Catalog$Movie;)V
     .locals 3
 
-    .line 484
+    .line 541
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->gen:I
 
     if-eq p1, v0, :cond_0
@@ -4234,7 +4322,7 @@
     :cond_0
     if-ltz p2, :cond_1
 
-    .line 485
+    .line 542
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->counts:Ljava/util/Map;
 
     iget-wide v1, p3, Lcom/mcp2p/media/Catalog$Movie;->id:J
@@ -4252,24 +4340,24 @@
     :cond_1
     if-lez p2, :cond_2
 
-    .line 486
+    .line 543
     invoke-virtual {p0, p3}, Lcom/mcp2p/media/MediaScreen$Screen;->addMovie(Lcom/mcp2p/media/Catalog$Movie;)V
 
-    .line 487
+    .line 544
     :cond_2
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->pageDone(I)V
 
     return-void
 .end method
 
-.method synthetic lambda$verify$6$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;)V
+.method synthetic lambda$verify$8$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;)V
     .locals 6
 
     .line 0
     :goto_0
     const/4 v0, -0x1
 
-    .line 472
+    .line 529
     :try_start_0
     sget-boolean v1, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->playing:Z
 
@@ -4285,7 +4373,7 @@
 
     goto :goto_0
 
-    .line 473
+    .line 530
     :cond_0
     iget v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->gen:I
     :try_end_0
@@ -4293,7 +4381,7 @@
 
     if-eq p1, v1, :cond_1
 
-    .line 483
+    .line 540
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
     new-instance v2, Lcom/mcp2p/media/MediaScreen$Screen$23;
@@ -4305,7 +4393,7 @@
 
     return-void
 
-    .line 474
+    .line 531
     :cond_1
     :try_start_1
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
@@ -4314,7 +4402,7 @@
 
     move-result-object v1
 
-    .line 475
+    .line 532
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->found:Ljava/util/Map;
 
     iget-wide v3, p2, Lcom/mcp2p/media/Catalog$Movie;->id:J
@@ -4325,7 +4413,7 @@
 
     invoke-interface {v2, v3, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 476
+    .line 533
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->foundAt:Ljava/util/Map;
 
     iget-wide v3, p2, Lcom/mcp2p/media/Catalog$Movie;->id:J
@@ -4344,21 +4432,21 @@
 
     invoke-interface {v2, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 477
+    .line 534
     iget-object v1, v1, Lcom/mcp2p/media/Catalog$Found;->streams:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->size()I
 
     move-result v0
 
-    .line 478
+    .line 535
     iget-wide v1, p2, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
     invoke-virtual {p0, v1, v2, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->saveCount(JI)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 483
+    .line 540
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
     new-instance v2, Lcom/mcp2p/media/MediaScreen$Screen$23;
@@ -4377,16 +4465,16 @@
     goto :goto_1
 .end method
 
-.method synthetic lambda$watch$23$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;Landroid/app/Activity;Z)V
+.method synthetic lambda$watch$25$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;Landroid/app/Activity;Z)V
     .locals 0
 
-    .line 980
+    .line 1037
     invoke-virtual/range {p0 .. p5}, Lcom/mcp2p/media/MediaScreen$Screen;->fallback(ILcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;Landroid/app/Activity;Z)V
 
     return-void
 .end method
 
-.method synthetic lambda$watch$24$com-mcp2p-media-MediaScreen$Screen(IJLcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;)V
+.method synthetic lambda$watch$26$com-mcp2p-media-MediaScreen$Screen(IJLcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;)V
     .locals 23
 
     .line 0
@@ -4396,7 +4484,7 @@
 
     const/4 v0, 0x0
 
-    .line 955
+    .line 1012
     :goto_0
     :try_start_0
     iget v2, v1, Lcom/mcp2p/media/MediaScreen$Screen;->watchGen:I
@@ -4407,10 +4495,10 @@
 
     const-wide/16 v5, 0x7d0
 
-    .line 956
+    .line 1013
     invoke-static {v5, v6}, Ljava/lang/Thread;->sleep(J)V
 
-    .line 957
+    .line 1014
     invoke-static/range {p2 .. p3}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->player(J)Landroid/app/Activity;
 
     move-result-object v2
@@ -4427,7 +4515,7 @@
     :goto_1
     if-eqz v5, :cond_1
 
-    .line 959
+    .line 1016
     invoke-virtual {v5}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v0
@@ -4442,7 +4530,7 @@
 
     goto/16 :goto_7
 
-    .line 960
+    .line 1017
     :cond_1
     sget-object v0, Lcom/mcp2p/media/StreamTuner;->PROGRESS:Ljava/util/Map;
 
@@ -4454,7 +4542,7 @@
 
     check-cast v0, [J
 
-    .line 963
+    .line 1020
     sget-object v2, Lcom/mcp2p/media/StreamTuner;->READ_AT:Ljava/util/Map;
 
     iget-object v6, v3, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
@@ -4469,7 +4557,7 @@
 
     if-eqz v0, :cond_2
 
-    .line 964
+    .line 1021
     aget-wide v9, v0, v8
 
     cmp-long v9, v9, v6
@@ -4480,13 +4568,13 @@
 
     goto/16 :goto_7
 
-    .line 965
+    .line 1022
     :cond_2
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v9
 
-    .line 966
+    .line 1023
     sget-object v11, Lcom/mcp2p/media/TorrentFiles;->FILES:Ljava/util/Map;
 
     iget-object v12, v3, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
@@ -4522,7 +4610,7 @@
 
     if-eqz v0, :cond_4
 
-    .line 967
+    .line 1024
     aget-wide v19, v0, v6
 
     cmp-long v11, v19, v12
@@ -4569,7 +4657,7 @@
 
     if-eqz v0, :cond_7
 
-    .line 971
+    .line 1028
     array-length v11, v0
 
     move/from16 v17, v8
@@ -4621,7 +4709,7 @@
 
     goto/16 :goto_0
 
-    .line 974
+    .line 1031
     :cond_9
     :goto_4
     const-string v7, "Mcp2pMedia"
@@ -4654,7 +4742,7 @@
 
     iget-object v10, v3, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
 
-    .line 975
+    .line 1032
     invoke-virtual {v10}, Ljava/lang/String;->length()I
 
     move-result v10
@@ -4685,7 +4773,7 @@
 
     if-nez v0, :cond_b
 
-    .line 976
+    .line 1033
     const-string v0, "-"
 
     goto :goto_6
@@ -4708,13 +4796,13 @@
 
     move-result-object v0
 
-    .line 974
+    .line 1031
     invoke-static {v7, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 980
+    .line 1037
     iget-object v7, v1, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
-    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$18;
+    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$2;
 
     move v2, v4
 
@@ -4722,7 +4810,7 @@
 
     move-object/from16 v4, p5
 
-    invoke-direct/range {v0 .. v6}, Lcom/mcp2p/media/MediaScreen$Screen$18;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;ILcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;Landroid/app/Activity;Z)V
+    invoke-direct/range {v0 .. v6}, Lcom/mcp2p/media/MediaScreen$Screen$2;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;ILcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;Landroid/app/Activity;Z)V
 
     invoke-virtual {v7, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
     :try_end_0
@@ -4737,82 +4825,59 @@
 .method loadMore()V
     .locals 9
 
-    .line 414
+    .line 462
     sget-boolean v0, Lcom/mcp2p/media/MediaScreen;->TELEGRAM:Z
 
-    const-string v1, ""
+    const/4 v1, 0x1
 
-    const/4 v2, 0x1
+    if-eqz v0, :cond_1
 
-    if-eqz v0, :cond_2
+    .line 463
+    iget-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->loading:Z
 
-    .line 415
-    iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
+    if-eqz v0, :cond_0
 
-    invoke-static {v0}, Lcom/mcp2p/media/MediaScreen;->telegramMovies(Landroid/content/Context;)Ljava/util/List;
+    goto/16 :goto_2
 
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    :goto_0
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_0
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Lcom/mcp2p/media/Catalog$Movie;
-
-    invoke-virtual {p0, v3}, Lcom/mcp2p/media/MediaScreen$Screen;->addMovie(Lcom/mcp2p/media/Catalog$Movie;)V
-
-    goto :goto_0
-
-    .line 416
+    .line 464
     :cond_0
-    iput-boolean v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->end:Z
+    iput-boolean v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->loading:Z
 
-    .line 417
+    .line 465
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->status:Landroid/widget/TextView;
 
-    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
+    const-string v1, "Cargando pel\u00edculas de Telegram\u2026"
 
-    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1
-
-    const-string v1, "No hay pel\u00edculas de Telegram en 4K, 1080p, 720p o BluRay."
-
-    :cond_1
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 466
+    iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->io:Ljava/util/concurrent/ExecutorService;
+
+    new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$21;
+
+    invoke-direct {v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen$21;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+
+    invoke-static {v0, v1}, Lcom/mcp2p/media/MediaScreen$Screen;->exec(Ljava/util/concurrent/ExecutorService;Ljava/lang/Runnable;)V
 
     return-void
 
-    .line 420
-    :cond_2
+    .line 477
+    :cond_1
     const-string v0, "fav"
 
-    iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->kind:Ljava/lang/String;
+    iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->kind:Ljava/lang/String;
 
-    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_4
 
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->query:Ljava/lang/String;
 
-    if-nez v0, :cond_5
+    if-nez v0, :cond_4
 
-    .line 421
+    .line 478
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/mcp2p/media/MediaScreen;->readFavs(Landroid/content/Context;)Ljava/util/List;
@@ -4823,28 +4888,28 @@
 
     move-result-object v0
 
-    :goto_1
+    :goto_0
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v3
+    move-result v2
 
-    if-eqz v3, :cond_3
+    if-eqz v2, :cond_2
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v2
 
-    check-cast v3, Lcom/mcp2p/media/Catalog$Movie;
+    check-cast v2, Lcom/mcp2p/media/Catalog$Movie;
 
-    invoke-virtual {p0, v3}, Lcom/mcp2p/media/MediaScreen$Screen;->addMovie(Lcom/mcp2p/media/Catalog$Movie;)V
+    invoke-virtual {p0, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->addMovie(Lcom/mcp2p/media/Catalog$Movie;)V
 
-    goto :goto_1
+    goto :goto_0
 
-    .line 422
-    :cond_3
-    iput-boolean v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->end:Z
+    .line 479
+    :cond_2
+    iput-boolean v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->end:Z
 
-    .line 423
+    .line 480
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->status:Landroid/widget/TextView;
 
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
@@ -4853,55 +4918,60 @@
 
     move-result p0
 
-    if-eqz p0, :cond_4
+    if-eqz p0, :cond_3
 
-    const-string v1, "A\u00fan no tienes favoritas. Entra en una pel\u00edcula y pulsa \u00abA\u00f1adir a favoritas\u00bb."
+    const-string p0, "A\u00fan no tienes favoritas. Entra en una pel\u00edcula y pulsa \u00abA\u00f1adir a favoritas\u00bb."
 
-    :cond_4
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    goto :goto_1
+
+    :cond_3
+    const-string p0, ""
+
+    :goto_1
+    invoke-virtual {v0, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     return-void
 
-    .line 426
-    :cond_5
+    .line 483
+    :cond_4
     iget-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->loading:Z
 
-    if-nez v0, :cond_8
+    if-nez v0, :cond_7
 
     iget-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->end:Z
 
-    if-nez v0, :cond_8
+    if-nez v0, :cond_7
 
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->page:I
 
-    const/16 v1, 0xf
+    const/16 v2, 0xf
 
-    if-lt v0, v1, :cond_6
+    if-lt v0, v2, :cond_5
 
     goto :goto_2
 
-    .line 427
-    :cond_6
-    iput-boolean v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->loading:Z
+    .line 484
+    :cond_5
+    iput-boolean v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->loading:Z
 
-    .line 428
+    .line 485
     iget v8, p0, Lcom/mcp2p/media/MediaScreen$Screen;->gen:I
 
     add-int/lit8 v6, v0, 0x1
 
-    .line 429
+    .line 486
     iget-object v7, p0, Lcom/mcp2p/media/MediaScreen$Screen;->kind:Ljava/lang/String;
 
     iget-object v5, p0, Lcom/mcp2p/media/MediaScreen$Screen;->query:Ljava/lang/String;
 
-    .line 430
+    .line 487
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_6
 
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->status:Landroid/widget/TextView;
 
@@ -4909,8 +4979,8 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 431
-    :cond_7
+    .line 488
+    :cond_6
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->io:Ljava/util/concurrent/ExecutorService;
 
     new-instance v3, Lcom/mcp2p/media/MediaScreen$Screen$22;
@@ -4921,7 +4991,7 @@
 
     invoke-static {v0, v3}, Lcom/mcp2p/media/MediaScreen$Screen;->exec(Ljava/util/concurrent/ExecutorService;Ljava/lang/Runnable;)V
 
-    :cond_8
+    :cond_7
     :goto_2
     return-void
 .end method
@@ -4929,14 +4999,14 @@
 .method makeCatalog()V
     .locals 6
 
-    .line 316
+    .line 364
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
 
     if-eqz v0, :cond_0
 
     invoke-virtual {v0}, Lcom/mcp2p/media/Catalog;->close()V
 
-    .line 317
+    .line 365
     :cond_0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
@@ -4948,7 +5018,7 @@
 
     move-result-object v0
 
-    .line 318
+    .line 366
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-virtual {v1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -4969,7 +5039,7 @@
 
     move-result v1
 
-    .line 319
+    .line 367
     const-string v2, ""
 
     if-nez v1, :cond_1
@@ -4985,7 +5055,7 @@
 
     move-result-object v1
 
-    .line 320
+    .line 368
     :goto_0
     new-instance v3, Lcom/mcp2p/media/Catalog;
 
@@ -5011,12 +5081,12 @@
 .method meta(Lcom/mcp2p/media/Catalog$Movie;)Ljava/lang/String;
     .locals 8
 
-    .line 1049
+    .line 1106
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1050
+    .line 1107
     iget v1, p1, Lcom/mcp2p/media/Catalog$Movie;->year:I
 
     if-lez v1, :cond_0
@@ -5025,7 +5095,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 1051
+    .line 1108
     :cond_0
     iget v1, p1, Lcom/mcp2p/media/Catalog$Movie;->runtime:I
 
@@ -5071,7 +5141,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1052
+    .line 1109
     :cond_2
     iget-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->genres:Ljava/util/List;
 
@@ -5107,7 +5177,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1053
+    .line 1110
     :cond_4
     iget-wide v4, p1, Lcom/mcp2p/media/Catalog$Movie;->vote:D
 
@@ -5159,7 +5229,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1054
+    .line 1111
     :cond_6
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
@@ -5197,7 +5267,7 @@
 
     if-lez v1, :cond_7
 
-    .line 1055
+    .line 1112
     const-string v1, "  \u00b7  \u25b6 Continuar en "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -5236,7 +5306,7 @@
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1056
+    .line 1113
     :cond_7
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -5248,7 +5318,7 @@
 .method onBack()Z
     .locals 2
 
-    .line 1035
+    .line 1092
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailView:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getVisibility()I
@@ -5259,18 +5329,18 @@
 
     if-nez v0, :cond_0
 
-    .line 1036
+    .line 1093
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->closeMovie()V
 
     return v1
 
-    .line 1039
+    .line 1096
     :cond_0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->query:Ljava/lang/String;
 
     if-eqz v0, :cond_1
 
-    .line 1040
+    .line 1097
     const-string v0, "popular"
 
     invoke-virtual {p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->selectTab(Ljava/lang/String;)V
@@ -5288,49 +5358,49 @@
 
     const/4 v0, 0x0
 
-    .line 725
+    .line 782
     sput-boolean v0, Lcom/mcp2p/media/Sources;->withEnglish:Z
 
-    .line 726
+    .line 783
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cur:Lcom/mcp2p/media/Catalog$Movie;
 
-    .line 727
+    .line 784
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tried:Ljava/util/Set;
 
     invoke-interface {v1}, Ljava/util/Set;->clear()V
 
     const/4 v1, 0x0
 
-    .line 728
+    .line 785
     iput-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->triedFor:Lcom/mcp2p/media/Catalog$Movie;
 
-    .line 729
+    .line 786
     iget v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailGen:I
 
     add-int/lit8 v2, v2, 0x1
 
     iput v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailGen:I
 
-    .line 730
+    .line 787
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->catalogView:Landroid/widget/LinearLayout;
 
     const/16 v4, 0x8
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 731
+    .line 788
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailView:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 732
+    .line 789
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->heroTitle:Landroid/widget/TextView;
 
     iget-object v4, p1, Lcom/mcp2p/media/Catalog$Movie;->title:Ljava/lang/String;
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 733
+    .line 790
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->favBtn:Landroid/widget/TextView;
 
     iget-object v4, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -5353,14 +5423,14 @@
     :goto_0
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 734
+    .line 791
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->heroOv:Landroid/widget/TextView;
 
     iget-object v4, p1, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 735
+    .line 792
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->heroMeta:Landroid/widget/TextView;
 
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->meta(Lcom/mcp2p/media/Catalog$Movie;)Ljava/lang/String;
@@ -5369,7 +5439,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 736
+    .line 793
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->heroBg:Landroid/widget/ImageView;
 
     iget-object v4, p1, Lcom/mcp2p/media/Catalog$Movie;->backdrop:Ljava/lang/String;
@@ -5406,7 +5476,7 @@
 
     invoke-static {v3, v4, v5}, Lcom/mcp2p/media/Images;->load(Landroid/widget/ImageView;Ljava/lang/String;I)V
 
-    .line 737
+    .line 794
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->heroPoster:Landroid/widget/ImageView;
 
     invoke-static {p1}, Lcom/mcp2p/media/MediaScreen$Screen;->poster(Lcom/mcp2p/media/Catalog$Movie;)Ljava/lang/String;
@@ -5421,24 +5491,24 @@
 
     invoke-static {v3, v4, v5}, Lcom/mcp2p/media/Images;->load(Landroid/widget/ImageView;Ljava/lang/String;I)V
 
-    .line 738
+    .line 795
     sget-boolean v3, Lcom/mcp2p/media/MediaScreen;->TELEGRAM:Z
 
     if-eqz v3, :cond_2
 
-    .line 739
+    .line 796
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->telegramFound(Lcom/mcp2p/media/Catalog$Movie;)Lcom/mcp2p/media/Catalog$Found;
 
     move-result-object v0
 
     invoke-virtual {p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->showSources(Lcom/mcp2p/media/Catalog$Found;)V
 
-    .line 740
+    .line 797
     invoke-virtual {p0, p1, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->enrichTelegram(Lcom/mcp2p/media/Catalog$Movie;I)V
 
     return-void
 
-    .line 743
+    .line 800
     :cond_2
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->foundAt:Ljava/util/Map;
 
@@ -5454,7 +5524,7 @@
 
     check-cast v3, Ljava/lang/Long;
 
-    .line 744
+    .line 801
     iget-object v4, p0, Lcom/mcp2p/media/MediaScreen$Screen;->found:Ljava/util/Map;
 
     iget-wide v5, p1, Lcom/mcp2p/media/Catalog$Movie;->id:J
@@ -5473,7 +5543,7 @@
 
     if-eqz v4, :cond_3
 
-    .line 745
+    .line 802
     iget-boolean v7, v4, Lcom/mcp2p/media/Catalog$Found;->checked:Z
 
     if-eqz v7, :cond_3
@@ -5498,7 +5568,7 @@
 
     if-eqz v7, :cond_3
 
-    .line 746
+    .line 803
     invoke-virtual {p0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->showSources(Lcom/mcp2p/media/Catalog$Found;)V
 
     goto :goto_4
@@ -5508,7 +5578,7 @@
 
     if-eqz v3, :cond_4
 
-    .line 748
+    .line 805
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v7
@@ -5528,7 +5598,7 @@
     :cond_4
     move-object v4, v1
 
-    .line 749
+    .line 806
     :goto_2
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Screen;->sourceAdapter:Lcom/mcp2p/media/MediaScreen$SourceAdapter;
 
@@ -5538,22 +5608,22 @@
 
     goto :goto_3
 
-    .line 750
+    .line 807
     :cond_5
     const-string v5, "Comprobando que las fuentes tienen gente comparti\u00e9ndolas ahora mismo\u2026"
 
-    .line 749
+    .line 806
     :goto_3
     invoke-virtual {v3, v1, v5}, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->set(Ljava/util/List;Ljava/lang/String;)V
 
-    .line 751
+    .line 808
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->srcCount:Landroid/widget/TextView;
 
     const-string v3, ""
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 752
+    .line 809
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->io:Ljava/util/concurrent/ExecutorService;
 
     new-instance v3, Lcom/mcp2p/media/MediaScreen$Screen$24;
@@ -5562,13 +5632,13 @@
 
     invoke-static {v1, v3}, Lcom/mcp2p/media/MediaScreen$Screen;->exec(Ljava/util/concurrent/ExecutorService;Ljava/lang/Runnable;)V
 
-    .line 791
+    .line 848
     :goto_4
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
     invoke-virtual {p1, v0}, Landroid/widget/ListView;->setSelection(I)V
 
-    .line 792
+    .line 849
     iget-boolean p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz p1, :cond_6
@@ -5584,14 +5654,14 @@
 .method pageDone(I)V
     .locals 2
 
-    .line 494
+    .line 551
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->gen:I
 
     if-eq p1, v0, :cond_0
 
     goto :goto_0
 
-    .line 495
+    .line 552
     :cond_0
     iget p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->pending:I
 
@@ -5607,10 +5677,10 @@
     :cond_1
     const/4 p1, 0x0
 
-    .line 497
+    .line 554
     iput-boolean p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->loading:Z
 
-    .line 498
+    .line 555
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->size()I
@@ -5627,12 +5697,12 @@
 
     if-nez p1, :cond_2
 
-    .line 499
+    .line 556
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->loadMore()V
 
     return-void
 
-    .line 502
+    .line 559
     :cond_2
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->status:Landroid/widget/TextView;
 
@@ -5642,14 +5712,14 @@
 
     move-result v0
 
-    .line 505
+    .line 562
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->query:Ljava/lang/String;
 
     if-eqz v0, :cond_4
 
     if-eqz v1, :cond_3
 
-    .line 503
+    .line 560
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "\u00ab"
@@ -5670,7 +5740,7 @@
 
     goto :goto_1
 
-    .line 504
+    .line 561
     :cond_3
     const-string p0, "Ahora mismo no hay pel\u00edculas con fuentes fiables en castellano."
 
@@ -5679,7 +5749,7 @@
     :cond_4
     if-eqz v1, :cond_5
 
-    .line 505
+    .line 562
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "Resultados de \u00ab"
@@ -5703,7 +5773,7 @@
     :cond_5
     const-string p0, ""
 
-    .line 502
+    .line 559
     :goto_1
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -5719,17 +5789,17 @@
 
     const/high16 v2, 0x41600000    # 14.0f
 
-    .line 1075
+    .line 1132
     invoke-virtual {p0, p1, v2, v0, v1}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object p1
 
     const/16 v0, 0x11
 
-    .line 1076
+    .line 1133
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1077
+    .line 1134
     invoke-virtual {p0, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v0
@@ -5752,10 +5822,10 @@
 
     const/4 v0, 0x1
 
-    .line 1078
+    .line 1135
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    .line 1079
+    .line 1136
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setClickable(Z)V
 
     const v0, -0xe4e1cf
@@ -5764,17 +5834,17 @@
 
     const v2, -0xebe9db
 
-    .line 1080
+    .line 1137
     invoke-virtual {p0, v2, v0, v1}, Lcom/mcp2p/media/MediaScreen$Screen;->states(III)Landroid/graphics/drawable/StateListDrawable;
 
     move-result-object p0
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1081
+    .line 1138
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1082
+    .line 1139
     invoke-static {p1}, Lcom/mcp2p/tv/TvFocus;->markOwnStyle(Landroid/view/View;)V
 
     return-object p1
@@ -5785,10 +5855,10 @@
 
     const-string v0, "resume_"
 
-    .line 897
+    .line 954
     invoke-static {}, Lcom/mcp2p/media/Images;->clearMemory()V
 
-    .line 898
+    .line 955
     iget-object v1, p1, Lcom/mcp2p/media/Sources$Stream;->acestream:Ljava/lang/String;
 
     const-string v2, " \u00b7 "
@@ -5801,22 +5871,22 @@
 
     if-eqz v1, :cond_1
 
-    .line 899
+    .line 956
     new-instance v0, Landroid/content/Intent;
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    .line 900
+    .line 957
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-virtual {v0, v1, v5}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 901
+    .line 958
     iget-object v1, p1, Lcom/mcp2p/media/Sources$Stream;->acestream:Ljava/lang/String;
 
     invoke-virtual {v0, v4, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 902
+    .line 959
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -5847,21 +5917,21 @@
 
     invoke-virtual {v0, v3, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 903
+    .line 960
     const-string p1, "com.mcp2p.app.extra.SOURCE"
 
     const-string v1, "telegram"
 
     invoke-virtual {v0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 904
+    .line 961
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
     return-void
 
-    .line 908
+    .line 965
     :cond_1
     :try_start_0
     iget-object v1, p1, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
@@ -5870,7 +5940,7 @@
 
     invoke-static {v1, v6}, Lcom/mcp2p/media/TorrentFiles;->hint(Ljava/lang/String;I)V
 
-    .line 909
+    .line 966
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cur:Lcom/mcp2p/media/Catalog$Movie;
 
     iget v1, v1, Lcom/mcp2p/media/Catalog$Movie;->runtime:I
@@ -5887,7 +5957,7 @@
 
     invoke-static {v1, v6}, Lcom/mcp2p/media/TorrentFiles;->hintDuration(Ljava/lang/String;I)V
 
-    .line 910
+    .line 967
     :cond_2
     sget-object v1, Lcom/mcp2p/media/TorrentFiles;->FILES:Ljava/util/Map;
 
@@ -5895,28 +5965,28 @@
 
     invoke-interface {v1, v6}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 911
+    .line 968
     sget-object v1, Lcom/mcp2p/media/StreamTuner;->PROGRESS:Ljava/util/Map;
 
     iget-object v6, p1, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
 
     invoke-interface {v1, v6}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 912
+    .line 969
     sget-object v1, Lcom/mcp2p/media/StreamTuner;->READ_AT:Ljava/util/Map;
 
     iget-object v6, p1, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
 
     invoke-interface {v1, v6}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 913
+    .line 970
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cur:Lcom/mcp2p/media/Catalog$Movie;
 
     iget-wide v6, v1, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
     sput-wide v6, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->nowMovie:J
 
-    .line 914
+    .line 971
     iget-wide v6, p0, Lcom/mcp2p/media/MediaScreen$Screen;->startAt:J
 
     const-wide/16 v8, 0x0
@@ -5927,7 +5997,7 @@
 
     goto :goto_1
 
-    .line 915
+    .line 972
     :cond_3
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
@@ -5957,11 +6027,11 @@
 
     move-result-wide v6
 
-    .line 916
+    .line 973
     :goto_1
     iput-wide v8, p0, Lcom/mcp2p/media/MediaScreen$Screen;->startAt:J
 
-    .line 917
+    .line 974
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->watch(Lcom/mcp2p/media/Sources$Stream;)V
 
     const-wide/16 v0, 0x2710
@@ -5970,21 +6040,21 @@
 
     if-lez v0, :cond_4
 
-    .line 918
+    .line 975
     invoke-static {v6, v7}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->seekWhenPlaying(J)V
 
-    .line 919
+    .line 976
     :cond_4
     new-instance v0, Landroid/content/Intent;
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    .line 920
+    .line 977
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-virtual {v0, v1, v5}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 921
+    .line 978
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cur:Lcom/mcp2p/media/Catalog$Movie;
 
     iget-object v1, v1, Lcom/mcp2p/media/Catalog$Movie;->title:Ljava/lang/String;
@@ -5995,7 +6065,7 @@
 
     invoke-virtual {v0, v4, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 922
+    .line 979
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -6018,7 +6088,7 @@
 
     invoke-virtual {v0, v3, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 923
+    .line 980
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-virtual {p1, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
@@ -6030,14 +6100,14 @@
     :catchall_0
     move-exception p1
 
-    .line 925
+    .line 982
     const-string v0, "Mcp2pMedia"
 
     const-string v1, "No se pudo abrir el reproductor"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 926
+    .line 983
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     const-string p1, "No se ha podido abrir el reproductor"
@@ -6056,12 +6126,12 @@
 .method refreshSoon()V
     .locals 2
 
-    .line 539
+    .line 596
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
-    new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$11;
+    new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$12;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen$11;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen$12;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -6071,38 +6141,38 @@
 .method reload()V
     .locals 1
 
-    .line 399
+    .line 447
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->gen:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->gen:I
 
-    .line 400
+    .line 448
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movies:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
     const/4 v0, 0x0
 
-    .line 401
+    .line 449
     iput v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->page:I
 
-    .line 402
+    .line 450
     iput-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->end:Z
 
-    .line 403
+    .line 451
     iput-boolean v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->loading:Z
 
-    .line 404
+    .line 452
     iput v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->pending:I
 
-    .line 405
+    .line 453
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->movieAdapter:Lcom/mcp2p/media/MediaScreen$MovieAdapter;
 
     invoke-virtual {v0}, Lcom/mcp2p/media/MediaScreen$MovieAdapter;->notifyDataSetChanged()V
 
-    .line 406
+    .line 454
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->loadMore()V
 
     return-void
@@ -6111,17 +6181,17 @@
 .method round(II)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 1140
+    .line 1197
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1141
+    .line 1198
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     int-to-float p1, p2
 
-    .line 1142
+    .line 1199
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result p0
@@ -6136,7 +6206,7 @@
 .method saveCount(JI)V
     .locals 2
 
-    .line 534
+    .line 591
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     const-string v0, "mcp2p_media"
@@ -6173,7 +6243,7 @@
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 535
+    .line 592
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -6196,7 +6266,7 @@
 .method saveSources(Landroid/content/SharedPreferences;Ljava/lang/String;Ljava/lang/String;)V
     .locals 1
 
-    .line 600
+    .line 657
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
@@ -6223,31 +6293,31 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 601
+    .line 658
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->makeCatalog()V
 
-    .line 602
+    .line 659
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->counts:Ljava/util/Map;
 
     invoke-interface {p1}, Ljava/util/Map;->clear()V
 
-    .line 603
+    .line 660
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->found:Ljava/util/Map;
 
     invoke-interface {p1}, Ljava/util/Map;->clear()V
 
-    .line 604
+    .line 661
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->clearCountCache()V
 
-    .line 605
+    .line 662
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->foundAt:Ljava/util/Map;
 
     invoke-interface {p1}, Ljava/util/Map;->clear()V
 
-    .line 606
+    .line 663
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->reload()V
 
-    .line 607
+    .line 664
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     const-string p1, "Fuentes guardadas"
@@ -6266,17 +6336,17 @@
 .method selectTab(Ljava/lang/String;)V
     .locals 3
 
-    .line 389
+    .line 437
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->kind:Ljava/lang/String;
 
     const/4 v0, 0x0
 
-    .line 390
+    .line 438
     iput-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->query:Ljava/lang/String;
 
     const/4 v0, 0x0
 
-    .line 391
+    .line 439
     :goto_0
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tabsRow:Landroid/widget/LinearLayout;
 
@@ -6286,14 +6356,14 @@
 
     if-ge v0, v1, :cond_0
 
-    .line 392
+    .line 440
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tabsRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 393
+    .line 441
     move-object v2, v1
 
     check-cast v2, Landroid/widget/TextView;
@@ -6312,7 +6382,7 @@
 
     goto :goto_0
 
-    .line 395
+    .line 443
     :cond_0
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->reload()V
 
@@ -6322,7 +6392,7 @@
 .method show()V
     .locals 4
 
-    .line 324
+    .line 372
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -6333,16 +6403,16 @@
 
     const v1, -0xf4f3ec
 
-    .line 325
+    .line 373
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    .line 326
+    .line 374
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->buildCatalog()V
 
-    .line 327
+    .line 375
     invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->buildDetail()V
 
-    .line 328
+    .line 376
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->root:Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->catalogView:Landroid/widget/LinearLayout;
@@ -6355,7 +6425,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 329
+    .line 377
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->root:Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailView:Landroid/widget/LinearLayout;
@@ -6366,28 +6436,28 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 330
+    .line 378
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailView:Landroid/widget/LinearLayout;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 331
+    .line 379
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->root:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->setContentView(Landroid/view/View;)V
 
-    .line 332
+    .line 380
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    .line 333
+    .line 381
     new-instance v1, Lcom/mcp2p/media/MediaScreen$BackKeys;
 
     invoke-virtual {v0}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
@@ -6398,7 +6468,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setCallback(Landroid/view/Window$Callback;)V
 
-    .line 334
+    .line 382
     const-string v0, "popular"
 
     invoke-virtual {p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->selectTab(Ljava/lang/String;)V
@@ -6409,10 +6479,10 @@
 .method showSources(Lcom/mcp2p/media/Catalog$Found;)V
     .locals 5
 
-    .line 796
+    .line 853
     iget-object v0, p1, Lcom/mcp2p/media/Catalog$Found;->streams:Ljava/util/List;
 
-    .line 797
+    .line 854
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->srcCount:Landroid/widget/TextView;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -6437,14 +6507,14 @@
     :goto_0
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 798
+    .line 855
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
 
     if-eqz v1, :cond_1
 
-    .line 799
+    .line 856
     const-string v1, "Ahora mismo no hay ninguna versi\u00f3n en castellano con suficientes fuentes para verse bien (m\u00ednimo 10 semillas). Vuelve a mirarlo m\u00e1s adelante."
 
     goto :goto_1
@@ -6452,7 +6522,7 @@
     :cond_1
     const/4 v1, 0x0
 
-    .line 801
+    .line 858
     :goto_1
     iget-object v2, p1, Lcom/mcp2p/media/Catalog$Found;->failed:Ljava/util/List;
 
@@ -6468,7 +6538,7 @@
 
     if-nez v2, :cond_2
 
-    .line 802
+    .line 859
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -6505,7 +6575,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 803
+    .line 860
     :cond_2
     new-instance p1, Ljava/util/ArrayList;
 
@@ -6513,21 +6583,21 @@
 
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->shownStreams:Ljava/util/List;
 
-    .line 804
+    .line 861
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->sourceAdapter:Lcom/mcp2p/media/MediaScreen$SourceAdapter;
 
     invoke-virtual {p1, v0, v1}, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->set(Ljava/util/List;Ljava/lang/String;)V
 
-    .line 805
+    .line 862
     iget-boolean p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz p1, :cond_3
 
     iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->list:Landroid/widget/ListView;
 
-    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$16;
+    new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen$15;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/media/MediaScreen$Screen$16;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+    invoke-direct {v0, p0}, Lcom/mcp2p/media/MediaScreen$Screen$15;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
 
     invoke-virtual {p1, v0}, Landroid/widget/ListView;->post(Ljava/lang/Runnable;)Z
 
@@ -6538,45 +6608,45 @@
 .method shutdown()V
     .locals 2
 
-    .line 306
+    .line 354
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->gen:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->gen:I
 
-    .line 307
+    .line 355
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->watchGen:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->watchGen:I
 
-    .line 308
+    .line 356
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailGen:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->detailGen:I
 
-    .line 309
+    .line 357
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->main:Landroid/os/Handler;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 310
+    .line 358
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->io:Ljava/util/concurrent/ExecutorService;
 
     invoke-interface {v0}, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;
 
-    .line 311
+    .line 359
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->checks:Ljava/util/concurrent/ExecutorService;
 
     invoke-interface {v0}, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;
 
-    .line 312
+    .line 360
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cat:Lcom/mcp2p/media/Catalog;
 
     if-eqz p0, :cond_0
@@ -6590,14 +6660,14 @@
 .method states(III)Landroid/graphics/drawable/StateListDrawable;
     .locals 2
 
-    .line 1147
+    .line 1204
     invoke-virtual {p0, p2, p3}, Lcom/mcp2p/media/MediaScreen$Screen;->round(II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object p2
 
     const/high16 v0, 0x40200000    # 2.5f
 
-    .line 1148
+    .line 1205
     invoke-virtual {p0, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v0
@@ -6606,14 +6676,14 @@
 
     invoke-virtual {p2, v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 1149
+    .line 1206
     new-instance v0, Landroid/graphics/drawable/StateListDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
 
     const v1, 0x101009c
 
-    .line 1150
+    .line 1207
     filled-new-array {v1}, [I
 
     move-result-object v1
@@ -6622,7 +6692,7 @@
 
     const v1, 0x10100a7
 
-    .line 1151
+    .line 1208
     filled-new-array {v1}, [I
 
     move-result-object v1
@@ -6631,7 +6701,7 @@
 
     const/4 p2, 0x0
 
-    .line 1152
+    .line 1209
     new-array p2, p2, [I
 
     invoke-virtual {p0, p1, p3}, Lcom/mcp2p/media/MediaScreen$Screen;->round(II)Landroid/graphics/drawable/GradientDrawable;
@@ -6668,7 +6738,7 @@
     :goto_1
     const/16 v2, 0x12
 
-    .line 1101
+    .line 1158
     invoke-virtual {p0, v0, v1, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->states(III)Landroid/graphics/drawable/StateListDrawable;
 
     move-result-object p0
@@ -6684,13 +6754,13 @@
     :cond_2
     const p0, -0x726d56
 
-    .line 1102
+    .line 1159
     :goto_2
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setTextColor(I)V
 
     if-eqz p2, :cond_3
 
-    .line 1103
+    .line 1160
     sget-object p0, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     goto :goto_3
@@ -6707,12 +6777,12 @@
 .method telegramFound(Lcom/mcp2p/media/Catalog$Movie;)Lcom/mcp2p/media/Catalog$Found;
     .locals 7
 
-    .line 874
+    .line 931
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 875
+    .line 932
     sget-object v0, Lcom/mcp2p/media/MediaScreen;->TG_VERSIONS:Ljava/util/Map;
 
     iget-wide v1, p1, Lcom/mcp2p/media/Catalog$Movie;->id:J
@@ -6731,7 +6801,7 @@
 
     if-eqz p1, :cond_4
 
-    .line 877
+    .line 934
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -6749,29 +6819,29 @@
 
     check-cast v1, [Ljava/lang/String;
 
-    .line 878
+    .line 935
     new-instance v2, Lcom/mcp2p/media/Sources$Stream;
 
     invoke-direct {v2}, Lcom/mcp2p/media/Sources$Stream;-><init>()V
 
-    .line 879
+    .line 936
     const-string v3, "Telegram"
 
     iput-object v3, v2, Lcom/mcp2p/media/Sources$Stream;->addon:Ljava/lang/String;
 
     const/4 v3, 0x0
 
-    .line 880
+    .line 937
     aget-object v4, v1, v3
 
     iput-object v4, v2, Lcom/mcp2p/media/Sources$Stream;->title:Ljava/lang/String;
 
-    .line 881
+    .line 938
     aget-object v4, v1, v0
 
     iput-object v4, v2, Lcom/mcp2p/media/Sources$Stream;->acestream:Ljava/lang/String;
 
-    .line 882
+    .line 939
     aget-object v4, v1, v0
 
     const-string v5, "acestream://"
@@ -6792,10 +6862,10 @@
 
     move-result-object v4
 
-    .line 883
+    .line 940
     iput-object v4, v2, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
 
-    .line 884
+    .line 941
     aget-object v1, v1, v3
 
     sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -6804,7 +6874,7 @@
 
     move-result-object v1
 
-    .line 885
+    .line 942
     const-string v3, "2160"
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -6831,7 +6901,7 @@
 
     goto :goto_1
 
-    .line 886
+    .line 943
     :cond_0
     const-string v3, "1080"
 
@@ -6863,21 +6933,21 @@
 
     goto :goto_2
 
-    .line 885
+    .line 942
     :cond_3
     :goto_1
     const-string v1, "4K"
 
-    .line 886
+    .line 943
     :goto_2
     iput-object v1, v2, Lcom/mcp2p/media/Sources$Stream;->quality:Ljava/lang/String;
 
-    .line 887
+    .line 944
     invoke-interface {p0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_0
 
-    .line 890
+    .line 947
     :cond_4
     new-instance p1, Lcom/mcp2p/media/Catalog$Found;
 
@@ -6887,7 +6957,7 @@
 
     invoke-direct {p1, p0, v1}, Lcom/mcp2p/media/Catalog$Found;-><init>(Ljava/util/List;Ljava/util/List;)V
 
-    .line 891
+    .line 948
     iput-boolean v0, p1, Lcom/mcp2p/media/Catalog$Found;->checked:Z
 
     return-object p1
@@ -6896,25 +6966,25 @@
 .method text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
     .locals 1
 
-    .line 1065
+    .line 1122
     new-instance v0, Landroid/widget/TextView;
 
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1066
+    .line 1123
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1067
+    .line 1124
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1068
+    .line 1125
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
     if-eqz p4, :cond_0
 
-    .line 1069
+    .line 1126
     sget-object p0, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
@@ -6922,7 +6992,7 @@
     :cond_0
     const/4 p0, 0x0
 
-    .line 1070
+    .line 1127
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
     return-object v0
@@ -6931,7 +7001,7 @@
 .method urlField(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/EditText;
     .locals 1
 
-    .line 618
+    .line 675
     new-instance v0, Landroid/widget/EditText;
 
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -6940,23 +7010,23 @@
 
     const/4 p0, 0x1
 
-    .line 619
+    .line 676
     invoke-virtual {v0, p0}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 620
+    .line 677
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 621
+    .line 678
     invoke-virtual {v0, p2}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
     const/high16 p0, 0x41600000    # 14.0f
 
-    .line 622
+    .line 679
     invoke-virtual {v0, p0}, Landroid/widget/EditText;->setTextSize(F)V
 
     const/16 p0, 0x11
 
-    .line 623
+    .line 680
     invoke-virtual {v0, p0}, Landroid/widget/EditText;->setInputType(I)V
 
     return-object v0
@@ -6965,7 +7035,7 @@
 .method verify(Lcom/mcp2p/media/Catalog$Movie;I)V
     .locals 2
 
-    .line 468
+    .line 525
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->checks:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, Lcom/mcp2p/media/MediaScreen$Screen$26;
@@ -6980,7 +7050,7 @@
 .method watch(Lcom/mcp2p/media/Sources$Stream;)V
     .locals 9
 
-    .line 949
+    .line 1006
     iget v0, p0, Lcom/mcp2p/media/MediaScreen$Screen;->watchGen:I
 
     const/4 v1, 0x1
@@ -6989,33 +7059,33 @@
 
     iput v4, p0, Lcom/mcp2p/media/MediaScreen$Screen;->watchGen:I
 
-    .line 950
+    .line 1007
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v5
 
-    .line 951
+    .line 1008
     iget-object v8, p0, Lcom/mcp2p/media/MediaScreen$Screen;->cur:Lcom/mcp2p/media/Catalog$Movie;
 
-    .line 952
+    .line 1009
     new-instance v0, Ljava/lang/Thread;
 
-    new-instance v2, Lcom/mcp2p/media/MediaScreen$Screen$0;
+    new-instance v2, Lcom/mcp2p/media/MediaScreen$Screen$1;
 
     move-object v3, p0
 
     move-object v7, p1
 
-    invoke-direct/range {v2 .. v8}, Lcom/mcp2p/media/MediaScreen$Screen$0;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;IJLcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;)V
+    invoke-direct/range {v2 .. v8}, Lcom/mcp2p/media/MediaScreen$Screen$1;-><init>(Lcom/mcp2p/media/MediaScreen$Screen;IJLcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Catalog$Movie;)V
 
     const-string p0, "mcp2p-vigila-fuente"
 
     invoke-direct {v0, v2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 986
+    .line 1043
     invoke-virtual {v0, v1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 987
+    .line 1044
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     return-void
@@ -7024,7 +7094,7 @@
 .method wrap(Landroid/view/View;)Landroid/view/View;
     .locals 4
 
-    .line 1133
+    .line 1190
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -7033,7 +7103,7 @@
 
     const/high16 v1, 0x41b00000    # 22.0f
 
-    .line 1134
+    .line 1191
     invoke-virtual {p0, v1}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v2
@@ -7052,7 +7122,7 @@
 
     invoke-virtual {v0, v2, v3, p0, v1}, Landroid/widget/FrameLayout;->setPadding(IIII)V
 
-    .line 1135
+    .line 1192
     invoke-virtual {v0, p1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
     return-object v0

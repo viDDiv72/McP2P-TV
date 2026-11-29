@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Landroid/view/View$OnLongClickListener;
 
 
 # instance fields
@@ -28,7 +28,7 @@
 
 
 # virtual methods
-.method public final onClick(Landroid/content/DialogInterface;I)V
+.method public final onLongClick(Landroid/view/View;)Z
     .locals 1
 
     .line 0
@@ -36,7 +36,9 @@
 
     iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$34;->f$1:Lcom/mcp2p/tv/HomeScreen$PlaylistItem;
 
-    invoke-virtual {v0, p0, p1, p2}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$listOptions$25$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;Landroid/content/DialogInterface;I)V
+    invoke-virtual {v0, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$listCard$21$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;Landroid/view/View;)Z
 
-    return-void
+    move-result p0
+
+    return p0
 .end method

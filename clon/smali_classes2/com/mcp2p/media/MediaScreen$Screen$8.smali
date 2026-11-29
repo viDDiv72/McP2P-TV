@@ -48,7 +48,7 @@
 
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$8;->f$3:Lcom/mcp2p/media/Catalog$Found;
 
-    invoke-virtual {v0, v1, v2, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$openMovie$19$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;)V
+    invoke-virtual {v0, v1, v2, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$openMovie$21$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;Lcom/mcp2p/media/Catalog$Found;)V
 
     return-void
 .end method

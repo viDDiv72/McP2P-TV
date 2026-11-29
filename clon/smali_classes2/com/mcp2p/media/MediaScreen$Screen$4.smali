@@ -3,23 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-.field public final synthetic f$1:Lcom/mcp2p/media/Catalog$Movie;
-
-.field public final synthetic f$2:I
-
-.field public final synthetic f$3:J
-
-.field public final synthetic f$4:Lcom/mcp2p/media/Sources$Stream;
+.field public final synthetic f$1:[Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;Lcom/mcp2p/media/Catalog$Movie;IJLcom/mcp2p/media/Sources$Stream;)V
+.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;[Ljava/lang/String;)V
     .locals 0
 
     .line 0
@@ -27,34 +21,22 @@
 
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    iput-object p2, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$1:Lcom/mcp2p/media/Catalog$Movie;
-
-    iput p3, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$2:I
-
-    iput-wide p4, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$3:J
-
-    iput-object p6, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$4:Lcom/mcp2p/media/Sources$Stream;
+    iput-object p2, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$1:[Ljava/lang/String;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 6
+.method public final onClick(Landroid/view/View;)V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$1:Lcom/mcp2p/media/Catalog$Movie;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$1:[Ljava/lang/String;
 
-    iget v2, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$2:I
-
-    iget-wide v3, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$3:J
-
-    iget-object v5, p0, Lcom/mcp2p/media/MediaScreen$Screen$4;->f$4:Lcom/mcp2p/media/Sources$Stream;
-
-    invoke-virtual/range {v0 .. v5}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$fallback$25$com-mcp2p-media-MediaScreen$Screen(Lcom/mcp2p/media/Catalog$Movie;IJLcom/mcp2p/media/Sources$Stream;)V
+    invoke-virtual {v0, p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$buildCatalog$1$com-mcp2p-media-MediaScreen$Screen([Ljava/lang/String;Landroid/view/View;)V
 
     return-void
 .end method

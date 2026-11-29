@@ -42,7 +42,7 @@
 
     iget p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$25;->f$2:I
 
-    invoke-virtual {v0, v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$enrichTelegram$22$com-mcp2p-media-MediaScreen$Screen(Lcom/mcp2p/media/Catalog$Movie;I)V
+    invoke-virtual {v0, v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$enrichTelegram$24$com-mcp2p-media-MediaScreen$Screen(Lcom/mcp2p/media/Catalog$Movie;I)V
 
     return-void
 .end method

@@ -30,7 +30,7 @@
     .line 0
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$14;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$buildHero$16$com-mcp2p-media-MediaScreen$Screen(Landroid/view/View;)V
+    invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$buildHero$19$com-mcp2p-media-MediaScreen$Screen(Landroid/view/View;)V
 
     return-void
 .end method

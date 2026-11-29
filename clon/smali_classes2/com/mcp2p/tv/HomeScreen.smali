@@ -83,7 +83,7 @@
 
     sput-object v0, Lcom/mcp2p/tv/HomeScreen;->LIST_COLORS:[I
 
-    .line 724
+    .line 736
     new-instance v0, Landroid/util/LruCache;
 
     const/16 v1, 0x1e
@@ -94,14 +94,14 @@
 
     const/4 v0, 0x2
 
-    .line 725
+    .line 737
     invoke-static {v0}, Ljava/util/concurrent/Executors;->newFixedThreadPool(I)Ljava/util/concurrent/ExecutorService;
 
     move-result-object v0
 
     sput-object v0, Lcom/mcp2p/tv/HomeScreen;->LOGO_POOL:Ljava/util/concurrent/ExecutorService;
 
-    .line 726
+    .line 738
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -137,7 +137,7 @@
 .method static asRuntime(Ljava/lang/Throwable;)Ljava/lang/RuntimeException;
     .locals 1
 
-    .line 599
+    .line 611
     instance-of v0, p0, Ljava/lang/RuntimeException;
 
     if-eqz v0, :cond_0
@@ -146,20 +146,20 @@
 
     return-object p0
 
-    .line 600
+    .line 612
     :cond_0
     instance-of v0, p0, Ljava/lang/Error;
 
     if-nez v0, :cond_1
 
-    .line 601
+    .line 613
     new-instance v0, Ljava/lang/RuntimeException;
 
     invoke-direct {v0, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
 
     return-object v0
 
-    .line 600
+    .line 612
     :cond_1
     check-cast p0, Ljava/lang/Error;
 
@@ -174,7 +174,7 @@
         }
     .end annotation
 
-    .line 592
+    .line 604
     :try_start_0
     invoke-virtual {p0, p1, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -187,7 +187,7 @@
     :catch_0
     move-exception p0
 
-    .line 594
+    .line 606
     invoke-virtual {p0}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
 
     move-result-object p0
@@ -369,7 +369,7 @@
 
     const/4 v0, 0x0
 
-    .line 753
+    .line 765
     :try_start_0
     new-instance v1, Ljava/net/URL;
 
@@ -385,21 +385,21 @@
 
     const/16 v1, 0x1388
 
-    .line 754
+    .line 766
     :try_start_1
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
     const/16 v1, 0x1f40
 
-    .line 755
+    .line 767
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
     const/4 v1, 0x1
 
-    .line 756
+    .line 768
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 757
+    .line 769
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getContentLength()I
 
     move-result v2
@@ -412,13 +412,13 @@
 
     if-eqz p0, :cond_0
 
-    .line 780
+    .line 792
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_0
     return-object v0
 
-    .line 759
+    .line 771
     :cond_1
     :try_start_2
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
@@ -427,7 +427,7 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_3
 
-    .line 760
+    .line 772
     :try_start_3
     new-instance v4, Ljava/io/ByteArrayOutputStream;
 
@@ -435,10 +435,10 @@
 
     const/16 v5, 0x4000
 
-    .line 761
+    .line 773
     new-array v5, v5, [B
 
-    .line 763
+    .line 775
     :cond_2
     invoke-virtual {v2, v5}, Ljava/io/InputStream;->read([B)I
 
@@ -448,10 +448,10 @@
 
     if-lez v6, :cond_5
 
-    .line 764
+    .line 776
     invoke-virtual {v4, v5, v7, v6}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
-    .line 765
+    .line 777
     invoke-virtual {v4}, Ljava/io/ByteArrayOutputStream;->size()I
 
     move-result v6
@@ -462,7 +462,7 @@
 
     if-eqz v2, :cond_3
 
-    .line 768
+    .line 780
     :try_start_4
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
     :try_end_4
@@ -471,13 +471,13 @@
     :cond_3
     if-eqz p0, :cond_4
 
-    .line 780
+    .line 792
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_4
     return-object v0
 
-    .line 767
+    .line 779
     :cond_5
     :try_start_5
     invoke-virtual {v4}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
@@ -488,25 +488,25 @@
 
     if-eqz v2, :cond_6
 
-    .line 768
+    .line 780
     :try_start_6
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 
-    .line 769
+    .line 781
     :cond_6
     new-instance v2, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v2}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 770
+    .line 782
     iput-boolean v1, v2, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 771
+    .line 783
     array-length v4, v3
 
     invoke-static {v3, v7, v4, v2}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    .line 773
+    .line 785
     :goto_0
     iget v4, v2, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
@@ -524,16 +524,16 @@
 
     goto :goto_1
 
-    .line 774
+    .line 786
     :cond_7
     new-instance p1, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {p1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 775
+    .line 787
     iput v1, p1, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
-    .line 776
+    .line 788
     array-length v1, v3
 
     invoke-static {v3, v7, v1, p1}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
@@ -544,7 +544,7 @@
 
     if-eqz p0, :cond_8
 
-    .line 780
+    .line 792
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_8
@@ -561,7 +561,7 @@
 
     if-eqz v2, :cond_a
 
-    .line 759
+    .line 771
     :try_start_7
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
     :try_end_7
@@ -587,7 +587,7 @@
     :catchall_3
     if-eqz p0, :cond_b
 
-    .line 780
+    .line 792
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_b
@@ -597,7 +597,7 @@
 .method static greeting()Ljava/lang/String;
     .locals 3
 
-    .line 1667
+    .line 1699
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v0
@@ -616,7 +616,7 @@
 
     if-ge v0, v2, :cond_0
 
-    .line 1668
+    .line 1700
     const-string v0, "Buenos d\u00edas"
 
     return-object v0
@@ -628,12 +628,12 @@
 
     if-ge v0, v1, :cond_1
 
-    .line 1669
+    .line 1701
     const-string v0, "Buenas tardes"
 
     return-object v0
 
-    .line 1670
+    .line 1702
     :cond_1
     const-string v0, "Buenas noches"
 
@@ -653,12 +653,12 @@
         }
     .end annotation
 
-    .line 704
+    .line 716
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    .line 706
+    .line 718
     :try_start_0
     new-instance v1, Lorg/json/JSONArray;
 
@@ -678,7 +678,7 @@
 
     const/4 p0, 0x0
 
-    .line 707
+    .line 719
     :goto_0
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
@@ -708,7 +708,7 @@
     :catchall_0
     move-exception p0
 
-    .line 709
+    .line 721
     const-string v1, "Mcp2pHome"
 
     const-string v2, "hidden_lists ilegible"
@@ -731,12 +731,12 @@
         }
     .end annotation
 
-    .line 681
+    .line 693
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 683
+    .line 695
     :try_start_0
     new-instance v1, Lorg/json/JSONArray;
 
@@ -756,7 +756,7 @@
 
     const/4 p0, 0x0
 
-    .line 684
+    .line 696
     :goto_0
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
@@ -864,18 +864,18 @@
 
     if-nez p0, :cond_0
 
-    .line 1674
+    .line 1706
     const-string p0, "?"
 
     return-object p0
 
-    .line 1675
+    .line 1707
     :cond_0
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1676
+    .line 1708
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
@@ -897,7 +897,7 @@
 
     aget-object v4, p0, v3
 
-    .line 1677
+    .line 1709
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v5
@@ -906,13 +906,13 @@
 
     goto :goto_1
 
-    .line 1678
+    .line 1710
     :cond_1
     invoke-virtual {v4, v2}, Ljava/lang/String;->codePointAt(I)I
 
     move-result v4
 
-    .line 1679
+    .line 1711
     invoke-static {v4}, Ljava/lang/Character;->isLetterOrDigit(I)Z
 
     move-result v5
@@ -925,7 +925,7 @@
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->appendCodePoint(I)Ljava/lang/StringBuilder;
 
-    .line 1680
+    .line 1712
     :cond_2
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
@@ -943,7 +943,7 @@
 
     goto :goto_0
 
-    .line 1682
+    .line 1714
     :cond_4
     :goto_2
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
@@ -1103,7 +1103,7 @@
 .method static synthetic lambda$loadLogo$0(Ljava/lang/String;Landroid/widget/ImageView;Landroid/graphics/Bitmap;Landroid/view/View;)V
     .locals 1
 
-    .line 742
+    .line 754
     invoke-virtual {p1}, Landroid/widget/ImageView;->getTag()Ljava/lang/Object;
 
     move-result-object v0
@@ -1114,12 +1114,12 @@
 
     if-eqz p0, :cond_0
 
-    .line 743
+    .line 755
     invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     const/16 p0, 0x8
 
-    .line 744
+    .line 756
     invoke-virtual {p3, p0}, Landroid/view/View;->setVisibility(I)V
 
     :cond_0
@@ -1131,7 +1131,7 @@
 
     const/16 v0, 0x100
 
-    .line 738
+    .line 750
     invoke-static {p0, v0}, Lcom/mcp2p/tv/HomeScreen;->fetch(Ljava/lang/String;I)Landroid/graphics/Bitmap;
 
     move-result-object v0
@@ -1140,13 +1140,13 @@
 
     return-void
 
-    .line 740
+    .line 752
     :cond_0
     sget-object v1, Lcom/mcp2p/tv/HomeScreen;->LOGOS:Landroid/util/LruCache;
 
     invoke-virtual {v1, p0, v0}, Landroid/util/LruCache;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 741
+    .line 753
     sget-object v1, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lcom/mcp2p/tv/HomeScreen$1;
@@ -1166,22 +1166,22 @@
         }
     .end annotation
 
-    .line 626
+    .line 638
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object v0
 
-    .line 627
+    .line 639
     new-instance v1, Lcom/mcp2p/tv/HomeScreen$Data;
 
     invoke-direct {v1}, Lcom/mcp2p/tv/HomeScreen$Data;-><init>()V
 
-    .line 628
+    .line 640
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->hiddenLists(Landroid/content/Context;)Ljava/util/Set;
 
     move-result-object p0
 
-    .line 629
+    .line 641
     const-string v2, "SELECT p._id, p.name, p.source, (SELECT COUNT(*) FROM playlist_entries e WHERE e.playlist_id=p._id) FROM playlists p WHERE p.parent_playlist_id IS NULL ORDER BY p.sort_position ASC, p.created_at DESC, p._id DESC"
 
     const/4 v3, 0x0
@@ -1190,7 +1190,7 @@
 
     move-result-object v2
 
-    .line 633
+    .line 645
     :goto_0
     :try_start_0
     invoke-interface {v2}, Landroid/database/Cursor;->moveToNext()Z
@@ -1213,20 +1213,20 @@
 
     if-eqz v4, :cond_5
 
-    .line 634
+    .line 646
     :try_start_1
     new-instance v4, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;
 
     invoke-direct {v4}, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;-><init>()V
 
-    .line 635
+    .line 647
     invoke-interface {v2, v5}, Landroid/database/Cursor;->getLong(I)J
 
     move-result-wide v11
 
     iput-wide v11, v4, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
 
-    .line 636
+    .line 648
     invoke-interface {v2, v10}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v5
@@ -1245,7 +1245,7 @@
     :goto_1
     iput-object v5, v4, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->name:Ljava/lang/String;
 
-    .line 637
+    .line 649
     invoke-interface {v2, v9}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v5
@@ -1262,14 +1262,14 @@
     :goto_2
     iput-object v8, v4, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->source:Ljava/lang/String;
 
-    .line 638
+    .line 650
     invoke-interface {v2, v7}, Landroid/database/Cursor;->getInt(I)I
 
     move-result v5
 
     iput v5, v4, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->count:I
 
-    .line 639
+    .line 651
     const-string v5, "https://archive.org/download/cajab/cajab.txt"
 
     iget-object v7, v4, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->source:Ljava/lang/String;
@@ -1282,13 +1282,13 @@
 
     goto :goto_0
 
-    .line 640
+    .line 652
     :cond_2
     iget-object v5, v1, Lcom/mcp2p/tv/HomeScreen$Data;->all:Ljava/util/List;
 
     invoke-interface {v5, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 641
+    .line 653
     iget-wide v7, v4, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
 
     invoke-static {v7, v8}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1303,7 +1303,7 @@
 
     goto :goto_0
 
-    .line 642
+    .line 654
     :cond_3
     iget v5, v1, Lcom/mcp2p/tv/HomeScreen$Data;->totalLists:I
 
@@ -1311,7 +1311,7 @@
 
     iput v5, v1, Lcom/mcp2p/tv/HomeScreen$Data;->totalLists:I
 
-    .line 643
+    .line 655
     iget-object v5, v1, Lcom/mcp2p/tv/HomeScreen$Data;->lists:Ljava/util/List;
 
     invoke-interface {v5}, Ljava/util/List;->size()I
@@ -1322,7 +1322,7 @@
 
     goto :goto_0
 
-    .line 644
+    .line 656
     :cond_4
     iget-object v5, v1, Lcom/mcp2p/tv/HomeScreen$Data;->lists:Ljava/util/List;
 
@@ -1332,18 +1332,18 @@
 
     goto :goto_0
 
-    .line 647
+    .line 659
     :cond_5
     invoke-interface {v2}, Landroid/database/Cursor;->close()V
 
-    .line 649
+    .line 661
     const-string p0, "SELECT p._id, p.name, e.title, e.input, e.tvg_logo FROM playlist_entries e INNER JOIN playlists p ON p._id=e.playlist_id WHERE e.favorite=1 AND e.entry_type=\'media\' ORDER BY p.name COLLATE NOCASE ASC, e.position ASC LIMIT 12"
 
     invoke-virtual {v0, p0, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
     move-result-object p0
 
-    .line 653
+    .line 665
     :goto_3
     :try_start_2
     invoke-interface {p0}, Landroid/database/Cursor;->moveToNext()Z
@@ -1352,19 +1352,19 @@
 
     if-eqz v2, :cond_a
 
-    .line 654
+    .line 666
     new-instance v2, Lcom/mcp2p/tv/HomeScreen$FavItem;
 
     invoke-direct {v2}, Lcom/mcp2p/tv/HomeScreen$FavItem;-><init>()V
 
-    .line 655
+    .line 667
     invoke-interface {p0, v5}, Landroid/database/Cursor;->getLong(I)J
 
     move-result-wide v11
 
     iput-wide v11, v2, Lcom/mcp2p/tv/HomeScreen$FavItem;->playlistId:J
 
-    .line 656
+    .line 668
     invoke-interface {p0, v10}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v4
@@ -1383,7 +1383,7 @@
     :goto_4
     iput-object v4, v2, Lcom/mcp2p/tv/HomeScreen$FavItem;->playlistName:Ljava/lang/String;
 
-    .line 657
+    .line 669
     invoke-interface {p0, v9}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v4
@@ -1402,7 +1402,7 @@
     :goto_5
     iput-object v4, v2, Lcom/mcp2p/tv/HomeScreen$FavItem;->title:Ljava/lang/String;
 
-    .line 658
+    .line 670
     invoke-interface {p0, v7}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v4
@@ -1421,7 +1421,7 @@
     :goto_6
     iput-object v4, v2, Lcom/mcp2p/tv/HomeScreen$FavItem;->input:Ljava/lang/String;
 
-    .line 659
+    .line 671
     invoke-interface {p0, v6}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v4
@@ -1440,7 +1440,7 @@
     :goto_7
     iput-object v4, v2, Lcom/mcp2p/tv/HomeScreen$FavItem;->logo:Ljava/lang/String;
 
-    .line 660
+    .line 672
     iget-object v4, v1, Lcom/mcp2p/tv/HomeScreen$Data;->favs:Ljava/util/List;
 
     invoke-interface {v4, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -1449,11 +1449,11 @@
 
     goto :goto_3
 
-    .line 663
+    .line 675
     :cond_a
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
-    .line 665
+    .line 677
     invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen;->countFavorites(Landroid/database/sqlite/SQLiteDatabase;)I
 
     move-result p0
@@ -1465,31 +1465,31 @@
     :catchall_0
     move-exception v0
 
-    .line 663
+    .line 675
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
-    .line 664
+    .line 676
     throw v0
 
     :catchall_1
     move-exception p0
 
-    .line 647
+    .line 659
     invoke-interface {v2}, Landroid/database/Cursor;->close()V
 
-    .line 648
+    .line 660
     throw p0
 .end method
 
 .method static loadLogo(Landroid/widget/ImageView;Ljava/lang/String;Landroid/view/View;)V
     .locals 2
 
-    .line 729
+    .line 741
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
 
     if-eqz p1, :cond_2
 
-    .line 730
+    .line 742
     const-string v0, "http://"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -1508,7 +1508,7 @@
 
     goto :goto_0
 
-    .line 731
+    .line 743
     :cond_0
     sget-object v0, Lcom/mcp2p/tv/HomeScreen;->LOGOS:Landroid/util/LruCache;
 
@@ -1520,17 +1520,17 @@
 
     if-eqz v0, :cond_1
 
-    .line 733
+    .line 745
     invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     const/16 p0, 0x8
 
-    .line 734
+    .line 746
     invoke-virtual {p2, p0}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 
-    .line 737
+    .line 749
     :cond_1
     sget-object v0, Lcom/mcp2p/tv/HomeScreen;->LOGO_POOL:Ljava/util/concurrent/ExecutorService;
 
@@ -1550,13 +1550,13 @@
 
     const-string v0, "com.mcp2p.app.ui."
 
-    .line 557
+    .line 569
     :try_start_0
     new-instance v1, Landroid/content/Intent;
 
     invoke-direct {v1}, Landroid/content/Intent;-><init>()V
 
-    .line 558
+    .line 570
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -1569,7 +1569,7 @@
 
     invoke-virtual {v1, p0, v0}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 559
+    .line 571
     invoke-virtual {p0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -1579,7 +1579,7 @@
     :catchall_0
     move-exception p0
 
-    .line 561
+    .line 573
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "No se pudo abrir "
@@ -1764,27 +1764,27 @@
 .method static openPlaylistFromHome(Landroid/app/Activity;JZ)V
     .locals 2
 
-    .line 566
+    .line 578
     new-instance v0, Landroid/content/Intent;
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    .line 567
+    .line 579
     const-string v1, "com.mcp2p.app.ui.PlaylistDetailActivity"
 
     invoke-virtual {v0, p0, v1}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 568
+    .line 580
     const-string v1, "playlist_id"
 
     invoke-virtual {v0, v1, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;J)Landroid/content/Intent;
 
-    .line 569
+    .line 581
     const-string p1, "com.mcp2p.tv.ALL_LINKS"
 
     invoke-virtual {v0, p1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    .line 570
+    .line 582
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
     return-void
@@ -1793,24 +1793,24 @@
 .method static openTelegram(Landroid/app/Activity;)V
     .locals 3
 
-    .line 549
+    .line 561
     new-instance v0, Landroid/content/Intent;
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    .line 550
+    .line 562
     const-string v1, "com.mcp2p.app.ui.MediaLibraryActivity"
 
     invoke-virtual {v0, p0, v1}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 551
+    .line 563
     const-string v1, "telegram"
 
     const/4 v2, 0x1
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    .line 552
+    .line 564
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
     return-void
@@ -1903,7 +1903,7 @@
 .method static prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
     .locals 2
 
-    .line 699
+    .line 711
     const-string v0, "mcp2p_home"
 
     const/4 v1, 0x0
@@ -1918,25 +1918,25 @@
 .method static remember(Landroid/content/Context;Ljava/lang/String;)V
     .locals 3
 
-    .line 690
+    .line 702
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->history(Landroid/content/Context;)Ljava/util/List;
 
     move-result-object v0
 
-    .line 691
+    .line 703
     invoke-interface {v0, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
 
     const/4 v1, 0x0
 
-    .line 692
+    .line 704
     invoke-interface {v0, v1, p1}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 693
+    .line 705
     new-instance p1, Lorg/json/JSONArray;
 
     invoke-direct {p1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 694
+    .line 706
     :goto_0
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -1958,7 +1958,7 @@
 
     goto :goto_0
 
-    .line 695
+    .line 707
     :cond_0
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -2051,12 +2051,12 @@
         }
     .end annotation
 
-    .line 715
+    .line 727
     new-instance v0, Lorg/json/JSONArray;
 
     invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V
 
-    .line 716
+    .line 728
     invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -2082,7 +2082,7 @@
 
     goto :goto_0
 
-    .line 717
+    .line 729
     :cond_0
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -2115,12 +2115,12 @@
         }
     .end annotation
 
-    .line 575
+    .line 587
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 576
+    .line 588
     const-string v1, "f0"
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2131,7 +2131,7 @@
 
     move-result v1
 
-    .line 577
+    .line 589
     const-string v2, "e0"
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2144,7 +2144,7 @@
 
     check-cast v2, Ljava/lang/String;
 
-    .line 578
+    .line 590
     const-string v3, "n0"
 
     invoke-virtual {v0, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2155,7 +2155,7 @@
 
     invoke-virtual {v3, p0, v4}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 579
+    .line 591
     const-string v3, "o0"
 
     invoke-virtual {v0, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2166,7 +2166,7 @@
 
     invoke-virtual {v3, p0, v5}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 580
+    .line 592
     const-string v3, "p0"
 
     invoke-virtual {v0, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2177,7 +2177,7 @@
 
     const/4 v1, 0x0
 
-    .line 581
+    .line 593
     new-array v3, v1, [Ljava/lang/Class;
 
     const-string v3, "y"
@@ -2190,7 +2190,7 @@
 
     invoke-static {v3, p0, v4}, Lcom/mcp2p/tv/HomeScreen;->call(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 582
+    .line 594
     const-string v3, "O"
 
     invoke-virtual {v0, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2205,7 +2205,7 @@
 
     invoke-virtual {v3, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 583
+    .line 595
     const-string v2, "Z"
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2222,7 +2222,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 584
+    .line 596
     const-string v2, "Y"
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2239,7 +2239,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 585
+    .line 597
     const-string v2, "X"
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2254,7 +2254,7 @@
 
     invoke-virtual {v2, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 586
+    .line 598
     const-string v2, "S"
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2269,7 +2269,7 @@
 
     invoke-virtual {v2, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 587
+    .line 599
     const-string v1, "R"
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -2292,14 +2292,14 @@
 .method static sourceLabel(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
-    .line 670
+    .line 682
     const-string v0, ""
 
     if-nez p0, :cond_0
 
     return-object v0
 
-    .line 671
+    .line 683
     :cond_0
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -2307,7 +2307,7 @@
 
     move-result-object p0
 
-    .line 672
+    .line 684
     const-string v1, "mcp2p-remote-url:"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -2334,7 +2334,7 @@
 
     goto :goto_1
 
-    .line 673
+    .line 685
     :cond_1
     const-string v1, "content:"
 
@@ -2354,7 +2354,7 @@
 
     goto :goto_0
 
-    .line 674
+    .line 686
     :cond_2
     const-string v1, "qr"
 
@@ -2371,14 +2371,14 @@
     :cond_3
     return-object v0
 
-    .line 673
+    .line 685
     :cond_4
     :goto_0
     const-string p0, "Archivo / USB"
 
     return-object p0
 
-    .line 672
+    .line 684
     :cond_5
     :goto_1
     const-string p0, "URL"

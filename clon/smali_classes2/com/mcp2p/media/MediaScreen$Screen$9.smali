@@ -3,21 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-.field public final synthetic f$1:I
-
-.field public final synthetic f$2:Ljava/util/List;
-
-.field public final synthetic f$3:I
+.field public final synthetic f$1:Landroid/content/SharedPreferences;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;ILjava/util/List;I)V
+.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;Landroid/content/SharedPreferences;)V
     .locals 0
 
     .line 0
@@ -25,30 +21,22 @@
 
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    iput p2, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$1:I
-
-    iput-object p3, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$2:Ljava/util/List;
-
-    iput p4, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$3:I
+    iput-object p2, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$1:Landroid/content/SharedPreferences;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 3
+.method public final onClick(Landroid/content/DialogInterface;I)V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    iget v1, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$1:I
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$1:Landroid/content/SharedPreferences;
 
-    iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$2:Ljava/util/List;
-
-    iget p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$9;->f$3:I
-
-    invoke-virtual {v0, v1, v2, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$loadMore$3$com-mcp2p-media-MediaScreen$Screen(ILjava/util/List;I)V
+    invoke-virtual {v0, p0, p1, p2}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$askSources$16$com-mcp2p-media-MediaScreen$Screen(Landroid/content/SharedPreferences;Landroid/content/DialogInterface;I)V
 
     return-void
 .end method

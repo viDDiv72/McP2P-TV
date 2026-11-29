@@ -36,7 +36,7 @@
 
     iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$35;->f$1:Lcom/mcp2p/tv/HomeScreen$FavItem;
 
-    invoke-virtual {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$favOptions$37$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$FavItem;)V
+    invoke-virtual {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$favOptions$38$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$FavItem;)V
 
     return-void
 .end method

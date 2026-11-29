@@ -172,53 +172,101 @@ public final class MediaScreen {
             java.util.regex.Pattern.CASE_INSENSITIVE);
 
     /** Lee la lista PELICULAS de la base de datos y la agrupa por película (solo 4K, 1080p, 720p y BluRay). */
+    static final String TG_SOURCE = "https://archive.org/download/cajab/cajab.txt";
+
+    /** Películas de Telegram (lista de archive.org). Solo 4K, 1080p y 720p; agrupadas por película. */
     static List<Catalog.Movie> telegramMovies(Context c) {
         java.util.LinkedHashMap<String, Catalog.Movie> out = new java.util.LinkedHashMap<>();
-        try {
-            android.database.sqlite.SQLiteDatabase db = (android.database.sqlite.SQLiteDatabase)
-                    Class.forName("S3.a").getMethod("I", Context.class).invoke(null, c);
-            long id = -1;
-            android.database.Cursor cu = db.rawQuery("SELECT _id FROM playlists WHERE source=? AND parent_playlist_id IS NULL ORDER BY _id DESC LIMIT 1",
-                    new String[]{"https://archive.org/download/cajab/cajab.txt"});
-            try {
-                if (cu.moveToFirst()) id = cu.getLong(0);
-            } finally {
-                cu.close();
+        for (String[] e : telegramEntries(c)) {
+            String t = e[0];
+            if (!TG_QUALITY.matcher(t).find()) continue;
+            String name = TG_TAGS.matcher(t).replaceAll("").trim();
+            name = name.replaceAll("\\s*\\(\\d{4}\\).*$", "").trim();
+            if (name.isEmpty()) name = t;
+            String key = name.toLowerCase(Locale.ROOT);
+            Catalog.Movie m = out.get(key);
+            if (m == null) {
+                m = new Catalog.Movie();
+                m.id = 1_000_000_000L + (key.hashCode() & 0x7fffffffL);
+                m.title = name;
+                m.poster = e[2];
+                m.detailed = true;
+                m.overview = "Película de la lista Telegram.";
+                java.util.regex.Matcher ym = java.util.regex.Pattern.compile("\\((\\d{4})\\)").matcher(t);
+                if (ym.find()) m.year = Integer.parseInt(ym.group(1));
+                out.put(key, m);
+                TG_VERSIONS.put(m.id, new ArrayList<String[]>());
             }
-            if (id < 0) return new ArrayList<>();
-            cu = db.rawQuery("SELECT title, input, tvg_logo FROM playlist_entries WHERE playlist_id=? ORDER BY position",
-                    new String[]{String.valueOf(id)});
-            try {
-                while (cu.moveToNext()) {
-                    String t = cu.isNull(0) ? "Película" : cu.getString(0);
-                    if (!TG_QUALITY.matcher(t).find()) continue;
-                    String name = TG_TAGS.matcher(t).replaceAll("").trim();
-                    name = name.replaceAll("\\s*\\(\\d{4}\\).*$", "").trim(); // sin el año: TMDB lo busca por título
-                    if (name.isEmpty()) name = t;
-                    String key = name.toLowerCase(Locale.ROOT);
-                    Catalog.Movie m = out.get(key);
-                    if (m == null) {
-                        m = new Catalog.Movie();
-                        m.id = 1_000_000_000L + (key.hashCode() & 0x7fffffffL);
-                        m.title = name;
-                        m.poster = cu.isNull(2) ? null : cu.getString(2);
-                        m.detailed = true;
-                        m.overview = "Película de la lista Telegram (PELICULAS).";
-                        java.util.regex.Matcher ym = java.util.regex.Pattern.compile("\\((\\d{4})\\)").matcher(t);
-                        if (ym.find()) m.year = Integer.parseInt(ym.group(1));
-                        out.put(key, m);
-                        TG_VERSIONS.put(m.id, new ArrayList<String[]>());
-                    }
-                    if (m.poster == null && !cu.isNull(2)) m.poster = cu.getString(2);
-                    TG_VERSIONS.get(m.id).add(new String[]{t, cu.isNull(1) ? "" : cu.getString(1), cu.isNull(2) ? null : cu.getString(2)});
-                }
-            } finally {
-                cu.close();
-            }
-        } catch (Throwable t) {
-            Log.w(TAG, "No se pudo leer la lista de Telegram", t);
+            if (m.poster == null && e[2] != null) m.poster = e[2];
+            TG_VERSIONS.get(m.id).add(new String[]{t, e[1], e[2]});
         }
         return new ArrayList<>(out.values());
+    }
+
+    /** Entradas {título, enlace, póster} del M3U de archive.org. Sin red usa la copia guardada. */
+    static List<String[]> telegramEntries(Context c) {
+        List<String[]> out = new ArrayList<>();
+        java.io.File cache = new java.io.File(c.getCacheDir(), "telegram-peliculas.m3u");
+        String text = httpGetText(TG_SOURCE);
+        try {
+            if (text != null) {
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(cache)) {
+                    o.write(text.getBytes("UTF-8"));
+                }
+            } else if (cache.isFile()) {
+                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                try (java.io.FileInputStream in = new java.io.FileInputStream(cache)) {
+                    byte[] b = new byte[16384];
+                    int n;
+                    while ((n = in.read(b)) != -1) bo.write(b, 0, n);
+                }
+                text = bo.toString("UTF-8");
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "No se pudo guardar o leer la lista de Telegram", t);
+        }
+        if (text == null) return out;
+        String title = null, logo = null;
+        for (String raw : text.split("\n")) {
+            String line = raw.trim();
+            if (line.startsWith("#EXTINF")) {
+                title = line.substring(line.lastIndexOf(',') + 1).trim();
+                if (title.isEmpty()) title = "Película";
+                java.util.regex.Matcher lm = java.util.regex.Pattern.compile("tvg-logo=\"([^\"]*)\"").matcher(line);
+                logo = lm.find() ? lm.group(1) : null;
+            } else if (!line.isEmpty() && !line.startsWith("#") && title != null) {
+                out.add(new String[]{title, line, logo});
+                title = null;
+                logo = null;
+            }
+        }
+        return out;
+    }
+
+    static String httpGetText(String url) {
+        java.net.HttpURLConnection con = null;
+        try {
+            con = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            con.setConnectTimeout(25000);
+            con.setReadTimeout(35000);
+            con.setRequestProperty("User-Agent", "Mcp2p");
+            if (con.getResponseCode() != 200) return null;
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            try (java.io.InputStream in = con.getInputStream()) {
+                byte[] b = new byte[16384];
+                int n;
+                while ((n = in.read(b)) != -1) {
+                    bo.write(b, 0, n);
+                    if (bo.size() > 20 * 1024 * 1024) return null;
+                }
+            }
+            return bo.toString("UTF-8");
+        } catch (Throwable t) {
+            Log.w(TAG, "Sin respuesta de " + url, t);
+            return null;
+        } finally {
+            if (con != null) con.disconnect();
+        }
     }
 
     public static void install(Activity a) {
@@ -411,10 +459,19 @@ public final class MediaScreen {
          * fiables en castellano. Si quedan pocas, sigue con la página siguiente hasta llenar la pantalla.
          */
         void loadMore() {
-            if (TELEGRAM) { // Telegram: la lista entera, sin catálogo ni red
-                for (Catalog.Movie m : telegramMovies(a)) addMovie(m);
-                end = true;
-                status.setText(movies.isEmpty() ? "No hay películas de Telegram en 4K, 1080p, 720p o BluRay." : "");
+            if (TELEGRAM) { // Telegram: la lista entera (archive.org, con copia guardada)
+                if (loading) return;
+                loading = true;
+                status.setText("Cargando películas de Telegram…");
+                exec(io, () -> {
+                    final List<Catalog.Movie> ms = telegramMovies(a);
+                    main.post(() -> {
+                        loading = false;
+                        for (Catalog.Movie m : ms) addMovie(m);
+                        end = true;
+                        status.setText(movies.isEmpty() ? "No hay películas de Telegram en 4K, 1080p, 720p o BluRay." : "");
+                    });
+                });
                 return;
             }
             if ("fav".equals(kind) && query == null) { // Favoritas: sale del aparato, sin red

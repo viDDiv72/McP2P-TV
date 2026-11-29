@@ -9,9 +9,13 @@
 # instance fields
 .field public final synthetic f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
+.field public final synthetic f$1:I
+
+.field public final synthetic f$2:Lcom/mcp2p/media/Catalog$Movie;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
+.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;ILcom/mcp2p/media/Catalog$Movie;)V
     .locals 0
 
     .line 0
@@ -19,18 +23,26 @@
 
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen$11;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
+    iput p2, p0, Lcom/mcp2p/media/MediaScreen$Screen$11;->f$1:I
+
+    iput-object p3, p0, Lcom/mcp2p/media/MediaScreen$Screen$11;->f$2:Lcom/mcp2p/media/Catalog$Movie;
+
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 0
+    .locals 2
 
     .line 0
-    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$11;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
+    iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen$11;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$refreshSoon$9$com-mcp2p-media-MediaScreen$Screen()V
+    iget v1, p0, Lcom/mcp2p/media/MediaScreen$Screen$11;->f$1:I
+
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$11;->f$2:Lcom/mcp2p/media/Catalog$Movie;
+
+    invoke-virtual {v0, v1, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$enrichTelegram$23$com-mcp2p-media-MediaScreen$Screen(ILcom/mcp2p/media/Catalog$Movie;)V
 
     return-void
 .end method

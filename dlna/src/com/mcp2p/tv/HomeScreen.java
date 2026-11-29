@@ -462,6 +462,18 @@ public final class HomeScreen {
         static final String CAJAB_NAME = "PELICULAS";
         static final String CAJAB_URL = "https://archive.org/download/cajab/cajab.txt";
 
+        /** Borra la lista PELICULAS de la base de datos (si existe). Telegram ya no la usa. */
+        static void removeCajabPlaylist(Context c) throws ReflectiveOperationException {
+            Cursor cu = db(c).rawQuery("SELECT _id FROM playlists WHERE source=? AND parent_playlist_id IS NULL",
+                    new String[]{CAJAB_URL});
+            java.util.ArrayList<Long> ids = new java.util.ArrayList<>();
+            try {
+                while (cu.moveToNext()) ids.add(cu.getLong(0));
+            } finally {
+                cu.close();
+            }
+            for (long id : ids) deletePlaylist(c, id);
+        }
         /** Crea la lista de películas cajab la primera vez (después la refresca run()). */
         static void addCajabIfMissing(Context c) throws ReflectiveOperationException {
             Cursor cu = db(c).rawQuery("SELECT _id FROM playlists WHERE source=? AND parent_playlist_id IS NULL",
@@ -488,7 +500,7 @@ public final class HomeScreen {
         static boolean run(Context c, boolean force) {
             boolean any = false;
             try {
-                addCajabIfMissing(c);
+                removeCajabPlaylist(c); // PELICULAS ya no es lista: Telegram la lee directamente
                 java.util.List<Object[]> lists = new ArrayList<>();
                 Cursor cu = db(c).rawQuery("SELECT _id, name, source FROM playlists WHERE parent_playlist_id IS NULL"
                         + " AND (source LIKE 'http://%' OR source LIKE 'https://%')", null);
@@ -880,7 +892,7 @@ public final class HomeScreen {
                 io.execute(() -> {
                     boolean updated = false;
                     try {
-                        if (TvOnline.ensure(a, true, null)) updated = true;
+                        TvOnline.ensure(a, true, null); // asíncrono: refresca tvonline, agenda y listas por URL
                     } catch (Throwable t) {
                         Log.w(TAG, "No se pudo actualizar tvonline", t);
                     }

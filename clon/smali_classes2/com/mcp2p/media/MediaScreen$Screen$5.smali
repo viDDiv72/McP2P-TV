@@ -3,17 +3,15 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Landroid/widget/AdapterView$OnItemClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-.field public final synthetic f$1:Landroid/content/SharedPreferences;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;Landroid/content/SharedPreferences;)V
+.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;)V
     .locals 0
 
     .line 0
@@ -21,22 +19,18 @@
 
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Screen$5;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    iput-object p2, p0, Lcom/mcp2p/media/MediaScreen$Screen$5;->f$1:Landroid/content/SharedPreferences;
-
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/content/DialogInterface;I)V
-    .locals 1
+.method public final onItemClick(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
+    .locals 0
 
     .line 0
-    iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen$5;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$5;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$5;->f$1:Landroid/content/SharedPreferences;
-
-    invoke-virtual {v0, p0, p1, p2}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$askSources$14$com-mcp2p-media-MediaScreen$Screen(Landroid/content/SharedPreferences;Landroid/content/DialogInterface;I)V
+    invoke-virtual/range {p0 .. p5}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$buildCatalog$2$com-mcp2p-media-MediaScreen$Screen(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
 
     return-void
 .end method

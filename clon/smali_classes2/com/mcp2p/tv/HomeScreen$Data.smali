@@ -54,24 +54,24 @@
 .method constructor <init>()V
     .locals 1
 
-    .line 617
+    .line 629
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 618
+    .line 630
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Data;->lists:Ljava/util/List;
 
-    .line 619
+    .line 631
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Data;->all:Ljava/util/List;
 
-    .line 621
+    .line 633
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V

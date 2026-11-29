@@ -54,7 +54,7 @@
 
     iget p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$22;->f$4:I
 
-    invoke-virtual {v0, v1, v2, v3, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$loadMore$4$com-mcp2p-media-MediaScreen$Screen(Ljava/lang/String;ILjava/lang/String;I)V
+    invoke-virtual {v0, v1, v2, v3, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$loadMore$6$com-mcp2p-media-MediaScreen$Screen(Ljava/lang/String;ILjava/lang/String;I)V
 
     return-void
 .end method

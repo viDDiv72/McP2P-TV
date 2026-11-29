@@ -3,58 +3,40 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnLayoutChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/widget/ImageView;
+.field public final synthetic f$0:Lcom/mcp2p/tv/HomeScreen$Home;
 
-.field public final synthetic f$1:Landroid/graphics/drawable/GradientDrawable;
+.field public final synthetic f$1:Lcom/mcp2p/tv/HomeScreen$FavItem;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/widget/ImageView;Landroid/graphics/drawable/GradientDrawable;)V
+.method public synthetic constructor <init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home$42;->f$0:Landroid/widget/ImageView;
+    iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home$42;->f$0:Lcom/mcp2p/tv/HomeScreen$Home;
 
-    iput-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home$42;->f$1:Landroid/graphics/drawable/GradientDrawable;
+    iput-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home$42;->f$1:Lcom/mcp2p/tv/HomeScreen$FavItem;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .locals 11
+.method public final onClick(Landroid/view/View;)V
+    .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home$42;->f$0:Landroid/widget/ImageView;
+    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home$42;->f$0:Lcom/mcp2p/tv/HomeScreen$Home;
 
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home$42;->f$1:Landroid/graphics/drawable/GradientDrawable;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$42;->f$1:Lcom/mcp2p/tv/HomeScreen$FavItem;
 
-    move-object v2, p1
-
-    move v3, p2
-
-    move v4, p3
-
-    move v5, p4
-
-    move/from16 v6, p5
-
-    move/from16 v7, p6
-
-    move/from16 v8, p7
-
-    move/from16 v9, p8
-
-    move/from16 v10, p9
-
-    invoke-static/range {v0 .. v10}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$favCard$23(Landroid/widget/ImageView;Landroid/graphics/drawable/GradientDrawable;Landroid/view/View;IIIIIIII)V
+    invoke-virtual {v0, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$favCard$22$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$FavItem;Landroid/view/View;)V
 
     return-void
 .end method

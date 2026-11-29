@@ -27,13 +27,13 @@
 .method constructor <init>(Landroid/app/Activity;Lcom/mcp2p/media/MediaScreen$Screen;)V
     .locals 0
 
-    .line 1425
+    .line 1482
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1426
+    .line 1483
     iput-object p1, p0, Lcom/mcp2p/media/MediaScreen$Closer;->owner:Landroid/app/Activity;
 
-    .line 1427
+    .line 1484
     iput-object p2, p0, Lcom/mcp2p/media/MediaScreen$Closer;->screen:Lcom/mcp2p/media/MediaScreen$Screen;
 
     return-void
@@ -50,14 +50,14 @@
 .method public onActivityDestroyed(Landroid/app/Activity;)V
     .locals 3
 
-    .line 1431
+    .line 1488
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Closer;->owner:Landroid/app/Activity;
 
     if-eq p1, v0, :cond_0
 
     return-void
 
-    .line 1433
+    .line 1490
     :cond_0
     :try_start_0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Closer;->screen:Lcom/mcp2p/media/MediaScreen$Screen;
@@ -71,14 +71,14 @@
     :catchall_0
     move-exception v0
 
-    .line 1435
+    .line 1492
     const-string v1, "Mcp2pMedia"
 
     const-string v2, "Cierre de la Mediateca (ignorado)"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1437
+    .line 1494
     :goto_0
     invoke-virtual {p1}, Landroid/app/Activity;->getApplication()Landroid/app/Application;
 

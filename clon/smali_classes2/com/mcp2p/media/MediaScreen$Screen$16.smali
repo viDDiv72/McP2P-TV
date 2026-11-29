@@ -30,7 +30,7 @@
     .line 0
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$16;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->focusFirstRow()V
+    invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$addMovie$9$com-mcp2p-media-MediaScreen$Screen()V
 
     return-void
 .end method

@@ -14,6 +14,9 @@
 
 ---
 
+## Trabajo en curso (Claude)
+- Hecho en 1.19.2-beta1 (versionCode 97): PELÍCULAS ya no es lista (Telegram lee el M3U de archive.org con copia en caché; se borra la lista de la base de datos). Pendiente: botón Cargar/Guardar en la importación por QR (smali de importación, no tocado todavía).
+
 ## 2. Numeración de versiones (regla del usuario)
 
 - Formato MAYOR.MENOR.PARCHE. Las versiones aprobadas (publicadas) siguen la serie **1.19.1, 1.19.2, 1.19.3…**
@@ -34,6 +37,8 @@
 ---
 
 ## 4. Historial de versiones (Claude)
+
+- 1.19.2-beta1 (versionCode 97, Claude): quitada la lista PELÍCULAS (Telegram la lee directamente de archive.org); TvOnline.ensure ya no devuelve booleano (corrección de compilación).
 
 - 1.19.1 publicada como última versión (versionCode 96), commit 1044fa84. Incluye cambios del otro agente (sección 5).
 - 1.19.1-beta1 (versionCode 95): incluye los cambios del otro agente (sección 5); subida como prerelease a GitHub (commit 17e083b0). Instalación sólo con autorización del usuario.

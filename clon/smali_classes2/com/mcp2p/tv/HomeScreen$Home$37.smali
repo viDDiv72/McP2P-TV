@@ -30,7 +30,7 @@
     .line 0
     iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$37;->f$0:Lcom/mcp2p/tv/HomeScreen$Home;
 
-    invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$render$16$com-mcp2p-tv-HomeScreen$Home(Landroid/view/View;)V
+    invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$render$17$com-mcp2p-tv-HomeScreen$Home(Landroid/view/View;)V
 
     return-void
 .end method

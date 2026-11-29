@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/ViewTreeObserver$OnWindowFocusChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final onWindowFocusChanged(Z)V
+.method public final onClick(Landroid/view/View;)V
     .locals 0
 
     .line 0
     iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$14;->f$0:Lcom/mcp2p/tv/HomeScreen$Home;
 
-    invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$show$5$com-mcp2p-tv-HomeScreen$Home(Z)V
+    invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$show$2$com-mcp2p-tv-HomeScreen$Home(Landroid/view/View;)V
 
     return-void
 .end method

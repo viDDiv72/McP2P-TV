@@ -3,46 +3,40 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnFocusChangeListener;
+.implements Landroid/content/DialogInterface$OnShowListener;
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/widget/ImageView;
+.field public final synthetic f$0:Landroid/app/AlertDialog;
 
-.field public final synthetic f$1:Z
-
-.field public final synthetic f$2:Landroid/widget/TextView;
+.field public final synthetic f$1:Ljava/lang/Runnable;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/widget/ImageView;ZLandroid/widget/TextView;)V
+.method public synthetic constructor <init>(Landroid/app/AlertDialog;Ljava/lang/Runnable;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$0:Landroid/widget/ImageView;
+    iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$0:Landroid/app/AlertDialog;
 
-    iput-boolean p2, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$1:Z
-
-    iput-object p3, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$2:Landroid/widget/TextView;
+    iput-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$1:Ljava/lang/Runnable;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onFocusChange(Landroid/view/View;Z)V
-    .locals 2
+.method public final onShow(Landroid/content/DialogInterface;)V
+    .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$0:Landroid/widget/ImageView;
+    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$0:Landroid/app/AlertDialog;
 
-    iget-boolean v1, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$1:Z
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$1:Ljava/lang/Runnable;
 
-    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$21;->f$2:Landroid/widget/TextView;
-
-    invoke-static {v0, v1, p0, p1, p2}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$nav$12(Landroid/widget/ImageView;ZLandroid/widget/TextView;Landroid/view/View;Z)V
+    invoke-static {v0, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$showIdDialog$45(Landroid/app/AlertDialog;Ljava/lang/Runnable;Landroid/content/DialogInterface;)V
 
     return-void
 .end method

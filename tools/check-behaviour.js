@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const checks = [
   ['Inicio: tocar una lista abre sus carpetas (no todos los enlaces)', 'dlna/src/com/mcp2p/tv/HomeScreen.java',
-    'else openPlaylistFromHome(a, p.id, false);'],
+    'openPlaylistFromHome(a, p.id, false);'],
   ['Inicio: colores por lista', 'dlna/src/com/mcp2p/tv/HomeScreen.java', 'LIST_COLORS[(int) (Math.abs(p.id)'],
   ['Inicio: pulsación larga quita el favorito al instante', 'dlna/src/com/mcp2p/tv/HomeScreen.java', 'removeFav(f); // pulsación larga'],
   ['Mediateca: vigilante espera a que se lea la primera imagen', 'dlna/src/com/mcp2p/media/MediaScreen.java',

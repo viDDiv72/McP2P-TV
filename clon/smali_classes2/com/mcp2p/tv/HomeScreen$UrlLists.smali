@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 467
+    .line 479
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object v0
@@ -57,7 +57,7 @@
 
     move-result-object v0
 
-    .line 471
+    .line 483
     :try_start_0
     invoke-interface {v0}, Landroid/database/Cursor;->moveToFirst()Z
 
@@ -65,14 +65,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 473
+    .line 485
     invoke-interface {v0}, Landroid/database/Cursor;->close()V
 
     if-eqz v2, :cond_0
 
     goto :goto_0
 
-    .line 476
+    .line 488
     :cond_0
     invoke-static {v1}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->download(Ljava/lang/String;)Ljava/lang/String;
 
@@ -82,13 +82,13 @@
 
     goto :goto_0
 
-    .line 478
+    .line 490
     :cond_1
     invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->parse(Ljava/lang/String;)Ljava/util/ArrayList;
 
     move-result-object v0
 
-    .line 479
+    .line 491
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v2
@@ -98,7 +98,7 @@
     :goto_0
     return-void
 
-    .line 480
+    .line 492
     :cond_2
     const-string v2, "S3.a"
 
@@ -108,7 +108,7 @@
 
     const/4 v3, 0x4
 
-    .line 481
+    .line 493
     new-array v3, v3, [Ljava/lang/Class;
 
     const-class v4, Landroid/content/Context;
@@ -143,7 +143,7 @@
 
     const-wide/16 v9, 0x0
 
-    .line 482
+    .line 494
     invoke-static {v9, v10}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v4
@@ -162,12 +162,12 @@
 
     check-cast v1, Ljava/lang/Long;
 
-    .line 481
+    .line 493
     invoke-virtual {v1}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v9
 
-    .line 483
+    .line 495
     new-array v3, v8, [Ljava/lang/Class;
 
     const-class v8, Landroid/content/Context;
@@ -194,7 +194,7 @@
 
     invoke-virtual {v2, v4, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 484
+    .line 496
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -230,17 +230,17 @@
     :catchall_0
     move-exception p0
 
-    .line 473
+    .line 485
     invoke-interface {v0}, Landroid/database/Cursor;->close()V
 
-    .line 474
+    .line 486
     throw p0
 .end method
 
 .method static synthetic lambda$run$0(Landroid/content/Context;Ljava/lang/String;)V
     .locals 2
 
-    .line 512
+    .line 524
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "La lista \u00ab"
@@ -268,6 +268,104 @@
     return-void
 .end method
 
+.method static removeCajabPlaylist(Landroid/content/Context;)V
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/ReflectiveOperationException;
+        }
+    .end annotation
+
+    .line 467
+    invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v0
+
+    const-string v1, "https://archive.org/download/cajab/cajab.txt"
+
+    filled-new-array {v1}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "SELECT _id FROM playlists WHERE source=? AND parent_playlist_id IS NULL"
+
+    invoke-virtual {v0, v2, v1}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+
+    move-result-object v0
+
+    .line 469
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    .line 471
+    :goto_0
+    :try_start_0
+    invoke-interface {v0}, Landroid/database/Cursor;->moveToNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    const/4 v2, 0x0
+
+    invoke-interface {v0, v2}, Landroid/database/Cursor;->getLong(I)J
+
+    move-result-wide v2
+
+    invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 473
+    :cond_0
+    invoke-interface {v0}, Landroid/database/Cursor;->close()V
+
+    .line 475
+    invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_1
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Long;
+
+    invoke-virtual {v1}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v1
+
+    invoke-static {p0, v1, v2}, Lcom/mcp2p/tv/HomeScreen;->deletePlaylist(Landroid/content/Context;J)V
+
+    goto :goto_1
+
+    :cond_1
+    return-void
+
+    :catchall_0
+    move-exception p0
+
+    .line 473
+    invoke-interface {v0}, Landroid/database/Cursor;->close()V
+
+    .line 474
+    throw p0
+.end method
+
 .method static run(Landroid/content/Context;Z)Z
     .locals 21
 
@@ -275,16 +373,16 @@
 
     const/4 v1, 0x0
 
-    .line 491
+    .line 503
     :try_start_0
-    invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen$UrlLists;->addCajabIfMissing(Landroid/content/Context;)V
+    invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen$UrlLists;->removeCajabPlaylist(Landroid/content/Context;)V
 
-    .line 492
+    .line 504
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 493
+    .line 505
     invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object v3
@@ -299,7 +397,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_4
 
-    .line 496
+    .line 508
     :goto_0
     :try_start_1
     invoke-interface {v3}, Landroid/database/Cursor;->moveToNext()Z
@@ -338,22 +436,22 @@
 
     goto :goto_0
 
-    .line 498
+    .line 510
     :cond_0
     :try_start_2
     invoke-interface {v3}, Landroid/database/Cursor;->close()V
 
-    .line 500
+    .line 512
     invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v3
 
-    .line 501
+    .line 513
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v8
 
-    .line 502
+    .line 514
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -376,7 +474,7 @@
 
     check-cast v10, [Ljava/lang/Object;
 
-    .line 503
+    .line 515
     aget-object v11, v10, v1
 
     check-cast v11, Ljava/lang/Long;
@@ -385,7 +483,7 @@
 
     move-result-wide v12
 
-    .line 504
+    .line 516
     aget-object v14, v10, v7
 
     check-cast v14, Ljava/lang/String;
@@ -394,7 +492,7 @@
 
     check-cast v10, Ljava/lang/String;
 
-    .line 505
+    .line 517
     const-string v15, "https://telegra.ph/Agenda-deportiva-la-flotilla-"
 
     invoke-virtual {v10, v15}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -415,7 +513,7 @@
 
     goto/16 :goto_6
 
-    .line 506
+    .line 518
     :cond_1
     const-string v15, "url_at_"
 
@@ -465,7 +563,7 @@
 
     move/from16 v16, v6
 
-    .line 507
+    .line 519
     :cond_4
     invoke-static {v10}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->download(Ljava/lang/String;)Ljava/lang/String;
 
@@ -473,7 +571,7 @@
 
     if-nez v1, :cond_5
 
-    .line 508
+    .line 520
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
@@ -485,7 +583,7 @@
 
     move-result-object v1
 
-    .line 509
+    .line 521
     :goto_3
     invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -509,14 +607,14 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 510
+    .line 522
     invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v2
 
     if-eqz v2, :cond_6
 
-    .line 512
+    .line 524
     sget-object v1, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lcom/mcp2p/tv/HomeScreen$UrlLists$0;
@@ -527,7 +625,7 @@
 
     goto :goto_2
 
-    .line 515
+    .line 527
     :cond_6
     const-string v2, "https://archive.org/download/cajab/cajab.txt"
 
@@ -545,13 +643,13 @@
 
     if-eqz v2, :cond_a
 
-    .line 517
+    .line 529
     :try_start_5
     new-instance v2, Ljava/util/HashSet;
 
     invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
 
-    .line 518
+    .line 530
     invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object v15
@@ -574,7 +672,7 @@
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_1
 
-    .line 520
+    .line 532
     :goto_4
     :try_start_6
     invoke-interface {v7}, Landroid/database/Cursor;->moveToNext()Z
@@ -595,17 +693,17 @@
 
     goto :goto_4
 
-    .line 522
+    .line 534
     :cond_7
     :try_start_7
     invoke-interface {v7}, Landroid/database/Cursor;->close()V
 
-    .line 524
+    .line 536
     new-instance v7, Ljava/util/ArrayList;
 
     invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
 
-    .line 525
+    .line 537
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -622,7 +720,7 @@
 
     move-result-object v12
 
-    .line 526
+    .line 538
     invoke-virtual {v12}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v13
@@ -651,7 +749,7 @@
 
     goto :goto_5
 
-    .line 528
+    .line 540
     :cond_9
     invoke-virtual {v7}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -659,12 +757,12 @@
 
     if-nez v1, :cond_2
 
-    .line 529
+    .line 541
     invoke-static {v14}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 530
+    .line 542
     new-array v2, v6, [Ljava/lang/Class;
 
     const-class v6, Landroid/content/Context;
@@ -706,16 +804,16 @@
     :catchall_0
     move-exception v0
 
-    .line 522
+    .line 534
     invoke-interface {v7}, Landroid/database/Cursor;->close()V
 
-    .line 523
+    .line 535
     throw v0
 
     :cond_a
     move/from16 v19, v7
 
-    .line 535
+    .line 547
     invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object v2
@@ -728,12 +826,12 @@
 
     invoke-virtual {v2, v7, v12}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;[Ljava/lang/Object;)V
 
-    .line 536
+    .line 548
     invoke-static {v14}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v2
 
-    .line 537
+    .line 549
     new-array v6, v6, [Ljava/lang/Class;
 
     const-class v7, Landroid/content/Context;
@@ -810,11 +908,11 @@
 
     move/from16 v17, v1
 
-    .line 498
+    .line 510
     :try_start_8
     invoke-interface {v3}, Landroid/database/Cursor;->close()V
 
-    .line 499
+    .line 511
     throw v0
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_3
@@ -831,7 +929,7 @@
 
     move/from16 v17, v1
 
-    .line 541
+    .line 553
     :goto_8
     const-string v2, "Mcp2pHome"
 

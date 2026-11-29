@@ -9,11 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Lcom/mcp2p/tv/HomeScreen$Home;
 
-.field public final synthetic f$1:Lcom/mcp2p/tv/HomeScreen$FavItem;
+.field public final synthetic f$1:Lcom/mcp2p/tv/HomeScreen$PlaylistItem;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
+.method public synthetic constructor <init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
     .locals 0
 
     .line 0
@@ -21,7 +21,7 @@
 
     iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home$48;->f$0:Lcom/mcp2p/tv/HomeScreen$Home;
 
-    iput-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home$48;->f$1:Lcom/mcp2p/tv/HomeScreen$FavItem;
+    iput-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home$48;->f$1:Lcom/mcp2p/tv/HomeScreen$PlaylistItem;
 
     return-void
 .end method
@@ -34,9 +34,9 @@
     .line 0
     iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home$48;->f$0:Lcom/mcp2p/tv/HomeScreen$Home;
 
-    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$48;->f$1:Lcom/mcp2p/tv/HomeScreen$FavItem;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$48;->f$1:Lcom/mcp2p/tv/HomeScreen$PlaylistItem;
 
-    invoke-virtual {v0, p0, p1, p2}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$favOptions$38$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$FavItem;Landroid/content/DialogInterface;I)V
+    invoke-virtual {v0, p0, p1, p2}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$confirmDelete$34$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;Landroid/content/DialogInterface;I)V
 
     return-void
 .end method

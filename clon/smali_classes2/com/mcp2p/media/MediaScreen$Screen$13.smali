@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final run()V
+.method public final onClick(Landroid/view/View;)V
     .locals 0
 
     .line 0
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$13;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$refreshSoon$8$com-mcp2p-media-MediaScreen$Screen()V
+    invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$buildHero$18$com-mcp2p-media-MediaScreen$Screen(Landroid/view/View;)V
 
     return-void
 .end method

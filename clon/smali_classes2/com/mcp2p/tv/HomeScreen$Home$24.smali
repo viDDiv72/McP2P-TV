@@ -3,34 +3,46 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnFocusChangeListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:F
+.field public final synthetic f$0:Lcom/mcp2p/tv/HomeScreen$Home;
+
+.field public final synthetic f$1:Ljava/lang/String;
+
+.field public final synthetic f$2:Lcom/mcp2p/tv/HomeScreen$PlaylistItem;
 
 
 # direct methods
-.method public synthetic constructor <init>(F)V
+.method public synthetic constructor <init>(Lcom/mcp2p/tv/HomeScreen$Home;Ljava/lang/String;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput p1, p0, Lcom/mcp2p/tv/HomeScreen$Home$24;->f$0:F
+    iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home$24;->f$0:Lcom/mcp2p/tv/HomeScreen$Home;
+
+    iput-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home$24;->f$1:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/mcp2p/tv/HomeScreen$Home$24;->f$2:Lcom/mcp2p/tv/HomeScreen$PlaylistItem;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onFocusChange(Landroid/view/View;Z)V
-    .locals 0
+.method public final run()V
+    .locals 2
 
     .line 0
-    iget p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$24;->f$0:F
+    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home$24;->f$0:Lcom/mcp2p/tv/HomeScreen$Home;
 
-    invoke-static {p0, p1, p2}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$ownFocus$47(FLandroid/view/View;Z)V
+    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home$24;->f$1:Ljava/lang/String;
+
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home$24;->f$2:Lcom/mcp2p/tv/HomeScreen$PlaylistItem;
+
+    invoke-virtual {v0, v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home;->lambda$renameList$28$com-mcp2p-tv-HomeScreen$Home(Ljava/lang/String;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
     return-void
 .end method
