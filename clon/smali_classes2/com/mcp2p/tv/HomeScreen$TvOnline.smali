@@ -50,7 +50,7 @@
 .method static attr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    .line 339
+    .line 340
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -73,7 +73,7 @@
 
     move-result-object p0
 
-    .line 340
+    .line 341
     invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
 
     move-result p1
@@ -99,7 +99,7 @@
 
     const/4 v0, 0x0
 
-    .line 293
+    .line 294
     :try_start_0
     new-instance v1, Ljava/net/URL;
 
@@ -115,23 +115,23 @@
 
     const/16 v1, 0x61a8
 
-    .line 294
+    .line 295
     :try_start_1
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
     const v1, 0x88b8
 
-    .line 295
+    .line 296
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 296
+    .line 297
     const-string v1, "User-Agent"
 
     const-string v2, "Mcp2p"
 
     invoke-virtual {p0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 297
+    .line 298
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v1
@@ -144,20 +144,20 @@
 
     if-eqz p0, :cond_0
 
-    .line 312
+    .line 313
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_0
     return-object v0
 
-    .line 298
+    .line 299
     :cond_1
     :try_start_2
     new-instance v1, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 299
+    .line 300
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v2
@@ -166,11 +166,11 @@
 
     const/16 v3, 0x4000
 
-    .line 300
+    .line 301
     :try_start_3
     new-array v3, v3, [B
 
-    .line 302
+    .line 303
     :cond_2
     invoke-virtual {v2, v3}, Ljava/io/InputStream;->read([B)I
 
@@ -182,10 +182,10 @@
 
     const/4 v5, 0x0
 
-    .line 303
+    .line 304
     invoke-virtual {v1, v3, v5, v4}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
-    .line 304
+    .line 305
     invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->size()I
 
     move-result v4
@@ -198,7 +198,7 @@
 
     if-eqz v2, :cond_3
 
-    .line 306
+    .line 307
     :try_start_4
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
     :try_end_4
@@ -207,7 +207,7 @@
     :cond_3
     if-eqz p0, :cond_4
 
-    .line 312
+    .line 313
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_4
@@ -216,11 +216,11 @@
     :cond_5
     if-eqz v2, :cond_6
 
-    .line 306
+    .line 307
     :try_start_5
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 
-    .line 307
+    .line 308
     :cond_6
     const-string v2, "UTF-8"
 
@@ -232,7 +232,7 @@
 
     if-eqz p0, :cond_7
 
-    .line 312
+    .line 313
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_7
@@ -243,7 +243,7 @@
 
     if-eqz v2, :cond_8
 
-    .line 299
+    .line 300
     :try_start_6
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
     :try_end_6
@@ -273,7 +273,7 @@
 
     move-object p0, v0
 
-    .line 309
+    .line 310
     :goto_1
     :try_start_8
     const-string v2, "Mcp2pHome"
@@ -286,7 +286,7 @@
 
     if-eqz p0, :cond_9
 
-    .line 312
+    .line 313
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_9
@@ -299,7 +299,7 @@
 
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 313
+    .line 314
     :cond_a
     throw v0
 .end method
@@ -334,7 +334,7 @@
 
     invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 276
+    .line 277
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     return-void
@@ -348,7 +348,7 @@
         }
     .end annotation
 
-    .line 280
+    .line 281
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object p0
@@ -365,7 +365,7 @@
 
     move-result-object p0
 
-    .line 283
+    .line 284
     :try_start_0
     invoke-interface {p0}, Landroid/database/Cursor;->moveToFirst()Z
 
@@ -375,7 +375,7 @@
 
     if-nez v0, :cond_0
 
-    .line 286
+    .line 287
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
     const/4 p0, 0x0
@@ -385,7 +385,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 284
+    .line 285
     :try_start_1
     invoke-interface {p0, v0}, Landroid/database/Cursor;->getLong(I)J
 
@@ -397,7 +397,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 286
+    .line 287
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
     return-object v0
@@ -407,7 +407,7 @@
 
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
-    .line 287
+    .line 288
     throw v0
 .end method
 
@@ -418,7 +418,7 @@
 
     if-eqz p1, :cond_0
 
-    .line 273
+    .line 274
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
     :cond_0
@@ -426,7 +426,7 @@
 
     if-nez p0, :cond_1
 
-    .line 274
+    .line 275
     const-string p0, "No se ha podido actualizar tvonline"
 
     const/4 p1, 0x1
@@ -656,22 +656,32 @@
 
     .line 265
     :cond_3
+    invoke-static/range {p0 .. p1}, Lcom/mcp2p/tv/BarcelonaSync;->check(Landroid/content/Context;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    move/from16 v3, v16
+
+    .line 266
+    :cond_4
     invoke-static/range {p0 .. p1}, Lcom/mcp2p/tv/HomeScreen$UrlLists;->run(Landroid/content/Context;Z)Z
 
     move-result v0
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_5
 
     move/from16 v8, v16
 
     goto :goto_3
 
-    :cond_4
+    :cond_5
     move v8, v3
 
-    .line 269
+    .line 270
     :goto_3
     sget-object v0, Lcom/mcp2p/tv/HomeScreen$TvOnline;->BUSY:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -689,7 +699,7 @@
 
     move v3, v4
 
-    .line 267
+    .line 268
     :goto_4
     :try_start_2
     const-string v5, "Mcp2pHome"
@@ -700,14 +710,14 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 269
+    .line 270
     sget-object v0, Lcom/mcp2p/tv/HomeScreen$TvOnline;->BUSY:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0, v4}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
     move v8, v3
 
-    .line 272
+    .line 273
     :goto_5
     sget-object v0, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
@@ -724,12 +734,12 @@
     :catchall_2
     move-exception v0
 
-    .line 269
+    .line 270
     sget-object v1, Lcom/mcp2p/tv/HomeScreen$TvOnline;->BUSY:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v1, v4}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    .line 270
+    .line 271
     throw v0
 .end method
 
@@ -752,12 +762,12 @@
         }
     .end annotation
 
-    .line 318
+    .line 319
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 319
+    .line 320
     const-string v1, "W3.c"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -772,12 +782,12 @@
 
     const/4 v4, 0x0
 
-    .line 331
+    .line 332
     invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v7
 
-    .line 319
+    .line 320
     aput-object v3, v2, v4
 
     const-class v3, Ljava/lang/String;
@@ -820,7 +830,7 @@
 
     move-result-object v1
 
-    .line 322
+    .line 323
     const-string v2, "\n"
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -846,12 +856,12 @@
 
     aget-object v6, p0, v4
 
-    .line 323
+    .line 324
     invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v6
 
-    .line 324
+    .line 325
     const-string v11, "#EXTINF"
 
     invoke-virtual {v6, v11}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -862,7 +872,7 @@
 
     const/16 v5, 0x2c
 
-    .line 325
+    .line 326
     invoke-virtual {v6, v5}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result v5
@@ -877,7 +887,7 @@
 
     move-result-object v5
 
-    .line 326
+    .line 327
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
     move-result v8
@@ -886,7 +896,7 @@
 
     const-string v5, "Canal"
 
-    .line 327
+    .line 328
     :cond_0
     const-string v8, "tvg-id"
 
@@ -894,14 +904,14 @@
 
     move-result-object v8
 
-    .line 328
+    .line 329
     const-string v9, "tvg-logo"
 
     invoke-static {v6, v9}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->attr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 329
+    .line 330
     const-string v10, "group-title"
 
     invoke-static {v6, v10}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->attr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -912,7 +922,7 @@
 
     goto :goto_1
 
-    .line 330
+    .line 331
     :cond_1
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
@@ -932,7 +942,7 @@
 
     move-object v11, v7
 
-    .line 331
+    .line 332
     filled-new-array/range {v5 .. v11}, [Ljava/lang/Object;
 
     move-result-object v5

@@ -262,6 +262,7 @@ public final class HomeScreen {
                         }
                     }
                     if (AgendaSync.check(c, force)) ok = true;
+                    if (BarcelonaSync.check(c, force)) ok = true;
                     if (UrlLists.run(c, force)) ok = true;
                 } catch (Throwable t) {
                     Log.w(TAG, "No se pudo actualizar tvonline", t);
