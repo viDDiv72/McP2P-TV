@@ -36,7 +36,8 @@ public final class Catalog {
 
     private final String key;
     private final String peerflix, torrentio;
-    private final ExecutorService pool = Executors.newFixedThreadPool(6);
+    /** Pool de peticiones HTTP a Peerflix y Torrentio. En aparatos de 2 GB (Mi Box 1ª gen) se limita a 4 hilos para no saturar la conexión ni la RAM. */
+    private final ExecutorService pool = Executors.newFixedThreadPool(com.mcp2p.tv.AppInfo.isLowMemory() ? 4 : 6);
 
     public Catalog(String tmdbKey, String peerflixBase, String torrentioBase) {
         this.key = tmdbKey == null ? "" : tmdbKey.trim();

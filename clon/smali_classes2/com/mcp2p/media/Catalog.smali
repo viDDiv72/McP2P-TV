@@ -36,36 +36,48 @@
 .method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 1
 
-    .line 41
+    .line 42
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
+    .line 40
+    invoke-static {}, Lcom/mcp2p/tv/AppInfo;->isLowMemory()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x4
+
+    goto :goto_0
+
+    :cond_0
     const/4 v0, 0x6
 
-    .line 39
+    :goto_0
     invoke-static {v0}, Ljava/util/concurrent/Executors;->newFixedThreadPool(I)Ljava/util/concurrent/ExecutorService;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/mcp2p/media/Catalog;->pool:Ljava/util/concurrent/ExecutorService;
 
-    if-nez p1, :cond_0
+    if-nez p1, :cond_1
 
     const-string p1, ""
 
-    goto :goto_0
+    goto :goto_1
 
-    .line 42
-    :cond_0
+    .line 43
+    :cond_1
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p1
 
-    :goto_0
+    :goto_1
     iput-object p1, p0, Lcom/mcp2p/media/Catalog;->key:Ljava/lang/String;
 
     const-string p1, "https://peerflix.mov"
 
-    .line 43
+    .line 44
     invoke-static {p2, p1}, Lcom/mcp2p/media/Catalog;->base(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
@@ -74,7 +86,7 @@
 
     const-string p1, "https://torrentio.strem.fun/language=spanish%7Csort=qualitysize"
 
-    .line 44
+    .line 45
     invoke-static {p3, p1}, Lcom/mcp2p/media/Catalog;->base(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
@@ -89,7 +101,7 @@
 
     if-eqz p0, :cond_4
 
-    .line 49
+    .line 50
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v0
@@ -102,7 +114,7 @@
 
     goto :goto_1
 
-    .line 50
+    .line 51
     :cond_0
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -110,7 +122,7 @@
 
     const-string p1, "stremio://"
 
-    .line 51
+    .line 52
     invoke-virtual {p0, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result p1
@@ -138,7 +150,7 @@
     :cond_1
     const-string p1, "/manifest.json"
 
-    .line 52
+    .line 53
     invoke-virtual {p0, p1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result p1
@@ -161,7 +173,7 @@
     :goto_0
     const-string p1, "/"
 
-    .line 53
+    .line 54
     invoke-virtual {p0, p1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result p1
@@ -185,7 +197,7 @@
 
     const-string v0, "%7C"
 
-    .line 54
+    .line 55
     invoke-virtual {p0, p1, v0}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
@@ -217,7 +229,7 @@
         }
     .end annotation
 
-    .line 217
+    .line 218
     :try_start_0
     sget-object v0, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
@@ -238,10 +250,10 @@
     :catch_0
     const/4 p2, 0x1
 
-    .line 219
+    .line 220
     invoke-interface {p0, p2}, Ljava/util/concurrent/Future;->cancel(Z)Z
 
-    .line 220
+    .line 221
     invoke-interface {p3, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     :goto_0
@@ -258,7 +270,7 @@
 
     const-string v0, "HTTP "
 
-    .line 227
+    .line 228
     new-instance v1, Ljava/net/URL;
 
     invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
@@ -269,28 +281,28 @@
 
     check-cast p0, Ljava/net/HttpURLConnection;
 
-    .line 229
+    .line 230
     :try_start_0
     invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 230
+    .line 231
     invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
     const-string p1, "User-Agent"
 
     const-string v1, "McP2P-TV"
 
-    .line 231
+    .line 232
     invoke-virtual {p0, p1, v1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     const-string p1, "Accept"
 
     const-string v1, "application/json"
 
-    .line 232
+    .line 233
     invoke-virtual {p0, p1, v1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 233
+    .line 234
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result p1
@@ -299,14 +311,14 @@
 
     if-ne p1, v1, :cond_4
 
-    .line 235
+    .line 236
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object p1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 236
+    .line 237
     :try_start_1
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
@@ -316,7 +328,7 @@
 
     new-array v1, v1, [B
 
-    .line 239
+    .line 240
     :goto_0
     invoke-virtual {p1, v1}, Ljava/io/InputStream;->read([B)I
 
@@ -326,10 +338,10 @@
 
     const/4 v3, 0x0
 
-    .line 240
+    .line 241
     invoke-virtual {v0, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
-    .line 241
+    .line 242
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->size()I
 
     move-result v2
@@ -349,7 +361,7 @@
 
     throw v0
 
-    .line 243
+    .line 244
     :cond_1
     new-instance v1, Ljava/lang/String;
 
@@ -365,13 +377,13 @@
 
     if-eqz p1, :cond_2
 
-    .line 244
+    .line 245
     :try_start_2
     invoke-virtual {p1}, Ljava/io/InputStream;->close()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 246
+    .line 247
     :cond_2
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
@@ -382,7 +394,7 @@
 
     if-eqz p1, :cond_3
 
-    .line 235
+    .line 236
     :try_start_3
     invoke-virtual {p1}, Ljava/io/InputStream;->close()V
     :try_end_3
@@ -400,7 +412,7 @@
     :goto_1
     throw v0
 
-    .line 234
+    .line 235
     :cond_4
     new-instance v1, Ljava/io/IOException;
 
@@ -423,10 +435,10 @@
     :catchall_2
     move-exception p1
 
-    .line 246
+    .line 247
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 247
+    .line 248
     throw p1
 .end method
 
@@ -442,7 +454,7 @@
 
     const/16 v1, 0x9c4
 
-    .line 164
+    .line 165
     invoke-static {p0, v0, v1}, Lcom/mcp2p/media/Trackers;->reachable(Ljava/lang/String;II)I
 
     move-result p0
@@ -467,12 +479,12 @@
         }
     .end annotation
 
-    .line 94
+    .line 95
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 95
+    .line 96
     invoke-static {p0}, Lcom/mcp2p/media/Json;->parse(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
@@ -507,12 +519,12 @@
 
     move-result-object v1
 
-    .line 96
+    .line 97
     invoke-static {v1}, Lcom/mcp2p/media/Json;->obj(Ljava/lang/Object;)Ljava/util/Map;
 
     move-result-object v1
 
-    .line 97
+    .line 98
     new-instance v2, Lcom/mcp2p/media/Catalog$Movie;
 
     invoke-direct {v2}, Lcom/mcp2p/media/Catalog$Movie;-><init>()V
@@ -521,7 +533,7 @@
 
     const-wide/16 v4, 0x0
 
-    .line 98
+    .line 99
     invoke-static {v1, v3, v4, v5}, Lcom/mcp2p/media/Json;->lng(Ljava/util/Map;Ljava/lang/String;J)J
 
     move-result-wide v6
@@ -530,14 +542,14 @@
 
     const-string v3, "title"
 
-    .line 99
+    .line 100
     invoke-static {v1, v3}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
     iput-object v3, v2, Lcom/mcp2p/media/Catalog$Movie;->title:Ljava/lang/String;
 
-    .line 100
+    .line 101
     iget-wide v6, v2, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
     cmp-long v3, v6, v4
@@ -553,7 +565,7 @@
     :cond_1
     const-string v3, "poster_path"
 
-    .line 101
+    .line 102
     invoke-static {v1, v3}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
@@ -562,7 +574,7 @@
 
     const-string v3, "backdrop_path"
 
-    .line 102
+    .line 103
     invoke-static {v1, v3}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
@@ -571,7 +583,7 @@
 
     const-string v3, "overview"
 
-    .line 103
+    .line 104
     invoke-static {v1, v3}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
@@ -580,13 +592,13 @@
 
     const-string v3, ""
 
-    .line 104
+    .line 105
     :cond_2
     iput-object v3, v2, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
     const-string v3, "vote_average"
 
-    .line 105
+    .line 106
     invoke-static {v1, v3}, Lcom/mcp2p/media/Json;->dbl(Ljava/util/Map;Ljava/lang/String;)D
 
     move-result-wide v3
@@ -595,7 +607,7 @@
 
     const-string v3, "release_date"
 
-    .line 106
+    .line 107
     invoke-static {v1, v3}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -604,7 +616,7 @@
 
     if-eqz v1, :cond_3
 
-    .line 108
+    .line 109
     :try_start_0
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
@@ -634,11 +646,11 @@
 
     goto :goto_2
 
-    .line 110
+    .line 111
     :catch_0
     iput v3, v2, Lcom/mcp2p/media/Catalog$Movie;->year:I
 
-    .line 112
+    .line 113
     :goto_2
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
@@ -659,7 +671,7 @@
         }
     .end annotation
 
-    .line 203
+    .line 204
     invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
@@ -668,13 +680,13 @@
 
     return-void
 
-    .line 204
+    .line 205
     :cond_0
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 205
+    .line 206
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -698,7 +710,7 @@
 
     goto :goto_0
 
-    .line 206
+    .line 207
     :cond_1
     invoke-static {v0}, Lcom/mcp2p/media/Trackers;->seeders(Ljava/util/List;)Ljava/util/Map;
 
@@ -708,7 +720,7 @@
 
     return-void
 
-    .line 208
+    .line 209
     :cond_2
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -727,7 +739,7 @@
 
     check-cast v2, Lcom/mcp2p/media/Sources$Stream;
 
-    .line 209
+    .line 210
     iget-object v3, v2, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
 
     invoke-interface {v0, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -742,7 +754,7 @@
 
     goto :goto_2
 
-    .line 210
+    .line 211
     :cond_3
     invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
 
@@ -753,7 +765,7 @@
 
     goto :goto_1
 
-    .line 212
+    .line 213
     :cond_4
     invoke-static {p0}, Lcom/mcp2p/media/Sources;->sort(Ljava/util/List;)V
 
@@ -765,7 +777,7 @@
 .method public close()V
     .locals 1
 
-    .line 251
+    .line 252
     iget-object v0, p0, Lcom/mcp2p/media/Catalog;->pool:Ljava/util/concurrent/ExecutorService;
 
     invoke-interface {v0}, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;
@@ -781,14 +793,14 @@
         }
     .end annotation
 
-    .line 76
+    .line 77
     iget-boolean v0, p1, Lcom/mcp2p/media/Catalog$Movie;->detailed:Z
 
     if-eqz v0, :cond_0
 
     return-void
 
-    .line 77
+    .line 78
     :cond_0
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -834,7 +846,7 @@
 
     const-wide/16 v2, 0x0
 
-    .line 79
+    .line 80
     invoke-static {v0, v1, v2, v3}, Lcom/mcp2p/media/Json;->lng(Ljava/util/Map;Ljava/lang/String;J)J
 
     move-result-wide v1
@@ -843,7 +855,7 @@
 
     iput v1, p1, Lcom/mcp2p/media/Catalog$Movie;->runtime:I
 
-    .line 80
+    .line 81
     iget-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->backdrop:Ljava/lang/String;
 
     if-nez v1, :cond_1
@@ -856,7 +868,7 @@
 
     iput-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->backdrop:Ljava/lang/String;
 
-    .line 81
+    .line 82
     :cond_1
     iget-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
@@ -880,7 +892,7 @@
 
     iput-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
-    .line 82
+    .line 83
     :cond_2
     iget-object v1, p1, Lcom/mcp2p/media/Catalog$Movie;->genres:Ljava/util/List;
 
@@ -888,7 +900,7 @@
 
     const-string v1, "genres"
 
-    .line 83
+    .line 84
     invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
@@ -913,7 +925,7 @@
 
     move-result-object v2
 
-    .line 84
+    .line 85
     invoke-static {v2}, Lcom/mcp2p/media/Json;->obj(Ljava/lang/Object;)Ljava/util/Map;
 
     move-result-object v2
@@ -926,7 +938,7 @@
 
     if-eqz v2, :cond_3
 
-    .line 85
+    .line 86
     iget-object v3, p1, Lcom/mcp2p/media/Catalog$Movie;->genres:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->size()I
@@ -946,7 +958,7 @@
     :cond_4
     const-string v1, "external_ids"
 
-    .line 87
+    .line 88
     invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
@@ -963,7 +975,7 @@
 
     if-nez v1, :cond_5
 
-    .line 88
+    .line 89
     invoke-static {v0, v2}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -973,7 +985,7 @@
 
     const-string v0, "tt"
 
-    .line 89
+    .line 90
     invoke-virtual {v1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
@@ -990,7 +1002,7 @@
 
     const/4 v0, 0x1
 
-    .line 90
+    .line 91
     iput-boolean v0, p1, Lcom/mcp2p/media/Catalog$Movie;->detailed:Z
 
     return-void
@@ -1004,7 +1016,7 @@
         }
     .end annotation
 
-    .line 138
+    .line 139
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1042,7 +1054,7 @@
         }
     .end annotation
 
-    .line 139
+    .line 140
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1093,7 +1105,7 @@
 
     const-string v0, "recent"
 
-    .line 61
+    .line 62
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1102,7 +1114,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 62
+    .line 63
     new-instance p1, Ljava/text/SimpleDateFormat;
 
     const-string v0, "yyyy-MM-dd"
@@ -1119,7 +1131,7 @@
 
     move-result-object p1
 
-    .line 63
+    .line 64
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v2, "https://api.themoviedb.org/3/discover/movie?api_key="
@@ -1156,7 +1168,7 @@
 
     return-object p1
 
-    .line 66
+    .line 67
     :cond_0
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1214,7 +1226,7 @@
         }
     .end annotation
 
-    .line 70
+    .line 71
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "https://api.themoviedb.org/3/search/movie?api_key="
@@ -1237,7 +1249,7 @@
 
     const-string p2, "UTF-8"
 
-    .line 71
+    .line 72
     invoke-static {p1, p2}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
@@ -1250,7 +1262,7 @@
 
     const/16 p2, 0x3a98
 
-    .line 70
+    .line 71
     invoke-static {p1, p2}, Lcom/mcp2p/media/Catalog;->get(Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object p1
@@ -1270,14 +1282,14 @@
         }
     .end annotation
 
-    .line 134
+    .line 135
     iget-object v0, p1, Lcom/mcp2p/media/Catalog$Movie;->imdb:Ljava/lang/String;
 
     if-nez v0, :cond_0
 
     invoke-virtual {p0, p1}, Lcom/mcp2p/media/Catalog;->details(Lcom/mcp2p/media/Catalog$Movie;)V
 
-    .line 135
+    .line 136
     :cond_0
     iget-object v0, p1, Lcom/mcp2p/media/Catalog$Movie;->imdb:Ljava/lang/String;
 
@@ -1297,7 +1309,7 @@
 
     return-object p1
 
-    .line 136
+    .line 137
     :cond_1
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1317,10 +1329,10 @@
 
     move-result-object v0
 
-    .line 137
+    .line 138
     iget p1, p1, Lcom/mcp2p/media/Catalog$Movie;->year:I
 
-    .line 138
+    .line 139
     iget-object v1, p0, Lcom/mcp2p/media/Catalog;->pool:Ljava/util/concurrent/ExecutorService;
 
     new-instance v2, Lcom/mcp2p/media/Catalog$$ExternalSyntheticLambda0;
@@ -1331,7 +1343,7 @@
 
     move-result-object v1
 
-    .line 139
+    .line 140
     iget-object v2, p0, Lcom/mcp2p/media/Catalog;->pool:Ljava/util/concurrent/ExecutorService;
 
     new-instance v3, Lcom/mcp2p/media/Catalog$$ExternalSyntheticLambda1;
@@ -1342,42 +1354,42 @@
 
     move-result-object p1
 
-    .line 140
+    .line 141
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 141
+    .line 142
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
     const-string v3, "Peerflix"
 
-    .line 142
+    .line 143
     invoke-static {v1, v3, v0, v2}, Lcom/mcp2p/media/Catalog;->collect(Ljava/util/concurrent/Future;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
 
     const-string v1, "Torrentio"
 
-    .line 143
+    .line 144
     invoke-static {p1, v1, v0, v2}, Lcom/mcp2p/media/Catalog;->collect(Ljava/util/concurrent/Future;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
 
-    .line 145
+    .line 146
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result p1
 
     if-nez p1, :cond_2
 
-    .line 146
+    .line 147
     invoke-static {v0}, Lcom/mcp2p/media/Sources;->merge(Ljava/util/List;)Ljava/util/List;
 
     move-result-object p1
 
-    .line 147
+    .line 148
     invoke-static {p1}, Lcom/mcp2p/media/Catalog;->realSeeds(Ljava/util/List;)V
 
-    .line 148
+    .line 149
     new-instance v0, Lcom/mcp2p/media/Catalog$Found;
 
     invoke-static {p1}, Lcom/mcp2p/media/Sources;->best(Ljava/util/List;)Ljava/util/List;
@@ -1388,7 +1400,7 @@
 
     return-object v0
 
-    .line 145
+    .line 146
     :cond_2
     new-instance p1, Ljava/io/IOException;
 
@@ -1402,7 +1414,7 @@
 .method public verify(Lcom/mcp2p/media/Catalog$Found;ID)Lcom/mcp2p/media/Catalog$Found;
     .locals 10
 
-    .line 157
+    .line 158
     iget-object v0, p1, Lcom/mcp2p/media/Catalog$Found;->streams:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -1413,18 +1425,18 @@
 
     if-eqz v0, :cond_0
 
-    .line 158
+    .line 159
     iput-boolean v1, p1, Lcom/mcp2p/media/Catalog$Found;->checked:Z
 
     return-object p1
 
-    .line 161
+    .line 162
     :cond_0
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 162
+    .line 163
     iget-object v2, p1, Lcom/mcp2p/media/Catalog$Found;->streams:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1444,10 +1456,10 @@
 
     check-cast v3, Lcom/mcp2p/media/Sources$Stream;
 
-    .line 163
+    .line 164
     iget-object v3, v3, Lcom/mcp2p/media/Sources$Stream;->infoHash:Ljava/lang/String;
 
-    .line 164
+    .line 165
     iget-object v4, p0, Lcom/mcp2p/media/Catalog;->pool:Ljava/util/concurrent/ExecutorService;
 
     new-instance v5, Lcom/mcp2p/media/Catalog$$ExternalSyntheticLambda2;
@@ -1469,7 +1481,7 @@
 
     move v4, v3
 
-    .line 167
+    .line 168
     :goto_1
     iget-object v5, p1, Lcom/mcp2p/media/Catalog$Found;->streams:Ljava/util/List;
 
@@ -1481,7 +1493,7 @@
 
     if-ge v3, v5, :cond_3
 
-    .line 170
+    .line 171
     :try_start_0
     invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -1510,7 +1522,7 @@
     :catch_0
     move v5, v6
 
-    .line 174
+    .line 175
     :goto_2
     iget-object v7, p1, Lcom/mcp2p/media/Catalog$Found;->streams:Ljava/util/List;
 
@@ -1534,12 +1546,12 @@
     :cond_3
     if-nez v4, :cond_4
 
-    .line 178
+    .line 179
     iput-boolean v1, p1, Lcom/mcp2p/media/Catalog$Found;->checked:Z
 
     return-object p1
 
-    .line 181
+    .line 182
     :cond_4
     new-instance v0, Ljava/util/ArrayList;
 
@@ -1549,7 +1561,7 @@
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 182
+    .line 183
     iget-object v4, p1, Lcom/mcp2p/media/Catalog$Found;->streams:Ljava/util/List;
 
     invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1570,7 +1582,7 @@
 
     check-cast v5, Lcom/mcp2p/media/Sources$Stream;
 
-    .line 183
+    .line 184
     iget v7, v5, Lcom/mcp2p/media/Sources$Stream;->reachable:I
 
     if-lez v7, :cond_6
@@ -1579,7 +1591,7 @@
 
     goto :goto_3
 
-    .line 184
+    .line 185
     :cond_6
     iget v7, v5, Lcom/mcp2p/media/Sources$Stream;->reachable:I
 
@@ -1594,7 +1606,7 @@
 
     goto :goto_3
 
-    .line 188
+    .line 189
     :cond_8
     invoke-static {v0, p2, p3, p4}, Lcom/mcp2p/media/Sources;->recommend(Ljava/util/List;ID)I
 
@@ -1602,7 +1614,7 @@
 
     if-lez p2, :cond_9
 
-    .line 189
+    .line 190
     invoke-interface {v0, p2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
     move-result-object p2
@@ -1611,18 +1623,18 @@
 
     invoke-interface {v0, v2, p2}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 190
+    .line 191
     :cond_9
     new-instance p2, Ljava/util/ArrayList;
 
     invoke-direct {p2, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 191
+    .line 192
     invoke-interface {p2, v3}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
     move p3, v2
 
-    .line 192
+    .line 193
     :goto_4
     invoke-interface {p2}, Ljava/util/List;->size()I
 
@@ -1662,7 +1674,7 @@
 
     goto :goto_4
 
-    .line 193
+    .line 194
     :cond_b
     new-instance p3, Lcom/mcp2p/media/Catalog$Found;
 
@@ -1670,7 +1682,7 @@
 
     invoke-direct {p3, p2, p1}, Lcom/mcp2p/media/Catalog$Found;-><init>(Ljava/util/List;Ljava/util/List;)V
 
-    .line 194
+    .line 195
     iput-boolean v1, p3, Lcom/mcp2p/media/Catalog$Found;->checked:Z
 
     return-object p3
