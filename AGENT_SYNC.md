@@ -24,11 +24,12 @@
 ## 3. Estado actual
 
 - Última versión publicada: **1.9.7** (versionCode 94), commit `d4e3f9dc`.
-- Siguiente beta: **1.19.1-beta1** (versionCode 95).
+- Beta de prueba subida: **1.19.1-beta1** (versionCode 95), prerelease en GitHub. Pendiente de prueba del usuario.
 - Siguiente publicación: **1.19.1**.
 
 ## 4. Historial de versiones (Claude)
 
+- 1.19.1-beta1 (versionCode 95): incluye los cambios del otro agente (sección 5); subida como prerelease a GitHub (commit 17e083b0). Instalación sólo con autorización del usuario.
 - 1.9.7 publicada; base validada por el usuario en el X4.
 - 1.9.7-beta2: FFmpeg para todas las reproducciones P2P (`P2P_INPUT`), porque las listas sin FFmpeg no suenan en la Vontar.
 - 1.9.7-beta1: intento de limitar FFmpeg a Telegram con el extra `SOURCE`; revertido en beta2.
