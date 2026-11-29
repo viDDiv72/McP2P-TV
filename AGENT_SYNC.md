@@ -28,6 +28,8 @@
 
 ## 4. Historial de versiones (Claude)
 
+- AVISO: la APK publicada 1.19.1 (1044fa84) NO se instala en la Vontar: INSTALL_FAILED_INVALID_APK («Failed to extract native libraries»). Causa: extractNativeLibs="false" del manifiesto (cambio del otro agente). Corregido a "true" en 2774c8c7 y probado en la Vontar (instala y abre). Pendiente: sustituir el APK de la release v1.19.1 o publicar 1.19.2 (decide el usuario).
+
 - 1.19.1 publicada como última versión (versionCode 96), commit 1044fa84. Incluye cambios del otro agente (sección 5).
 - 1.19.1-beta1 (versionCode 95): incluye los cambios del otro agente (sección 5); subida como prerelease a GitHub (commit 17e083b0). Instalación sólo con autorización del usuario.
 - 1.9.7 publicada; base validada por el usuario en el X4.
