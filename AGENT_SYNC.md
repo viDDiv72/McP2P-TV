@@ -28,6 +28,8 @@
 
 ## 4. Historial de versiones (Claude)
 
+- Guarda nueva en tools/check-behaviour.js: el build falla si el manifiesto tiene extractNativeLibs="false" (evita repetir el fallo de instalación en la Vontar). No cambiar a false.
+
 - AVISO: la APK publicada 1.19.1 (1044fa84) NO se instala en la Vontar: INSTALL_FAILED_INVALID_APK («Failed to extract native libraries»). Causa: extractNativeLibs="false" del manifiesto (cambio del otro agente). Corregido a "true" en 2774c8c7 y probado en la Vontar (instala y abre). Pendiente: sustituir el APK de la release v1.19.1 o publicar 1.19.2 (decide el usuario).
 
 - 1.19.1 publicada como última versión (versionCode 96), commit 1044fa84. Incluye cambios del otro agente (sección 5).

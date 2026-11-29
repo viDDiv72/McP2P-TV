@@ -19,6 +19,8 @@ const checks = [
   ['Carátulas: caché medida en bytes', 'dlna/src/com/mcp2p/media/Images.java', 'value.getByteCount() / 1024'],
   ['Carátulas: caché en disco', 'dlna/src/com/mcp2p/media/Images.java', 'new File(iv.getContext().getCacheDir(), "carateulas")'],
   ['Vigilante: registro con motivo', 'dlna/src/com/mcp2p/media/MediaScreen.java', 'Log.w(TAG, "Vigilante: "'],
+  // Instalación: con extractNativeLibs=false la APK no se instala (INSTALL_FAILED_INVALID_APK) en la Vontar.
+  ['Manifiesto: extractNativeLibs=true (instalable en la Vontar)', 'clon/AndroidManifest.xml', 'android:extractNativeLibs="true"'],
 ];
 let fail = 0;
 for (const [name, file, needle] of checks) {
