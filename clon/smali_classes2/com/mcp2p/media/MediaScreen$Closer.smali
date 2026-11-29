@@ -71,11 +71,11 @@
     :catchall_0
     move-exception v0
 
+    .line 1435
     const-string v1, "Mcp2pMedia"
 
     const-string v2, "Cierre de la Mediateca (ignorado)"
 
-    .line 1435
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 1437

@@ -59,7 +59,7 @@
 
     if-eqz v0, :cond_0
 
-    return-void
+    goto :goto_0
 
     :cond_0
     const v0, 0x1020002
@@ -74,6 +74,7 @@
 
     if-nez v1, :cond_1
 
+    :goto_0
     return-void
 
     .line 51
@@ -82,9 +83,9 @@
 
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
+    .line 52
     const-string v2, "\ud83d\udcfa  Enviar a TV"
 
-    .line 52
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/4 v2, -0x1
@@ -156,9 +157,9 @@
     .line 63
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setClickable(Z)V
 
+    .line 64
     const-string v2, "Enviar el canal a un televisor DLNA"
 
-    .line 64
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 65
@@ -194,9 +195,9 @@
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 70
-    new-instance v0, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda5;
+    new-instance v0, Lcom/mcp2p/dlna/DlnaUi$6;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda5;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v0, p0}, Lcom/mcp2p/dlna/DlnaUi$6;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -210,14 +211,14 @@
     invoke-direct {v0, v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     .line 73
-    new-instance v2, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda6;
+    new-instance v2, Lcom/mcp2p/dlna/DlnaUi$7;
 
-    invoke-direct {v2, v1}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda6;-><init>(Landroid/widget/TextView;)V
+    invoke-direct {v2, v1}, Lcom/mcp2p/dlna/DlnaUi$7;-><init>(Landroid/widget/TextView;)V
 
     .line 74
-    new-instance v3, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda7;
+    new-instance v3, Lcom/mcp2p/dlna/DlnaUi$8;
 
-    invoke-direct {v3, v1, v0, v2}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda7;-><init>(Landroid/widget/TextView;Landroid/os/Handler;Ljava/lang/Runnable;)V
+    invoke-direct {v3, v1, v0, v2}, Lcom/mcp2p/dlna/DlnaUi$8;-><init>(Landroid/widget/TextView;Landroid/os/Handler;Ljava/lang/Runnable;)V
 
     .line 80
     invoke-interface {v3}, Ljava/lang/Runnable;->run()V
@@ -240,19 +241,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 84
     const-string v0, "Mcp2pDlna"
 
     const-string v1, "No se pudo a\u00f1adir el bot\u00f3n Enviar a TV"
 
-    .line 84
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_0
     return-void
 .end method
 
@@ -370,9 +370,7 @@
     move-result-object v5
 
     .line 141
-    new-instance v0, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda3;
-
-    move-object v2, v0
+    new-instance v2, Lcom/mcp2p/dlna/DlnaUi$9;
 
     move-object v3, p0
 
@@ -384,9 +382,9 @@
 
     move v8, p4
 
-    invoke-direct/range {v2 .. v8}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda3;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Z)V
+    invoke-direct/range {v2 .. v8}, Lcom/mcp2p/dlna/DlnaUi$9;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+    invoke-virtual {v3, v2}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
     return-void
 .end method
@@ -458,16 +456,16 @@
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
-    goto :goto_1
+    return-void
 
     :catch_0
     move-exception p2
 
+    .line 201
     const-string p3, "Mcp2pDlna"
 
     const-string v0, "Env\u00edo DLNA fallido"
 
-    .line 201
     invoke-static {p3, v0, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 202
@@ -497,7 +495,6 @@
 
     invoke-static {p0, p1}, Lcom/mcp2p/dlna/DlnaUi;->toast(Landroid/app/Activity;Ljava/lang/String;)V
 
-    :goto_1
     return-void
 .end method
 
@@ -518,9 +515,9 @@
 
     if-nez p1, :cond_0
 
+    .line 166
     const-string p0, "Este canal solo puede enviarse a otra TV con McP2P-TV hasta que empiece a reproducirse aqu\u00ed."
 
-    .line 166
     invoke-static {p2, p0}, Lcom/mcp2p/dlna/DlnaUi;->toast(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
@@ -562,7 +559,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    goto :goto_0
+    return-void
 
     :catch_0
     move-exception p1
@@ -586,7 +583,6 @@
 
     invoke-static {p0, p1}, Lcom/mcp2p/dlna/DlnaUi;->toast(Landroid/app/Activity;Ljava/lang/String;)V
 
-    :goto_0
     return-void
 .end method
 
@@ -596,9 +592,9 @@
     .line 174
     sget-object p2, Lcom/mcp2p/dlna/DlnaUi;->IO:Ljava/util/concurrent/ExecutorService;
 
-    new-instance p3, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda0;
+    new-instance p3, Lcom/mcp2p/dlna/DlnaUi$5;
 
-    invoke-direct {p3, p0, p1}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda0;-><init>(Landroid/app/Activity;Lcom/mcp2p/dlna/DlnaSender$Device;)V
+    invoke-direct {p3, p0, p1}, Lcom/mcp2p/dlna/DlnaUi$5;-><init>(Landroid/app/Activity;Lcom/mcp2p/dlna/DlnaSender$Device;)V
 
     invoke-interface {p2, p3}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -627,82 +623,80 @@
 .method private static lanUrl(Landroid/app/Activity;)Ljava/lang/String;
     .locals 5
 
+    const/4 v0, 0x0
+
     .line 95
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v0
+    move-result-object v1
 
-    const-string v1, "z0"
+    const-string v2, "z0"
 
-    invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    invoke-virtual {v1, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
-    move-result-object v0
+    move-result-object v1
 
     .line 96
-    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    .line 98
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
-
-    const-string v2, "D"
-
-    const/4 v3, 0x0
-
-    new-array v4, v3, [Ljava/lang/Class;
-
-    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v1
-
-    new-array v2, v3, [Ljava/lang/Object;
-
-    .line 99
-    invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    .line 100
-    instance-of v1, v0, Ljava/lang/String;
 
     if-eqz v1, :cond_0
 
-    move-object v1, v0
+    .line 98
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    const-string v3, "D"
+
+    const/4 v4, 0x0
+
+    new-array v4, v4, [Ljava/lang/Class;
+
+    invoke-virtual {v2, v3, v0}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v2
+
+    .line 99
+    invoke-virtual {v2, v1, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    .line 100
+    instance-of v2, v1, Ljava/lang/String;
+
+    if-eqz v2, :cond_0
+
+    move-object v2, v1
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_0
 
     check-cast v1, Ljava/lang/String;
-
-    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
-
-    check-cast v0, Ljava/lang/String;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    return-object v0
+    return-object v1
 
     :catchall_0
-    move-exception v0
-
-    const-string v1, "Mcp2pDlna"
-
-    const-string v2, "Puente LAN no disponible"
+    move-exception v1
 
     .line 103
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    const-string v2, "Mcp2pDlna"
 
-    :cond_0
-    const/4 v0, 0x0
+    const-string v3, "Puente LAN no disponible"
+
+    invoke-static {v2, v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 107
+    :cond_0
     :try_start_1
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -758,9 +752,9 @@
 
     move-result-object p0
 
+    .line 113
     const-string v2, "http://"
 
-    .line 113
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v2
@@ -777,10 +771,10 @@
 
     return-object v0
 
+    .line 114
     :cond_4
     const-string v2, "://127.0.0.1"
 
-    .line 114
     invoke-virtual {p0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v2
@@ -828,9 +822,9 @@
 
     if-nez v0, :cond_0
 
+    .line 122
     const-string v0, "Este canal todav\u00eda no est\u00e1 listo para enviarse. Espera a que empiece a reproducirse."
 
-    .line 122
     invoke-static {p0, v0}, Lcom/mcp2p/dlna/DlnaUi;->toast(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
@@ -874,10 +868,10 @@
 
     goto :goto_0
 
+    .line 129
     :cond_3
     const-string v2, "http://0.0.0.0/"
 
-    .line 129
     :goto_0
     invoke-static {v2, v0}, Lcom/mcp2p/dlna/DlnaSender;->withP2p(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -934,15 +928,13 @@
     .line 139
     sget-object v0, Lcom/mcp2p/dlna/DlnaUi;->IO:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v1, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda2;
-
-    move-object v3, v1
+    new-instance v3, Lcom/mcp2p/dlna/DlnaUi$4;
 
     move-object v4, p0
 
-    invoke-direct/range {v3 .. v8}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda2;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;Ljava/lang/String;Z)V
+    invoke-direct/range {v3 .. v8}, Lcom/mcp2p/dlna/DlnaUi$4;-><init>(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+    invoke-interface {v0, v3}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
     return-void
 .end method
@@ -974,9 +966,9 @@
     .line 193
     sget-object v0, Lcom/mcp2p/dlna/DlnaUi;->IO:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v1, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda1;
+    new-instance v1, Lcom/mcp2p/dlna/DlnaUi$2;
 
-    invoke-direct {v1, p0, p1, p2, p3}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda1;-><init>(Landroid/app/Activity;Lcom/mcp2p/dlna/DlnaSender$Device;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1, p2, p3}, Lcom/mcp2p/dlna/DlnaUi$2;-><init>(Landroid/app/Activity;Lcom/mcp2p/dlna/DlnaSender$Device;Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -1054,10 +1046,12 @@
 
     if-eqz v1, :cond_0
 
+    .line 153
     const-string p1, "No se ha encontrado ning\u00fan televisor DLNA.\n\n\u2022 Comprueba que el m\u00f3vil y la TV est\u00e1n en la misma red.\n\u2022 En la TVBox, abre McP2P-TV (se anuncia como \u00abMcP2P-TV\u00bb).\n\u2022 Algunos routers bloquean el multicast entre Wi-Fi y cable."
 
-    .line 153
     invoke-virtual {v0, p1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-object v7, p0
 
     goto :goto_2
 
@@ -1116,64 +1110,62 @@
 
     .line 163
     :cond_2
-    new-instance v1, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda8;
-
-    move-object v4, v1
-
-    move-object v5, p1
-
-    move v6, p4
+    new-instance v4, Lcom/mcp2p/dlna/DlnaUi$0;
 
     move-object v7, p0
+
+    move-object v5, p1
 
     move-object v8, p2
 
     move-object v9, p3
 
-    invoke-direct/range {v4 .. v9}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda8;-><init>(Ljava/util/List;ZLandroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+    move v6, p4
 
-    invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-direct/range {v4 .. v9}, Lcom/mcp2p/dlna/DlnaUi$0;-><init>(Ljava/util/List;ZLandroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {v0, v2, v4}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     .line 172
     :goto_2
-    sget-object p1, Lcom/mcp2p/dlna/DlnaUi;->lastDevice:Lcom/mcp2p/dlna/DlnaSender$Device;
+    sget-object p0, Lcom/mcp2p/dlna/DlnaUi;->lastDevice:Lcom/mcp2p/dlna/DlnaSender$Device;
 
-    if-eqz p1, :cond_3
+    if-eqz p0, :cond_3
 
     .line 173
-    sget-object p1, Lcom/mcp2p/dlna/DlnaUi;->lastDevice:Lcom/mcp2p/dlna/DlnaSender$Device;
+    sget-object p0, Lcom/mcp2p/dlna/DlnaUi;->lastDevice:Lcom/mcp2p/dlna/DlnaSender$Device;
 
     .line 174
-    new-instance p2, Ljava/lang/StringBuilder;
+    new-instance p1, Ljava/lang/StringBuilder;
 
-    const-string p3, "Detener en "
+    const-string p2, "Detener en "
 
-    invoke-direct {p2, p3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iget-object p3, p1, Lcom/mcp2p/dlna/DlnaSender$Device;->name:Ljava/lang/String;
+    iget-object p2, p0, Lcom/mcp2p/dlna/DlnaSender$Device;->name:Ljava/lang/String;
 
-    invoke-static {p3}, Lcom/mcp2p/dlna/DlnaUi;->shortName(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p3
-
-    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {p2}, Lcom/mcp2p/dlna/DlnaUi;->shortName(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
-    new-instance p3, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda9;
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-direct {p3, p0, p1}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda9;-><init>(Landroid/app/Activity;Lcom/mcp2p/dlna/DlnaSender$Device;)V
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v0, p2, p3}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    move-result-object p1
 
+    new-instance p2, Lcom/mcp2p/dlna/DlnaUi$1;
+
+    invoke-direct {p2, v7, p0}, Lcom/mcp2p/dlna/DlnaUi$1;-><init>(Landroid/app/Activity;Lcom/mcp2p/dlna/DlnaSender$Device;)V
+
+    invoke-virtual {v0, p1, p2}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    .line 183
     :cond_3
     const-string p0, "Cerrar"
 
     const/4 p1, 0x0
 
-    .line 183
     invoke-virtual {v0, p0, p1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     .line 184
@@ -1186,9 +1178,9 @@
     .locals 1
 
     .line 208
-    new-instance v0, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda4;
+    new-instance v0, Lcom/mcp2p/dlna/DlnaUi$3;
 
-    invoke-direct {v0, p0, p1}, Lcom/mcp2p/dlna/DlnaUi$$ExternalSyntheticLambda4;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-direct {v0, p0, p1}, Lcom/mcp2p/dlna/DlnaUi$3;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 

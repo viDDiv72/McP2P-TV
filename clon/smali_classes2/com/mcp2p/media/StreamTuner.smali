@@ -129,7 +129,7 @@
 .end method
 
 .method public static ahead(Ljava/lang/Object;I)V
-    .locals 12
+    .locals 9
 
     .line 299
     :try_start_0
@@ -137,9 +137,9 @@
 
     move-result-object v0
 
+    .line 300
     const-string v1, "t"
 
-    .line 300
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v1
@@ -199,7 +199,7 @@
 
     if-ne v3, p1, :cond_2
 
-    return-void
+    goto/16 :goto_4
 
     .line 305
     :cond_2
@@ -209,9 +209,9 @@
 
     invoke-interface {v2, p0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
+    .line 306
     const-string v2, "h"
 
-    .line 306
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v2
@@ -220,9 +220,9 @@
 
     move-result v2
 
+    .line 307
     const-string v3, "m"
 
-    .line 307
     invoke-virtual {v0, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v0
@@ -308,78 +308,74 @@
 
     const/4 v6, 0x2
 
-    new-array v8, v6, [Ljava/lang/Class;
+    new-array v6, v6, [Ljava/lang/Class;
 
-    sget-object v9, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v8, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v9, v8, v7
+    aput-object v8, v6, v7
 
-    sget-object v9, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v7, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v9, v8, v4
+    aput-object v7, v6, v4
 
-    invoke-virtual {v3, v5, v8}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v3, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v3
 
-    move v5, v4
-
     :goto_2
-    if-gt v5, v0, :cond_6
+    if-gt v4, v0, :cond_6
 
-    add-int v8, p1, v5
+    add-int v5, p1, v4
 
-    if-ge v8, p0, :cond_6
+    if-ge v5, p0, :cond_6
 
     .line 315
-    sget-object v9, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    sget-object v6, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    new-array v10, v4, [Ljava/lang/Object;
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object v7
 
-    move-result-object v11
+    filled-new-array {v7}, [Ljava/lang/Object;
 
-    aput-object v11, v10, v7
+    move-result-object v7
 
-    invoke-virtual {v2, v1, v10}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, v1, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v10
+    move-result-object v7
 
-    invoke-virtual {v9, v10}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v6, v7}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
-    move-result v9
+    move-result v6
 
-    if-eqz v9, :cond_5
+    if-eqz v6, :cond_5
 
     goto :goto_3
 
-    :cond_5
-    new-array v9, v6, [Ljava/lang/Object;
-
     .line 316
-    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    :cond_5
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v8
+    move-result-object v5
 
-    aput-object v8, v9, v7
+    mul-int/lit16 v6, v4, 0x190
 
-    mul-int/lit16 v8, v5, 0x190
+    add-int/lit16 v6, v6, 0x5dc
 
-    add-int/lit16 v8, v8, 0x5dc
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object v6
 
-    move-result-object v8
+    filled-new-array {v5, v6}, [Ljava/lang/Object;
 
-    aput-object v8, v9, v4
+    move-result-object v5
 
-    invoke-virtual {v3, v1, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v3, v1, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     :goto_3
-    add-int/lit8 v5, v5, 0x1
+    add-int/lit8 v4, v4, 0x1
 
     goto :goto_2
 
@@ -390,7 +386,7 @@
 .end method
 
 .method static configure(Ljava/lang/Object;)V
-    .locals 11
+    .locals 10
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/ReflectiveOperationException;
@@ -407,123 +403,123 @@
 
     move-result-object v1
 
+    const/4 v2, 0x1
+
     .line 264
-    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    new-array v3, v2, [Ljava/lang/Class;
 
-    filled-new-array {v2}, [Ljava/lang/Class;
+    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    move-result-object v2
+    const/4 v5, 0x0
 
-    const-string v3, "connectionsLimit"
+    aput-object v4, v3, v5
 
-    invoke-virtual {v1, v3, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    const-string v4, "connectionsLimit"
 
-    move-result-object v2
+    invoke-virtual {v1, v4, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    const/4 v3, 0x1
-
-    new-array v4, v3, [Ljava/lang/Object;
+    move-result-object v3
 
     if-eqz v0, :cond_0
 
-    const/16 v5, 0x48
+    const/16 v4, 0x48
 
     goto :goto_0
 
     :cond_0
-    const/16 v5, 0xb4
+    const/16 v4, 0xb4
 
     :goto_0
-    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v5
-
-    const/4 v6, 0x0
-
-    aput-object v5, v4, v6
-
-    invoke-virtual {v2, p0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 265
-    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    filled-new-array {v2}, [Ljava/lang/Class;
-
-    move-result-object v2
-
-    const-string v4, "maxPeerlistSize"
-
-    invoke-virtual {v1, v4, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v2
-
-    new-array v4, v3, [Ljava/lang/Object;
-
-    const/16 v5, 0x258
-
-    if-eqz v0, :cond_1
-
-    move v7, v5
-
-    goto :goto_1
-
-    :cond_1
-    const/16 v7, 0x578
-
-    :goto_1
-    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v7
-
-    aput-object v7, v4, v6
-
-    invoke-virtual {v2, p0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 266
-    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    filled-new-array {v2}, [Ljava/lang/Class;
-
-    move-result-object v2
-
-    const-string v4, "uploadRateLimit"
-
-    invoke-virtual {v1, v4, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v2
-
-    new-array v3, v3, [Ljava/lang/Object;
-
-    const-wide/16 v7, 0x400
-
-    if-eqz v0, :cond_2
-
-    const-wide/16 v9, 0x200
-
-    goto :goto_2
-
-    :cond_2
-    move-wide v9, v7
-
-    :goto_2
-    mul-long/2addr v9, v7
-
-    long-to-int v4, v9
-
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v4
 
-    aput-object v4, v3, v6
+    filled-new-array {v4}, [Ljava/lang/Object;
 
-    invoke-virtual {v2, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v4
+
+    invoke-virtual {v3, p0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 265
+    new-array v3, v2, [Ljava/lang/Class;
+
+    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    aput-object v4, v3, v5
+
+    const-string v4, "maxPeerlistSize"
+
+    invoke-virtual {v1, v4, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v3
+
+    const/16 v4, 0x258
+
+    if-eqz v0, :cond_1
+
+    move v6, v4
+
+    goto :goto_1
+
+    :cond_1
+    const/16 v6, 0x578
+
+    :goto_1
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    filled-new-array {v6}, [Ljava/lang/Object;
+
+    move-result-object v6
+
+    invoke-virtual {v3, p0, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 266
+    new-array v3, v2, [Ljava/lang/Class;
+
+    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    aput-object v6, v3, v5
+
+    const-string v6, "uploadRateLimit"
+
+    invoke-virtual {v1, v6, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v3
+
+    const-wide/16 v6, 0x400
+
+    if-eqz v0, :cond_2
+
+    const-wide/16 v8, 0x200
+
+    goto :goto_2
+
+    :cond_2
+    move-wide v8, v6
+
+    :goto_2
+    mul-long/2addr v8, v6
+
+    long-to-int v6, v8
+
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    filled-new-array {v6}, [Ljava/lang/Object;
+
+    move-result-object v6
+
+    invoke-virtual {v3, p0, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 267
-    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    new-array v2, v2, [Ljava/lang/Class;
 
-    filled-new-array {v2}, [Ljava/lang/Class;
+    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    move-result-object v2
+    aput-object v3, v2, v5
 
     const-string v3, "downloadRateLimit"
 
@@ -531,7 +527,7 @@
 
     move-result-object v1
 
-    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
 
@@ -552,10 +548,10 @@
     :cond_3
     const/16 v2, 0x46
 
+    .line 270
     :goto_3
     const-string v3, "connection_speed"
 
-    .line 270
     invoke-static {p0, v3, v2}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
     if-eqz v0, :cond_4
@@ -567,21 +563,21 @@
     :cond_4
     const/16 v2, 0x32
 
+    .line 271
     :goto_4
     const-string v3, "torrent_connect_boost"
 
-    .line 271
     invoke-static {p0, v3, v2}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
     if-eqz v0, :cond_5
 
-    const/16 v5, 0x100
+    const/16 v4, 0x100
 
+    .line 272
     :cond_5
     const-string v2, "max_out_request_queue"
 
-    .line 272
-    invoke-static {p0, v2, v5}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
+    invoke-static {p0, v2, v4}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
     if-eqz v0, :cond_6
 
@@ -592,10 +588,10 @@
     :cond_6
     const/16 v2, 0x2000
 
+    .line 274
     :goto_5
     const-string v3, "cache_size"
 
-    .line 274
     invoke-static {p0, v3, v2}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
     if-eqz v0, :cond_7
@@ -607,10 +603,10 @@
     :cond_7
     const/high16 v2, 0x800000
 
+    .line 275
     :goto_6
     const-string v3, "max_queued_disk_bytes"
 
-    .line 275
     invoke-static {p0, v3, v2}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
     if-eqz v0, :cond_8
@@ -622,10 +618,10 @@
     :cond_8
     const/high16 v2, 0x200000
 
+    .line 276
     :goto_7
     const-string v3, "send_buffer_watermark"
 
-    .line 276
     invoke-static {p0, v3, v2}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
     if-eqz v0, :cond_9
@@ -637,29 +633,29 @@
     :cond_9
     const/16 v0, 0xbb8
 
+    .line 277
     :goto_8
     const-string v2, "alert_queue_size"
 
-    .line 277
     invoke-static {p0, v2, v0}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
+    .line 279
     const-string v0, "piece_timeout"
 
     const/16 v2, 0xf
 
-    .line 279
     invoke-static {p0, v0, v2}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
+    .line 280
     const-string v0, "peer_timeout"
 
     const/16 v2, 0x3c
 
-    .line 280
     invoke-static {p0, v0, v2}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
+    .line 281
     const-string v0, "request_timeout"
 
-    .line 281
     invoke-static {p0, v0, v1}, Lcom/mcp2p/media/StreamTuner;->setInt(Ljava/lang/Object;Ljava/lang/String;I)V
 
     return-void
@@ -820,7 +816,9 @@
 
     if-nez p0, :cond_1
 
-    const/4 v0, 0x1
+    const/4 p0, 0x1
+
+    return p0
 
     :catchall_0
     :cond_1
@@ -830,12 +828,12 @@
 .method public static knownSpeed(Landroid/content/Context;)D
     .locals 2
 
+    .line 187
     :try_start_0
     const-string v0, "mcp2p_media"
 
     const/4 v1, 0x0
 
-    .line 187
     invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -895,7 +893,9 @@
 
     invoke-static {p1, p0}, Lcom/mcp2p/media/TorrentFiles;->p2pBufferSeconds(IZ)I
 
-    move-result p1
+    move-result p0
+
+    return p0
 
     :cond_0
     return p1
@@ -968,17 +968,17 @@
 
     goto :goto_0
 
+    .line 407
     :cond_0
     const-string v1, "o0"
 
-    .line 407
     invoke-static {p0, v1}, Lcom/mcp2p/media/StreamTuner;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
 
+    .line 408
     const-string v4, "p0"
 
-    .line 408
     invoke-static {p0, v4}, Lcom/mcp2p/media/StreamTuner;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
@@ -1016,7 +1016,7 @@
 .end method
 
 .method private static rate(Ljava/lang/Object;)I
-    .locals 4
+    .locals 5
 
     const/4 v0, 0x0
 
@@ -1030,13 +1030,13 @@
 
     new-array v3, v0, [Ljava/lang/Class;
 
+    const/4 v3, 0x0
+
     invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
-    new-array v2, v0, [Ljava/lang/Object;
-
-    invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
@@ -1047,15 +1047,13 @@
 
     const-string v2, "downloadRate"
 
-    new-array v3, v0, [Ljava/lang/Class;
+    new-array v4, v0, [Ljava/lang/Class;
 
     invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
-    new-array v2, v0, [Ljava/lang/Object;
-
-    invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
@@ -1080,9 +1078,9 @@
     :try_start_0
     new-instance v0, Ljava/lang/Thread;
 
-    new-instance v1, Lcom/mcp2p/media/StreamTuner$$ExternalSyntheticLambda0;
+    new-instance v1, Lcom/mcp2p/media/StreamTuner$0;
 
-    invoke-direct {v1, p0, p1, p2, p3}, Lcom/mcp2p/media/StreamTuner$$ExternalSyntheticLambda0;-><init>(Ljava/lang/Object;Landroid/os/Handler;Ljava/lang/Runnable;Ljava/lang/Object;)V
+    invoke-direct {v1, p0, p1, p2, p3}, Lcom/mcp2p/media/StreamTuner$0;-><init>(Ljava/lang/Object;Landroid/os/Handler;Ljava/lang/Runnable;Ljava/lang/Object;)V
 
     const-string p0, "mcp2p-precarga"
 
@@ -1098,30 +1096,31 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 64
     const-string p3, "Mcp2pStream"
 
     const-string v0, "Precarga no disponible; se reproduce directamente"
 
-    .line 64
     invoke-static {p3, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 65
     invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    :goto_0
     return-void
 .end method
 
 .method static rememberSpeed(Ljava/lang/Object;D)V
     .locals 6
 
+    .line 174
     const-string v0, "speed_bps"
 
+    .line 0
     const-string v1, "Velocidad medida "
 
     .line 174
@@ -1182,9 +1181,9 @@
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
+    .line 180
     const-string p0, "Mcp2pStream"
 
-    .line 180
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -1216,8 +1215,6 @@
     invoke-static {p0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    nop
 
     :catchall_0
     :cond_1
@@ -1253,49 +1250,50 @@
 .end method
 
 .method private static run(Ljava/lang/Object;Landroid/os/Handler;Ljava/lang/Runnable;Ljava/lang/Object;)V
-    .locals 36
+    .locals 38
 
     move-object/from16 v0, p0
 
+    .line 70
     const-string v1, "Mcp2pStream"
 
     const/4 v2, 0x0
 
+    .line 73
     :try_start_0
     const-string v3, "v"
 
-    .line 73
+    invoke-static {v0, v3}, Lcom/mcp2p/media/StreamTuner;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v11
+
+    .line 74
+    const-string v3, "D"
+
     invoke-static {v0, v3}, Lcom/mcp2p/media/StreamTuner;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v3
 
-    const-string v4, "D"
+    invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
-    .line 74
-    invoke-static {v0, v4}, Lcom/mcp2p/media/StreamTuner;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    move-result-object v3
 
-    move-result-object v4
+    sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    invoke-static {v4}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-virtual {v3, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
-    move-result-object v4
-
-    sget-object v5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
-
-    invoke-virtual {v4, v5}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object v13
-
-    const-string v4, "h"
+    move-result-object v3
 
     .line 75
+    const-string v4, "h"
+
     invoke-static {v0, v4}, Lcom/mcp2p/media/StreamTuner;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v4
 
-    move-object v14, v4
+    move-object v13, v4
 
-    check-cast v14, Ljava/util/concurrent/atomic/AtomicBoolean;
+    check-cast v13, Ljava/util/concurrent/atomic/AtomicBoolean;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_4
 
@@ -1303,7 +1301,7 @@
     :try_start_1
     sget-object v2, Lcom/mcp2p/media/TorrentFiles;->FILES:Ljava/util/Map;
 
-    invoke-interface {v2, v13}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v2
 
@@ -1312,9 +1310,9 @@
     .line 78
     invoke-static/range {p3 .. p3}, Lcom/mcp2p/media/StreamTuner;->findPlayer(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v15
+    move-result-object v5
 
-    if-eqz v3, :cond_11
+    if-eqz v11, :cond_11
 
     if-nez v2, :cond_0
 
@@ -1322,11 +1320,11 @@
 
     .line 83
     :cond_0
-    invoke-static {v3}, Lcom/mcp2p/media/StreamTuner;->sequential(Ljava/lang/Object;)V
-
-    const-string v4, "u"
+    invoke-static {v11}, Lcom/mcp2p/media/StreamTuner;->sequential(Ljava/lang/Object;)V
 
     .line 84
+    const-string v4, "u"
+
     invoke-static {v0, v4}, Lcom/mcp2p/media/StreamTuner;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
@@ -1334,134 +1332,111 @@
     invoke-static {v0}, Lcom/mcp2p/media/StreamTuner;->tune(Ljava/lang/Object;)V
 
     .line 85
-    iget-wide v4, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->offset:J
+    iget-wide v14, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->offset:J
 
     iget-wide v6, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
 
-    iget v8, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
+    iget v0, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
 
-    iget v9, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->numPieces:I
+    iget v4, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->numPieces:I
 
-    invoke-static/range {v4 .. v9}, Lcom/mcp2p/media/TorrentFiles;->plan(JJII)Ljava/util/List;
+    move/from16 v18, v0
+
+    move/from16 v19, v4
+
+    move-wide/from16 v16, v6
+
+    invoke-static/range {v14 .. v19}, Lcom/mcp2p/media/TorrentFiles;->plan(JJII)Ljava/util/List;
 
     move-result-object v0
 
     .line 86
-    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v4
 
-    const-string v5, "havePiece"
+    const-string v6, "havePiece"
 
-    const/4 v12, 0x1
+    const/4 v14, 0x1
 
-    new-array v6, v12, [Ljava/lang/Class;
+    new-array v7, v14, [Ljava/lang/Class;
 
-    sget-object v7, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v8, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    const/16 v16, 0x0
+    const/4 v15, 0x0
 
-    aput-object v7, v6, v16
+    aput-object v8, v7, v15
 
-    invoke-virtual {v4, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v4, v6, v7}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v11
+    move-result-object v4
 
     .line 87
-    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v4
+    move-result-object v6
 
-    const-string v5, "setPieceDeadline"
+    const-string v7, "setPieceDeadline"
 
-    const/4 v10, 0x2
+    const/4 v8, 0x2
 
-    new-array v6, v10, [Ljava/lang/Class;
+    new-array v9, v8, [Ljava/lang/Class;
 
-    sget-object v7, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v10, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v7, v6, v16
+    aput-object v10, v9, v15
 
-    sget-object v7, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v10, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v7, v6, v12
+    aput-object v10, v9, v14
 
-    invoke-virtual {v4, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v6, v7, v9}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v4
+    move-result-object v6
 
-    move/from16 v5, v16
+    move v7, v15
 
     .line 88
     :goto_0
     invoke-interface {v0}, Ljava/util/List;->size()I
 
-    move-result v6
+    move-result v9
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_3
 
-    if-ge v5, v6, :cond_1
-
-    :try_start_2
-    new-array v6, v10, [Ljava/lang/Object;
+    if-ge v7, v9, :cond_1
 
     .line 90
-    invoke-interface {v0, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    :try_start_2
+    invoke-interface {v0, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v7
+    move-result-object v9
 
-    aput-object v7, v6, v16
+    mul-int/lit16 v10, v7, 0x12c
 
-    mul-int/lit16 v7, v5, 0x12c
+    add-int/lit16 v10, v10, 0x3e8
 
-    add-int/lit16 v7, v7, 0x3e8
+    invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object v10
 
-    move-result-object v7
+    filled-new-array {v9, v10}, [Ljava/lang/Object;
 
-    aput-object v7, v6, v12
+    move-result-object v9
 
-    invoke-virtual {v4, v3, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v6, v11, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
     :catchall_0
-    add-int/lit8 v5, v5, 0x1
+    add-int/lit8 v7, v7, 0x1
 
     goto :goto_0
 
     .line 93
     :cond_1
     :try_start_3
-    iget-wide v4, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->offset:J
-
-    iget v6, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
-
-    int-to-long v6, v6
-
-    div-long/2addr v4, v6
-
-    long-to-int v8, v4
-
-    .line 94
-    iget v4, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->numPieces:I
-
-    sub-int/2addr v4, v12
-
-    int-to-long v4, v4
-
     iget-wide v6, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->offset:J
-
-    move-object/from16 p0, v11
-
-    iget-wide v10, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
-
-    add-long/2addr v6, v10
-
-    const-wide/16 v17, 0x1
-
-    sub-long v6, v6, v17
 
     iget v9, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
 
@@ -1469,127 +1444,162 @@
 
     div-long/2addr v6, v9
 
-    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->min(JJ)J
+    long-to-int v6, v6
 
-    move-result-wide v4
+    .line 94
+    iget v7, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->numPieces:I
 
-    long-to-int v11, v4
+    sub-int/2addr v7, v14
+
+    int-to-long v9, v7
+
+    move/from16 p0, v14
+
+    move/from16 p3, v15
+
+    iget-wide v14, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->offset:J
+
+    move v7, v8
+
+    move-wide/from16 v16, v9
+
+    iget-wide v8, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
+
+    add-long/2addr v14, v8
+
+    const-wide/16 v18, 0x1
+
+    sub-long v14, v14, v18
+
+    iget v8, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
+
+    int-to-long v8, v8
+
+    div-long/2addr v14, v8
+
+    move-wide/from16 v8, v16
+
+    invoke-static {v8, v9, v14, v15}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v8
+
+    long-to-int v14, v8
 
     .line 95
-    sget-object v4, Lcom/mcp2p/media/TorrentFiles;->DURATION:Ljava/util/Map;
+    sget-object v8, Lcom/mcp2p/media/TorrentFiles;->DURATION:Ljava/util/Map;
 
-    invoke-interface {v4, v13}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v8, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v8
 
-    check-cast v4, Ljava/lang/Integer;
+    check-cast v8, Ljava/lang/Integer;
 
-    if-nez v4, :cond_2
+    if-nez v8, :cond_2
 
-    move/from16 v10, v16
+    move/from16 v15, p3
 
     goto :goto_1
 
     .line 96
     :cond_2
-    invoke-virtual {v4}, Ljava/lang/Integer;->intValue()I
+    invoke-virtual {v8}, Ljava/lang/Integer;->intValue()I
 
-    move-result v4
+    move-result v8
 
-    move v10, v4
+    move v15, v8
 
     .line 97
     :goto_1
-    new-instance v4, Ljava/lang/StringBuilder;
+    new-instance v8, Ljava/lang/StringBuilder;
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "Precarga: hasta "
+    const-string v9, "Precarga: hasta "
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-wide v5, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
+    iget-wide v9, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
 
-    invoke-static {v5, v6}, Lcom/mcp2p/media/TorrentFiles;->bufferBytes(J)J
+    invoke-static {v9, v10}, Lcom/mcp2p/media/TorrentFiles;->bufferBytes(J)J
 
-    move-result-wide v5
+    move-result-wide v9
 
-    const-wide/32 v19, 0x100000
+    const-wide/32 v16, 0x100000
 
-    div-long v5, v5, v19
+    div-long v9, v9, v16
 
-    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v9, v10}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    const-string v5, " MB, piezas de "
+    const-string v9, " MB, piezas de "
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget v5, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
+    iget v9, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
 
-    div-int/lit16 v5, v5, 0x400
+    div-int/lit16 v9, v9, 0x400
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v5, " KB, duraci\u00f3n "
+    const-string v9, " KB, duraci\u00f3n "
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    div-int/lit8 v5, v10, 0x3c
+    div-int/lit8 v9, v15, 0x3c
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v5, " min"
+    const-string v9, " min"
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v8
 
-    invoke-static {v1, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v1, v8}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 99
-    sget-object v4, Lcom/mcp2p/media/StreamTuner;->HASH_OF:Ljava/util/Map;
+    sget-object v8, Lcom/mcp2p/media/StreamTuner;->HASH_OF:Ljava/util/Map;
 
-    invoke-interface {v4, v3, v13}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v8, v11, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 100
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v19
+    move-result-wide v16
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_3
 
-    const-wide/16 v21, 0x0
+    const-wide/16 v20, 0x0
 
-    const/4 v4, -0x1
+    const/4 v8, -0x1
 
-    move-wide/from16 v5, v19
+    move-wide/from16 v9, v16
 
-    move-wide/from16 v23, v21
+    move-wide/from16 v22, v20
 
     :goto_2
-    if-eqz v14, :cond_3
+    if-eqz v13, :cond_3
 
     .line 105
     :try_start_4
-    invoke-virtual {v14}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+    invoke-virtual {v13}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
-    move-result v7
+    move-result v12
 
-    if-eqz v7, :cond_3
+    if-eqz v12, :cond_3
 
     .line 106
     invoke-static {}, Lcom/mcp2p/media/StreamTuner;->endOverlay()V
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_1
 
-    return-void
+    goto/16 :goto_10
 
     :catchall_1
     move-exception v0
 
-    move-object v2, v14
+    move-object v2, v13
 
     goto/16 :goto_f
 
@@ -1598,12 +1608,14 @@
     :try_start_5
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v7
+    move-result-object v12
 
-    move/from16 v9, v16
+    move/from16 v24, v7
+
+    move/from16 v7, p3
 
     :goto_3
-    invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v25
     :try_end_5
@@ -1612,7 +1624,7 @@
     if-eqz v25, :cond_5
 
     :try_start_6
-    invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v25
 
@@ -1620,379 +1632,357 @@
 
     invoke-virtual/range {v25 .. v25}, Ljava/lang/Integer;->intValue()I
 
-    move-result v25
+    move-object/from16 v26, v0
 
-    move-wide/from16 v26, v5
+    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    move-wide/from16 v27, v9
 
-    new-array v6, v12, [Ljava/lang/Object;
+    filled-new-array/range {v25 .. v25}, [Ljava/lang/Object;
 
-    invoke-static/range {v25 .. v25}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object v9
 
-    move-result-object v25
+    invoke-virtual {v4, v11, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    aput-object v25, v6, v16
+    move-result-object v9
 
-    move-object/from16 v12, p0
+    invoke-virtual {v0, v9}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
-    invoke-virtual {v12, v3, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    move-result v0
 
-    move-result-object v6
+    if-eqz v0, :cond_4
 
-    invoke-virtual {v5, v6}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_4
-
-    add-int/lit8 v9, v9, 0x1
+    add-int/lit8 v7, v7, 0x1
 
     :cond_4
-    move-object/from16 p0, v12
+    move-object/from16 v0, v26
 
-    move-wide/from16 v5, v26
-
-    const/4 v12, 0x1
+    move-wide/from16 v9, v27
 
     goto :goto_3
 
     :cond_5
-    move-object/from16 v12, p0
+    move-object/from16 v26, v0
 
-    move-wide/from16 v26, v5
+    move-wide/from16 v27, v9
 
-    if-eq v9, v4, :cond_6
+    if-eq v7, v8, :cond_6
 
     .line 113
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v5
+    move-result-wide v9
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_1
 
-    move-wide/from16 v27, v5
+    move v0, v7
 
-    move/from16 v26, v9
+    move-wide/from16 v27, v9
 
     goto :goto_4
 
     :cond_6
-    move-wide/from16 v27, v26
-
-    move/from16 v26, v4
+    move v0, v8
 
     .line 115
     :goto_4
     :try_start_7
-    sget-object v4, Lcom/mcp2p/media/StreamTuner;->PROGRESS:Ljava/util/Map;
+    sget-object v8, Lcom/mcp2p/media/StreamTuner;->PROGRESS:Ljava/util/Map;
 
-    const/4 v5, 0x5
+    int-to-long v9, v7
 
-    new-array v6, v5, [J
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_3
-
-    move-object/from16 v29, v14
-
-    move-object/from16 v30, v15
-
-    int-to-long v14, v9
-
-    :try_start_8
-    aput-wide v14, v6, v16
-
-    invoke-interface {v0}, Ljava/util/List;->size()I
+    invoke-interface/range {v26 .. v26}, Ljava/util/List;->size()I
 
     move-result v7
 
-    int-to-long v14, v7
+    move-wide/from16 v29, v9
 
-    const/4 v7, 0x1
+    int-to-long v9, v7
 
-    aput-wide v14, v6, v7
+    const/4 v7, 0x5
 
-    const/4 v7, 0x2
+    new-array v12, v7, [J
 
-    aput-wide v27, v6, v7
+    aput-wide v29, v12, p3
 
-    const-wide/16 v14, 0x0
+    aput-wide v9, v12, p0
 
-    const/4 v7, 0x3
+    aput-wide v27, v12, v24
 
-    aput-wide v14, v6, v7
+    const/16 v25, 0x3
 
-    const/4 v9, 0x4
+    const-wide/16 v9, 0x0
 
-    aput-wide v19, v6, v9
+    aput-wide v9, v12, v25
 
-    invoke-interface {v4, v13, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    const/16 v29, 0x4
 
-    move v4, v8
+    aput-wide v16, v12, v29
+
+    invoke-interface {v8, v3, v12}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_3
+
+    move v8, v6
 
     :goto_5
-    if-gt v4, v11, :cond_7
+    if-gt v8, v14, :cond_7
 
     .line 118
-    sget-object v6, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    :try_start_8
+    sget-object v12, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    const/4 v9, 0x1
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    new-array v7, v9, [Ljava/lang/Object;
+    move-result-object v30
 
-    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v9
-
-    aput-object v9, v7, v16
-
-    invoke-virtual {v12, v3, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    filled-new-array/range {v30 .. v30}, [Ljava/lang/Object;
 
     move-result-object v7
 
-    invoke-virtual {v6, v7}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v4, v11, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result v6
+    move-result-object v7
 
-    if-eqz v6, :cond_7
+    invoke-virtual {v12, v7}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
-    add-int/lit8 v4, v4, 0x1
+    move-result v7
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_1
 
-    const/4 v7, 0x3
+    if-eqz v7, :cond_7
 
-    const/4 v9, 0x4
+    add-int/lit8 v8, v8, 0x1
+
+    const/4 v7, 0x5
 
     goto :goto_5
 
     .line 119
     :cond_7
-    iget-wide v6, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
+    :try_start_9
+    iget-wide v9, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_3
 
-    int-to-long v14, v4
+    move-object/from16 v30, v13
 
-    iget v9, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
+    int-to-long v12, v8
 
-    move-wide/from16 v34, v6
+    :try_start_a
+    iget v7, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
 
-    int-to-long v5, v9
+    move-wide/from16 v34, v12
 
-    mul-long/2addr v14, v5
+    int-to-long v12, v7
 
-    iget-wide v5, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->offset:J
+    mul-long v12, v12, v34
 
-    sub-long/2addr v14, v5
+    move-wide/from16 v34, v12
 
-    move-wide/from16 v5, v34
+    iget-wide v12, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->offset:J
 
-    invoke-static {v5, v6, v14, v15}, Ljava/lang/Math;->min(JJ)J
+    sub-long v12, v34, v12
 
-    move-result-wide v5
+    invoke-static {v9, v10, v12, v13}, Ljava/lang/Math;->min(JJ)J
 
-    const-wide/16 v14, 0x0
+    move-result-wide v9
 
-    invoke-static {v14, v15, v5, v6}, Ljava/lang/Math;->max(JJ)J
+    const-wide/16 v12, 0x0
 
-    move-result-wide v6
+    invoke-static {v12, v13, v9, v10}, Ljava/lang/Math;->max(JJ)J
 
-    if-gt v4, v11, :cond_9
+    move-result-wide v9
+
+    if-gt v8, v14, :cond_9
 
     .line 120
-    sget-object v4, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    sget-object v7, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    const/4 v5, 0x1
+    invoke-static {v14}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    new-array v9, v5, [Ljava/lang/Object;
+    move-result-object v8
 
-    invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    filled-new-array {v8}, [Ljava/lang/Object;
 
-    move-result-object v5
+    move-result-object v8
 
-    aput-object v5, v9, v16
+    invoke-virtual {v4, v11, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v12, v3, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v8
 
-    move-result-object v5
+    invoke-virtual {v7, v8}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
-    invoke-virtual {v4, v5}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    move-result v7
 
-    move-result v4
+    if-eqz v7, :cond_8
 
-    if-eqz v4, :cond_8
+    add-int/lit8 v7, v14, -0x1
 
-    add-int/lit8 v4, v11, -0x1
+    if-lt v7, v6, :cond_9
 
-    if-lt v4, v8, :cond_9
-
-    sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-
-    const/4 v9, 0x1
-
-    new-array v14, v9, [Ljava/lang/Object;
+    sget-object v8, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     .line 121
-    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v4
+    move-result-object v7
 
-    aput-object v4, v14, v16
+    filled-new-array {v7}, [Ljava/lang/Object;
 
-    invoke-virtual {v12, v3, v14}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v7
 
-    move-result-object v4
+    invoke-virtual {v4, v11, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v5, v4}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    move-result-object v7
 
-    move-result v4
+    invoke-virtual {v8, v7}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
-    if-eqz v4, :cond_8
+    move-result v7
+
+    if-eqz v7, :cond_8
 
     goto :goto_6
 
     :cond_8
-    move/from16 v4, v16
+    move/from16 v7, p3
 
     goto :goto_7
 
     :cond_9
     :goto_6
-    const/4 v4, 0x1
+    move/from16 v7, p0
 
     .line 122
     :goto_7
-    invoke-static {v3}, Lcom/mcp2p/media/StreamTuner;->rate(Ljava/lang/Object;)I
+    invoke-static {v11}, Lcom/mcp2p/media/StreamTuner;->rate(Ljava/lang/Object;)I
 
-    move-result v5
+    move-result v8
 
-    cmpl-double v9, v23, v21
+    cmpl-double v12, v22, v20
 
-    if-nez v9, :cond_a
+    if-nez v12, :cond_a
 
-    int-to-double v14, v5
+    int-to-double v12, v8
 
     goto :goto_8
 
     :cond_a
-    const-wide v14, 0x3fe6666666666666L    # 0.7
+    const-wide v12, 0x3fe6666666666666L    # 0.7
 
-    mul-double v23, v23, v14
+    mul-double v22, v22, v12
 
-    int-to-double v14, v5
+    int-to-double v12, v8
 
     const-wide v32, 0x3fd3333333333333L    # 0.3
 
-    mul-double v14, v14, v32
+    mul-double v12, v12, v32
 
-    add-double v23, v23, v14
+    add-double v22, v22, v12
 
-    move-wide/from16 v14, v23
+    move-wide/from16 v12, v22
 
     .line 124
     :goto_8
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v23
+    move-result-wide v22
 
-    sub-long v23, v23, v19
+    sub-long v22, v22, v16
 
     const-wide/16 v32, 0x1388
 
-    cmp-long v5, v23, v32
+    cmp-long v8, v22, v32
 
-    if-gez v5, :cond_b
+    if-gez v8, :cond_b
 
-    move/from16 v32, v8
+    move v8, v6
+
+    move/from16 v32, v7
 
     .line 126
-    iget-wide v8, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
+    iget-wide v6, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
 
-    invoke-static {v8, v9}, Lcom/mcp2p/media/TorrentFiles;->bufferBytes(J)J
+    invoke-static {v6, v7}, Lcom/mcp2p/media/TorrentFiles;->bufferBytes(J)J
 
-    move-result-wide v8
+    move-result-wide v6
 
     goto :goto_9
 
     :cond_b
-    move/from16 v32, v8
+    move v8, v6
+
+    move/from16 v32, v7
 
     .line 127
-    iget-wide v8, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
+    iget-wide v6, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
 
-    invoke-static {v8, v9, v10, v14, v15}, Lcom/mcp2p/media/TorrentFiles;->startBytes(JID)J
+    invoke-static {v6, v7, v15, v12, v13}, Lcom/mcp2p/media/TorrentFiles;->startBytes(JID)J
 
-    move-result-wide v8
+    move-result-wide v6
 
     :goto_9
-    if-eqz v4, :cond_c
+    if-eqz v32, :cond_c
 
-    cmp-long v4, v6, v8
+    cmp-long v32, v9, v6
 
-    if-ltz v4, :cond_c
+    if-ltz v32, :cond_c
 
     goto :goto_a
 
     :cond_c
-    const-wide/32 v4, 0x3a980
+    const-wide/32 v32, 0x3a980
 
-    cmp-long v4, v23, v4
+    cmp-long v22, v22, v32
 
-    if-lez v4, :cond_e
-
-    const-string v2, "Precarga incompleta tras 4 min: se arranca igualmente"
+    if-lez v22, :cond_e
 
     .line 130
-    invoke-static {v1, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v0, "Precarga incompleta tras 4 min: se arranca igualmente"
+
+    invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 137
     :goto_a
     invoke-static {}, Lcom/mcp2p/media/StreamTuner;->endOverlay()V
 
     .line 138
-    sget-object v2, Lcom/mcp2p/media/StreamTuner;->PROGRESS:Ljava/util/Map;
+    sget-object v0, Lcom/mcp2p/media/StreamTuner;->PROGRESS:Ljava/util/Map;
 
-    const/4 v3, 0x5
+    invoke-interface/range {v26 .. v26}, Ljava/util/List;->size()I
 
-    new-array v3, v3, [J
+    move-result v2
 
-    invoke-interface {v0}, Ljava/util/List;->size()I
+    int-to-long v6, v2
 
-    move-result v4
+    invoke-interface/range {v26 .. v26}, Ljava/util/List;->size()I
 
-    int-to-long v4, v4
+    move-result v2
 
-    aput-wide v4, v3, v16
-
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v0
-
-    int-to-long v4, v0
-
-    const/16 v23, 0x1
-
-    aput-wide v4, v3, v23
+    int-to-long v8, v2
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v4
+    move-result-wide v10
 
-    const/16 v24, 0x2
+    const/4 v2, 0x5
 
-    aput-wide v4, v3, v24
+    new-array v2, v2, [J
 
-    const/4 v0, 0x3
+    aput-wide v6, v2, p3
 
-    aput-wide v17, v3, v0
+    aput-wide v8, v2, p0
 
-    const/4 v0, 0x4
+    aput-wide v10, v2, v24
 
-    aput-wide v19, v3, v0
+    aput-wide v18, v2, v25
 
-    invoke-interface {v2, v13, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    aput-wide v16, v2, v29
 
-    move-object/from16 v5, v30
+    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 139
-    invoke-static {v5, v14, v15}, Lcom/mcp2p/media/StreamTuner;->rememberSpeed(Ljava/lang/Object;D)V
+    invoke-static {v5, v12, v13}, Lcom/mcp2p/media/StreamTuner;->rememberSpeed(Ljava/lang/Object;D)V
 
     .line 140
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2007,7 +1997,7 @@
 
     move-result-wide v2
 
-    sub-long v2, v2, v19
+    sub-long v2, v2, v16
 
     const-wide/16 v4, 0x3e8
 
@@ -2025,10 +2015,10 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    if-eqz v29, :cond_d
+    if-eqz v30, :cond_d
 
     .line 141
-    invoke-virtual/range {v29 .. v29}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+    invoke-virtual/range {v30 .. v30}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
     move-result v0
 
@@ -2041,117 +2031,115 @@
     goto/16 :goto_10
 
     :cond_e
-    const/16 v23, 0x1
+    move-object/from16 v23, v3
 
-    const/16 v24, 0x2
+    move-object/from16 v22, v4
 
     .line 133
-    iget-wide v4, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
+    iget-wide v3, v2, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
 
-    long-to-double v4, v4
+    long-to-double v3, v3
 
-    if-lez v10, :cond_f
+    if-lez v15, :cond_f
 
-    move-object/from16 p0, v0
+    move/from16 v29, v0
 
-    move/from16 p3, v10
+    move v0, v15
 
-    move/from16 v0, p3
+    move-object/from16 v25, v2
+
+    move-wide/from16 v31, v3
 
     goto :goto_b
 
     :cond_f
     const/16 v25, 0x1c20
 
-    move-object/from16 p0, v0
-
-    move/from16 p3, v10
+    move/from16 v29, v0
 
     move/from16 v0, v25
 
+    move-wide/from16 v31, v3
+
+    move-object/from16 v25, v2
+
     :goto_b
-    move/from16 v25, v11
+    int-to-double v2, v0
 
-    int-to-double v10, v0
+    div-double v3, v31, v2
 
-    div-double/2addr v4, v10
+    move v0, v8
 
-    double-to-int v10, v14
+    move-wide/from16 v36, v9
 
-    cmpl-double v0, v14, v21
+    move-wide v8, v6
 
-    if-lez v0, :cond_10
+    move-wide/from16 v6, v36
 
-    cmpg-double v0, v14, v4
+    double-to-int v10, v12
 
-    if-gez v0, :cond_10
+    cmpl-double v2, v12, v20
 
-    move/from16 v0, v23
+    if-lez v2, :cond_10
+
+    cmpg-double v2, v12, v3
+
+    if-gez v2, :cond_10
+
+    move-wide v2, v12
+
+    move/from16 v12, p0
 
     goto :goto_c
 
     :cond_10
-    move/from16 v0, v16
+    move-wide v2, v12
+
+    move/from16 v12, p3
 
     :goto_c
     move-object/from16 v4, p1
 
-    move-object/from16 v5, v30
-
-    move/from16 v31, v32
-
-    move/from16 v32, v24
-
-    move/from16 v24, p3
-
-    move/from16 v33, v25
-
-    move-object/from16 v25, v12
-
-    move-object v11, v3
-
-    move v12, v0
-
     .line 134
     invoke-static/range {v4 .. v12}, Lcom/mcp2p/media/StreamTuner;->show(Landroid/os/Handler;Ljava/lang/Object;JJILjava/lang/Object;Z)V
 
-    const-wide/16 v4, 0x2bc
+    const-wide/16 v6, 0x2bc
 
     .line 135
-    invoke-static {v4, v5}, Ljava/lang/Thread;->sleep(J)V
+    invoke-static {v6, v7}, Ljava/lang/Thread;->sleep(J)V
 
-    move-object/from16 v0, p0
+    move v6, v0
 
-    move/from16 v12, v23
+    move-object/from16 v4, v22
 
-    move/from16 v10, v24
+    move/from16 v7, v24
 
-    move-object/from16 p0, v25
+    move-object/from16 v0, v26
 
-    move/from16 v4, v26
+    move-wide/from16 v9, v27
 
-    move-wide/from16 v5, v27
+    move/from16 v8, v29
 
-    move/from16 v8, v31
+    move-object/from16 v13, v30
 
-    move/from16 v11, v33
+    move-wide/from16 v36, v2
 
-    move-wide/from16 v23, v14
+    move-object/from16 v3, v23
 
-    move-object/from16 v14, v29
+    move-wide/from16 v22, v36
 
-    move-object/from16 v15, v30
+    move-object/from16 v2, v25
 
     goto/16 :goto_2
 
     :cond_11
     :goto_d
-    move-object/from16 v29, v14
+    move-object/from16 v30, v13
 
     .line 80
     invoke-virtual/range {p1 .. p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-    :try_end_8
-    .catchall {:try_start_8 .. :try_end_8} :catchall_2
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_2
 
     return-void
 
@@ -2163,10 +2151,10 @@
     :catchall_3
     move-exception v0
 
-    move-object/from16 v29, v14
+    move-object/from16 v30, v13
 
     :goto_e
-    move-object/from16 v2, v29
+    move-object/from16 v2, v30
 
     goto :goto_f
 
@@ -2207,18 +2195,18 @@
 
     if-eqz v2, :cond_14
 
+    .line 150
     :cond_13
     const-string v0, "Carga cancelada al salir del reproductor"
 
-    .line 150
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     return-void
 
+    .line 153
     :cond_14
     const-string v2, "Fallo en la precarga; se reproduce directamente"
 
-    .line 153
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 154
@@ -2232,17 +2220,17 @@
 .method static sequential(Ljava/lang/Object;)V
     .locals 8
 
+    .line 196
     :try_start_0
     const-string v0, "org.libtorrent4j.TorrentFlags"
 
-    .line 196
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
+    .line 197
     const-string v1, "SEQUENTIAL_DOWNLOAD"
 
-    .line 197
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v0
@@ -2313,30 +2301,29 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_1
+    :cond_2
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 204
     const-string v0, "Mcp2pStream"
 
     const-string v1, "No se pudo activar la descarga en orden"
 
-    .line 204
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :cond_2
-    :goto_1
     return-void
 .end method
 
 .method private static setInt(Ljava/lang/Object;Ljava/lang/String;I)V
-    .locals 8
+    .locals 6
 
+    .line 360
     :try_start_0
     const-string v0, "org.libtorrent4j.swig.settings_pack$int_types"
 
-    .line 360
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
@@ -2352,18 +2339,16 @@
 
     move-result-object v1
 
-    const-string v2, "swigValue"
-
-    const/4 v3, 0x0
-
-    new-array v4, v3, [Ljava/lang/Class;
-
     .line 362
-    invoke-virtual {v0, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    const-string v3, "swigValue"
+
+    const/4 v4, 0x0
+
+    new-array v5, v4, [Ljava/lang/Class;
+
+    invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
-
-    new-array v2, v3, [Ljava/lang/Object;
 
     invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -2373,8 +2358,6 @@
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
-    move-result v0
-
     .line 363
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -2382,43 +2365,37 @@
 
     const-string v2, "setInteger"
 
-    const/4 v4, 0x2
+    const/4 v3, 0x2
 
-    new-array v5, v4, [Ljava/lang/Class;
+    new-array v3, v3, [Ljava/lang/Class;
 
-    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v6, v5, v3
+    aput-object v5, v3, v4
 
-    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    const/4 v7, 0x1
+    const/4 v5, 0x1
 
-    aput-object v6, v5, v7
+    aput-object v4, v3, v5
 
-    invoke-virtual {v1, v2, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
-
-    new-array v2, v4, [Ljava/lang/Object;
-
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v0
-
-    aput-object v0, v2, v3
 
     invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p2
 
-    aput-object p2, v2, v7
+    filled-new-array {v0, p2}, [Ljava/lang/Object;
 
-    invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object p2
+
+    invoke-virtual {v1, p0, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    return-void
 
     :catchall_0
     move-exception p0
@@ -2440,12 +2417,11 @@
 
     invoke-static {p2, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_0
     return-void
 .end method
 
 .method private static show(Landroid/os/Handler;Ljava/lang/Object;JJILjava/lang/Object;Z)V
-    .locals 3
+    .locals 4
 
     if-nez p1, :cond_0
 
@@ -2464,13 +2440,13 @@
 
     new-array v2, p8, [Ljava/lang/Class;
 
+    const/4 v2, 0x0
+
     invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    new-array v1, p8, [Ljava/lang/Object;
-
-    invoke-virtual {v0, p7, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p7, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p7
 
@@ -2481,15 +2457,13 @@
 
     const-string v1, "numPeers"
 
-    new-array v2, p8, [Ljava/lang/Class;
+    new-array v3, p8, [Ljava/lang/Class;
 
     invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    new-array v1, p8, [Ljava/lang/Object;
-
-    invoke-virtual {v0, p7, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p7, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p7
 
@@ -2586,6 +2560,7 @@
 
     if-nez p7, :cond_3
 
+    .line 382
     const-string p4, "\nBuscando fuentes\u2026 si tarda mucho, prueba otra versi\u00f3n con m\u00e1s semillas."
 
     goto :goto_3
@@ -2593,7 +2568,6 @@
     :cond_3
     const-string p4, ""
 
-    .line 382
     :goto_3
     invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2615,9 +2589,9 @@
     sput-object p2, Lcom/mcp2p/media/StreamTuner;->activePlayer:Ljava/lang/ref/WeakReference;
 
     .line 386
-    new-instance p2, Lcom/mcp2p/media/StreamTuner$$ExternalSyntheticLambda1;
+    new-instance p2, Lcom/mcp2p/media/StreamTuner$1;
 
-    invoke-direct {p2, p1}, Lcom/mcp2p/media/StreamTuner$$ExternalSyntheticLambda1;-><init>(Ljava/lang/Object;)V
+    invoke-direct {p2, p1}, Lcom/mcp2p/media/StreamTuner$1;-><init>(Ljava/lang/Object;)V
 
     invoke-virtual {p0, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -2629,6 +2603,7 @@
 
     if-gtz p0, :cond_0
 
+    .line 47
     const-string p0, "0 KB/s"
 
     return-object p0
@@ -2642,9 +2617,9 @@
 
     if-ltz v0, :cond_1
 
+    .line 48
     const-string v0, "es-ES"
 
-    .line 48
     invoke-static {v0}, Ljava/util/Locale;->forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;
 
     move-result-object v0
@@ -2693,113 +2668,113 @@
 .end method
 
 .method public static start(Ljava/lang/Object;)V
-    .locals 10
+    .locals 12
 
+    .line 240
     const-string v0, "start"
 
     const-string v1, "Mcp2pStream"
 
+    .line 0
     const-string v2, "Sesi\u00f3n P2P iniciada"
 
     const/4 v3, 0x0
 
-    :try_start_0
-    const-string v4, "org.libtorrent4j.SessionParams"
+    const/4 v4, 0x0
 
     .line 240
-    invoke-static {v4}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+    :try_start_0
+    const-string v5, "org.libtorrent4j.SessionParams"
 
-    move-result-object v4
+    invoke-static {v5}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
-    new-array v5, v3, [Ljava/lang/Class;
+    move-result-object v5
 
     .line 241
-    invoke-virtual {v4, v5}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+    new-array v6, v3, [Ljava/lang/Class;
 
-    move-result-object v5
+    invoke-virtual {v5, v4}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
-    new-array v6, v3, [Ljava/lang/Object;
+    move-result-object v6
 
-    invoke-virtual {v5, v6}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v6, v4}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v5
-
-    const-string v6, "getSettings"
-
-    new-array v7, v3, [Ljava/lang/Class;
+    move-result-object v6
 
     .line 242
-    invoke-virtual {v4, v6, v7}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    const-string v7, "getSettings"
 
-    move-result-object v6
+    new-array v8, v3, [Ljava/lang/Class;
 
-    new-array v7, v3, [Ljava/lang/Object;
-
-    invoke-virtual {v6, v5, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v6
-
-    .line 243
-    invoke-static {v6}, Lcom/mcp2p/media/StreamTuner;->configure(Ljava/lang/Object;)V
-
-    const-string v7, "setSettings"
-
-    const/4 v8, 0x1
-
-    new-array v8, v8, [Ljava/lang/Class;
-
-    .line 244
-    invoke-virtual {v6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v9
-
-    aput-object v9, v8, v3
-
-    invoke-virtual {v4, v7, v8}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v5, v7, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v7
+
+    invoke-virtual {v7, v6, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    .line 243
+    invoke-static {v7}, Lcom/mcp2p/media/StreamTuner;->configure(Ljava/lang/Object;)V
+
+    .line 244
+    const-string v8, "setSettings"
+
+    const/4 v9, 0x1
+
+    new-array v10, v9, [Ljava/lang/Class;
+
+    invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v11
+
+    aput-object v11, v10, v3
+
+    invoke-virtual {v5, v8, v10}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v8
+
+    filled-new-array {v7}, [Ljava/lang/Object;
+
+    move-result-object v7
+
+    invoke-virtual {v8, v6, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 245
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v7
+
+    new-array v8, v9, [Ljava/lang/Class;
+
+    aput-object v5, v8, v3
+
+    invoke-virtual {v7, v0, v8}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v5
 
     filled-new-array {v6}, [Ljava/lang/Object;
 
     move-result-object v6
 
-    invoke-virtual {v7, v5, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 245
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v6
-
-    filled-new-array {v4}, [Ljava/lang/Class;
-
-    move-result-object v4
-
-    invoke-virtual {v6, v0, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v4
-
-    filled-new-array {v5}, [Ljava/lang/Object;
-
-    move-result-object v5
-
-    invoke-virtual {v4, p0, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v5, p0, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 246
     invoke-static {}, Lcom/mcp2p/tv/AppInfo;->isLowMemory()Z
 
-    move-result v4
+    move-result v5
 
-    if-eqz v4, :cond_0
+    if-eqz v5, :cond_0
 
-    const-string v4, " en modo ligero (poca memoria)"
+    const-string v5, " en modo ligero (poca memoria)"
 
     goto :goto_0
 
     :cond_0
-    const-string v4, ""
+    const-string v5, ""
 
     :goto_0
-    invoke-virtual {v2, v4}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v2, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -2807,15 +2782,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_1
+    return-void
 
     :catchall_0
     move-exception v2
 
-    const-string v4, "Arranque con ajustes no disponible; arranque normal"
-
     .line 248
-    invoke-static {v1, v4, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    const-string v5, "Arranque con ajustes no disponible; arranque normal"
+
+    invoke-static {v1, v5, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 250
     :try_start_1
@@ -2825,17 +2800,14 @@
 
     new-array v2, v3, [Ljava/lang/Class;
 
-    invoke-virtual {v1, v0, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v1, v0, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    new-array v1, v3, [Ljava/lang/Object;
-
-    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_1
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_1 .. :try_end_1} :catch_0
 
-    :goto_1
     return-void
 
     :catch_0
@@ -2863,18 +2835,18 @@
 
     move-result-object v0
 
+    .line 226
     const-string v1, "settings"
 
     const/4 v2, 0x0
 
     new-array v3, v2, [Ljava/lang/Class;
 
-    .line 226
+    const/4 v3, 0x0
+
     invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
-
-    new-array v3, v2, [Ljava/lang/Object;
 
     invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -2883,13 +2855,13 @@
     .line 227
     invoke-static {v1}, Lcom/mcp2p/media/StreamTuner;->configure(Ljava/lang/Object;)V
 
+    .line 228
     const-string v3, "applySettings"
 
     const/4 v4, 0x1
 
     new-array v4, v4, [Ljava/lang/Class;
 
-    .line 228
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v5
@@ -2908,19 +2880,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 230
     const-string v0, "Mcp2pStream"
 
     const-string v1, "No se pudieron ajustar las conexiones de libtorrent"
 
-    .line 230
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_0
     return-void
 .end method
 

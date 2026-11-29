@@ -74,11 +74,11 @@
 .method static constructor <clinit>()V
     .locals 6
 
+    .line 61
     const-string v0, "popular"
 
     const-string v1, "Populares"
 
-    .line 61
     filled-new-array {v0, v1}, [Ljava/lang/String;
 
     move-result-object v0
@@ -128,20 +128,20 @@
 
     sput-object v0, Lcom/mcp2p/media/MediaScreen;->TG_VERSIONS:Ljava/util/Map;
 
+    .line 169
     const-string v0, "(?i)2160p|4k|uhd|1080|720"
 
-    .line 169
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object v0
 
     sput-object v0, Lcom/mcp2p/media/MediaScreen;->TG_QUALITY:Ljava/util/regex/Pattern;
 
+    .line 170
     const-string v0, "\\s*(\\(\\d{4}\\)|\\[[^\\]]*\\]|\\b(bluray|blu-ray|bdrip|web|hdrip|rip|dl|hd|4k|2160p|1080p|720p|1080|720|uhd)\\b.*)$"
 
     const/4 v1, 0x2
 
-    .line 170
     invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
     move-result-object v0
@@ -229,11 +229,11 @@
 .method static englishOn(Landroid/content/Context;)Z
     .locals 2
 
+    .line 100
     const-string v0, "mcp2p_media"
 
     const/4 v1, 0x0
 
-    .line 100
     invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -305,19 +305,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 232
     const-string v0, "Mcp2pMedia"
 
     const-string v1, "No se pudo montar la Mediateca nueva; se mantiene la original"
 
-    .line 232
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_0
     return-void
 .end method
 
@@ -384,9 +383,9 @@
 .method static synthetic lambda$trimTorrentCache$1(Landroid/content/Context;)V
     .locals 8
 
+    .line 69
     const-string v0, "Mcp2pMedia"
 
-    .line 69
     :try_start_0
     new-instance v1, Ljava/io/File;
 
@@ -405,7 +404,7 @@
 
     if-nez p0, :cond_0
 
-    return-void
+    goto :goto_0
 
     .line 71
     :cond_0
@@ -424,13 +423,14 @@
 
     if-gtz v5, :cond_1
 
+    :goto_0
     return-void
 
     .line 75
     :cond_1
-    new-instance v5, Lcom/mcp2p/media/MediaScreen$$ExternalSyntheticLambda1;
+    new-instance v5, Lcom/mcp2p/media/MediaScreen$0;
 
-    invoke-direct {v5}, Lcom/mcp2p/media/MediaScreen$$ExternalSyntheticLambda1;-><init>()V
+    invoke-direct {v5}, Lcom/mcp2p/media/MediaScreen$0;-><init>()V
 
     invoke-interface {p0, v5}, Ljava/util/List;->sort(Ljava/util/Comparator;)V
 
@@ -440,7 +440,7 @@
     move-result-object p0
 
     :cond_2
-    :goto_0
+    :goto_1
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
@@ -457,7 +457,7 @@
 
     if-gtz v6, :cond_3
 
-    goto :goto_1
+    goto :goto_2
 
     .line 78
     :cond_3
@@ -474,11 +474,11 @@
 
     sub-long/2addr v1, v6
 
-    goto :goto_0
+    goto :goto_1
 
     .line 81
     :cond_4
-    :goto_1
+    :goto_2
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -505,17 +505,16 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_2
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 83
     const-string v1, "No se pudo recortar la cach\u00e9 de torrents"
 
-    .line 83
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_2
     return-void
 .end method
 
@@ -532,9 +531,9 @@
         }
     .end annotation
 
+    .line 107
     const-string v0, ""
 
-    .line 107
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
@@ -579,83 +578,83 @@
 
     invoke-direct {v3}, Lcom/mcp2p/media/Catalog$Movie;-><init>()V
 
+    .line 113
     const-string v5, "id"
 
-    .line 113
     invoke-virtual {p0, v5}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
 
     move-result-wide v5
 
     iput-wide v5, v3, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
+    .line 114
     const-string v5, "title"
 
-    .line 114
     invoke-virtual {p0, v5, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
     iput-object v5, v3, Lcom/mcp2p/media/Catalog$Movie;->title:Ljava/lang/String;
 
+    .line 115
     const-string v5, "poster"
 
     const/4 v6, 0x0
 
-    .line 115
     invoke-virtual {p0, v5, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
     iput-object v5, v3, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
 
+    .line 116
     const-string v5, "backdrop"
 
-    .line 116
     invoke-virtual {p0, v5, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
     iput-object v5, v3, Lcom/mcp2p/media/Catalog$Movie;->backdrop:Ljava/lang/String;
 
+    .line 117
     const-string v5, "overview"
 
-    .line 117
     invoke-virtual {p0, v5, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
     iput-object v5, v3, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
+    .line 118
     const-string v5, "imdb"
 
-    .line 118
     invoke-virtual {p0, v5, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
     iput-object v5, v3, Lcom/mcp2p/media/Catalog$Movie;->imdb:Ljava/lang/String;
 
+    .line 119
     const-string v5, "year"
 
-    .line 119
     invoke-virtual {p0, v5}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
 
     move-result v5
 
     iput v5, v3, Lcom/mcp2p/media/Catalog$Movie;->year:I
 
+    .line 120
     const-string v5, "runtime"
 
-    .line 120
     invoke-virtual {p0, v5}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
 
     move-result v5
 
     iput v5, v3, Lcom/mcp2p/media/Catalog$Movie;->runtime:I
 
+    .line 121
     const-string v5, "vote"
 
-    .line 121
     invoke-virtual {p0, v5}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;)D
 
     move-result-wide v5
@@ -671,17 +670,19 @@
 
     goto :goto_0
 
+    :cond_0
+    return-object v1
+
     :catchall_0
     move-exception p0
 
+    .line 125
     const-string v0, "Mcp2pMedia"
 
     const-string v2, "No se pudieron leer los favoritos"
 
-    .line 125
     invoke-static {v0, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :cond_0
     return-object v1
 .end method
 
@@ -698,13 +699,14 @@
         }
     .end annotation
 
+    .line 176
     const-string v0, ""
 
-    .line 176
     new-instance v1, Ljava/util/LinkedHashMap;
 
     invoke-direct {v1}, Ljava/util/LinkedHashMap;-><init>()V
 
+    .line 178
     :try_start_0
     const-string v2, "S3.a"
 
@@ -741,15 +743,15 @@
 
     check-cast p0, Landroid/database/sqlite/SQLiteDatabase;
 
+    .line 181
     const-string v2, "SELECT _id FROM playlists WHERE source=? AND parent_playlist_id IS NULL ORDER BY _id DESC LIMIT 1"
 
-    new-array v5, v4, [Ljava/lang/String;
+    const-string v5, "https://archive.org/download/cajab/cajab.txt"
 
-    const-string v6, "https://archive.org/download/cajab/cajab.txt"
+    filled-new-array {v5}, [Ljava/lang/String;
 
-    aput-object v6, v5, v7
+    move-result-object v5
 
-    .line 181
     invoke-virtual {p0, v2, v5}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
     move-result-object v2
@@ -793,20 +795,21 @@
 
     return-object p0
 
+    .line 189
     :cond_1
     const-string v2, "SELECT title, input, tvg_logo FROM playlist_entries WHERE playlist_id=? ORDER BY position"
-
-    new-array v8, v4, [Ljava/lang/String;
 
     .line 190
     invoke-static {v5, v6}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
 
     move-result-object v5
 
-    aput-object v5, v8, v7
+    filled-new-array {v5}, [Ljava/lang/String;
+
+    move-result-object v5
 
     .line 189
-    invoke-virtual {p0, v2, v8}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+    invoke-virtual {p0, v2, v5}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
     move-result-object p0
     :try_end_2
@@ -869,9 +872,9 @@
 
     move-result-object v5
 
+    .line 196
     const-string v6, "\\s*\\(\\d{4}\\).*$"
 
-    .line 196
     invoke-virtual {v5, v6, v0}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
@@ -955,14 +958,14 @@
     .line 205
     iput-boolean v4, v8, Lcom/mcp2p/media/Catalog$Movie;->detailed:Z
 
+    .line 206
     const-string v5, "Pel\u00edcula de la lista Telegram (PELICULAS)."
 
-    .line 206
     iput-object v5, v8, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
+    .line 207
     const-string v5, "\\((\\d{4})\\)"
 
-    .line 207
     invoke-static {v5}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object v5
@@ -1041,49 +1044,43 @@
 
     check-cast v5, Ljava/util/List;
 
-    const/4 v6, 0x3
-
-    new-array v6, v6, [Ljava/lang/String;
-
-    aput-object v2, v6, v7
-
     invoke-interface {p0, v4}, Landroid/database/Cursor;->isNull(I)Z
 
-    move-result v2
+    move-result v6
 
-    if-eqz v2, :cond_9
+    if-eqz v6, :cond_9
 
-    move-object v2, v0
+    move-object v6, v0
 
     goto :goto_4
 
     :cond_9
     invoke-interface {p0, v4}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v6
 
     :goto_4
-    aput-object v2, v6, v4
-
     invoke-interface {p0, v9}, Landroid/database/Cursor;->isNull(I)Z
 
-    move-result v2
+    move-result v8
 
-    if-eqz v2, :cond_a
+    if-eqz v8, :cond_a
 
-    move-object v2, v3
+    move-object v8, v3
 
     goto :goto_5
 
     :cond_a
     invoke-interface {p0, v9}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v8
 
     :goto_5
-    aput-object v2, v6, v9
+    filled-new-array {v2, v6, v8}, [Ljava/lang/String;
 
-    invoke-interface {v5, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    move-result-object v2
+
+    invoke-interface {v5, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
@@ -1118,11 +1115,11 @@
     :catchall_2
     move-exception p0
 
+    .line 219
     const-string v0, "Mcp2pMedia"
 
     const-string v2, "No se pudo leer la lista de Telegram"
 
-    .line 219
     invoke-static {v0, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 221
@@ -1223,65 +1220,65 @@
 
     invoke-direct {v4}, Lorg/json/JSONObject;-><init>()V
 
+    .line 142
     const-string v5, "id"
 
-    .line 142
     iget-wide v6, v3, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
     invoke-virtual {v4, v5, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
+    .line 143
     const-string v5, "title"
 
-    .line 143
     iget-object v6, v3, Lcom/mcp2p/media/Catalog$Movie;->title:Ljava/lang/String;
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
+    .line 144
     const-string v5, "poster"
 
-    .line 144
     iget-object v6, v3, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
+    .line 145
     const-string v5, "backdrop"
 
-    .line 145
     iget-object v6, v3, Lcom/mcp2p/media/Catalog$Movie;->backdrop:Ljava/lang/String;
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
+    .line 146
     const-string v5, "overview"
 
-    .line 146
     iget-object v6, v3, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
+    .line 147
     const-string v5, "imdb"
 
-    .line 147
     iget-object v6, v3, Lcom/mcp2p/media/Catalog$Movie;->imdb:Ljava/lang/String;
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
+    .line 148
     const-string v5, "year"
 
-    .line 148
     iget v6, v3, Lcom/mcp2p/media/Catalog$Movie;->year:I
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
+    .line 149
     const-string v5, "runtime"
 
-    .line 149
     iget v6, v3, Lcom/mcp2p/media/Catalog$Movie;->runtime:I
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
+    .line 150
     const-string v5, "vote"
 
-    .line 150
     iget-wide v6, v3, Lcom/mcp2p/media/Catalog$Movie;->vote:D
 
     invoke-virtual {v4, v5, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;D)Lorg/json/JSONObject;
@@ -1291,10 +1288,10 @@
 
     goto :goto_2
 
+    .line 153
     :cond_3
     const-string v0, "mcp2p_media"
 
-    .line 153
     invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -1317,19 +1314,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_3
+    return v2
 
     :catchall_0
     move-exception p0
 
+    .line 155
     const-string p1, "Mcp2pMedia"
 
     const-string v0, "No se pudo guardar el favorito"
 
-    .line 155
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_3
     return v2
 .end method
 
@@ -1339,9 +1335,9 @@
     .line 67
     new-instance v0, Ljava/lang/Thread;
 
-    new-instance v1, Lcom/mcp2p/media/MediaScreen$$ExternalSyntheticLambda0;
+    new-instance v1, Lcom/mcp2p/media/MediaScreen$1;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/media/MediaScreen$$ExternalSyntheticLambda0;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/media/MediaScreen$1;-><init>(Landroid/content/Context;)V
 
     const-string p0, "mcp2p-cache"
 

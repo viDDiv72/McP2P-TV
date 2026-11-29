@@ -41,7 +41,7 @@
     move-object/from16 v1, p1
 
     .line 1330
-    invoke-direct/range {p0 .. p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     .line 1331
     iput-object v1, v0, Lcom/mcp2p/media/MediaScreen$Row;->s:Lcom/mcp2p/media/MediaScreen$Screen;
@@ -466,14 +466,14 @@
 
     iput-object v3, v0, Lcom/mcp2p/media/MediaScreen$Row;->seedsLbl:Landroid/widget/TextView;
 
-    const/high16 v5, 0x40000000    # 2.0f
+    const/high16 v0, 0x40000000    # 2.0f
 
     .line 1368
-    invoke-virtual {v1, v5}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
+    invoke-virtual {v1, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
-    move-result v1
+    move-result v0
 
-    invoke-virtual {v3, v14, v1, v14, v14}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v3, v14, v0, v14, v14}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 1369
     invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
@@ -843,7 +843,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1399
-    iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Row;->seedsLbl:Landroid/widget/TextView;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Row;->seedsLbl:Landroid/widget/TextView;
 
     iget p1, p1, Lcom/mcp2p/media/Sources$Stream;->seeds:I
 
@@ -857,7 +857,7 @@
     const-string p1, "sin semillas"
 
     :goto_8
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     return-void
 

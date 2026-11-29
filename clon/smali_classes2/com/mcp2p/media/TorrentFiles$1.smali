@@ -40,7 +40,7 @@
 
 # virtual methods
 .method protected removeEldestEntry(Ljava/util/Map$Entry;)Z
-    .locals 1
+    .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -54,17 +54,16 @@
 
     move-result p1
 
-    iget v0, p0, Lcom/mcp2p/media/TorrentFiles$1;->val$max:I
+    iget p0, p0, Lcom/mcp2p/media/TorrentFiles$1;->val$max:I
 
-    if-le p1, v0, :cond_0
+    if-le p1, p0, :cond_0
 
-    const/4 p1, 0x1
+    const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
     :cond_0
-    const/4 p1, 0x0
+    const/4 p0, 0x0
 
-    :goto_0
-    return p1
+    return p0
 .end method

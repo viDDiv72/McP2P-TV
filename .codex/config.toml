@@ -1,0 +1,15 @@
+# Permisos locales para los agentes que trabajen en +Mail y McP2P.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+
+[sandbox_workspace_write]
+network_access = true
+writable_roots = [
+  "C:\\Users\\viD\\Documents\\Rea_Originalabs\\DumatechMail",
+  "C:\\Users\\viD\\Documents\\Rea_Originalabs\\McP2P",
+]
+
+[features]
+multi_agent = true
+prefer_mxc = true

@@ -55,13 +55,13 @@
 
     if-eqz p2, :cond_0
 
-    iget-object p2, p0, Lcom/mcp2p/dlna/DlnaRenderer$Tracker;->r:Lcom/mcp2p/dlna/DlnaRenderer;
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer$Tracker;->r:Lcom/mcp2p/dlna/DlnaRenderer;
 
-    new-instance v0, Ljava/lang/ref/WeakReference;
+    new-instance p2, Ljava/lang/ref/WeakReference;
 
-    invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-direct {p2, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    invoke-static {p2, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->access$002(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;
+    invoke-static {p0, p2}, Lcom/mcp2p/dlna/DlnaRenderer;->access$002(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;
 
     :cond_0
     return-void
@@ -131,18 +131,18 @@
     invoke-static {p1, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->access$202(Lcom/mcp2p/dlna/DlnaRenderer;Z)Z
 
     .line 193
-    iget-object p1, p0, Lcom/mcp2p/dlna/DlnaRenderer$Tracker;->r:Lcom/mcp2p/dlna/DlnaRenderer;
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer$Tracker;->r:Lcom/mcp2p/dlna/DlnaRenderer;
 
-    const-string v0, "STOPPED"
+    const-string p1, "STOPPED"
 
-    invoke-static {p1, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->access$302(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, p1}, Lcom/mcp2p/dlna/DlnaRenderer;->access$302(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;)Ljava/lang/String;
 
     :cond_0
     return-void
 .end method
 
 .method public onActivityPaused(Landroid/app/Activity;)V
-    .locals 2
+    .locals 1
 
     .line 183
     iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer$Tracker;->r:Lcom/mcp2p/dlna/DlnaRenderer;
@@ -157,15 +157,15 @@
 
     if-ne p1, v0, :cond_0
 
-    iget-object p1, p0, Lcom/mcp2p/dlna/DlnaRenderer$Tracker;->r:Lcom/mcp2p/dlna/DlnaRenderer;
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer$Tracker;->r:Lcom/mcp2p/dlna/DlnaRenderer;
 
-    new-instance v0, Ljava/lang/ref/WeakReference;
+    new-instance p1, Ljava/lang/ref/WeakReference;
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    invoke-direct {v0, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-direct {p1, v0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    invoke-static {p1, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->access$102(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;
+    invoke-static {p0, p1}, Lcom/mcp2p/dlna/DlnaRenderer;->access$102(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;
 
     :cond_0
     return-void
@@ -208,11 +208,11 @@
 
     if-eqz p1, :cond_0
 
-    iget-object p1, p0, Lcom/mcp2p/dlna/DlnaRenderer$Tracker;->r:Lcom/mcp2p/dlna/DlnaRenderer;
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer$Tracker;->r:Lcom/mcp2p/dlna/DlnaRenderer;
 
-    const-string v0, "PLAYING"
+    const-string p1, "PLAYING"
 
-    invoke-static {p1, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->access$302(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, p1}, Lcom/mcp2p/dlna/DlnaRenderer;->access$302(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;)Ljava/lang/String;
 
     :cond_0
     return-void

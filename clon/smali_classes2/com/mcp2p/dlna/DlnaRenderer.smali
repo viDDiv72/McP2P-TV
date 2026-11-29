@@ -92,7 +92,7 @@
 
 
 # direct methods
-.method public static synthetic $r8$lambda$PcKQwndoiVVtgzzkLhO5ee2WGRM(Lcom/mcp2p/dlna/DlnaRenderer;)V
+.method public static synthetic $r8$lambda$4_wHHul5UzELw50sXta9tLDgNIs(Lcom/mcp2p/dlna/DlnaRenderer;)V
     .locals 0
 
     invoke-direct {p0}, Lcom/mcp2p/dlna/DlnaRenderer;->onNetworkChanged()V
@@ -100,15 +100,7 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$ZeZojSHu5u-mopv_wRKxalPdujU(Lcom/mcp2p/dlna/DlnaRenderer;)V
-    .locals 0
-
-    invoke-direct {p0}, Lcom/mcp2p/dlna/DlnaRenderer;->notifyLoop()V
-
-    return-void
-.end method
-
-.method public static synthetic $r8$lambda$ar6pwvstYVAwICiUulHXVQ5FfLQ(Lcom/mcp2p/dlna/DlnaRenderer;)V
+.method public static synthetic $r8$lambda$OD1IPbTLrfkQFG6y_E1qvj4TlNA(Lcom/mcp2p/dlna/DlnaRenderer;)V
     .locals 0
 
     invoke-direct {p0}, Lcom/mcp2p/dlna/DlnaRenderer;->ssdpLoop()V
@@ -116,7 +108,15 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$xeimDMN-GbzTyysob1zfvo4A-nM(Lcom/mcp2p/dlna/DlnaRenderer;)V
+.method public static synthetic $r8$lambda$aLI6SrWybfXNwzoEpV08tAUGDnE(Lcom/mcp2p/dlna/DlnaRenderer;)V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/mcp2p/dlna/DlnaRenderer;->notifyLoop()V
+
+    return-void
+.end method
+
+.method public static synthetic $r8$lambda$xLNC60VV89_XAg2lqpz7laTdrvM(Lcom/mcp2p/dlna/DlnaRenderer;)V
     .locals 0
 
     invoke-direct {p0}, Lcom/mcp2p/dlna/DlnaRenderer;->httpLoop()V
@@ -127,6 +127,11 @@
 .method static constructor <clinit>()V
     .locals 6
 
+    .line 302
+    const-string v4, "urn:schemas-upnp-org:service:RenderingControl:1"
+
+    const-string v5, "urn:schemas-upnp-org:service:ConnectionManager:1"
+
     const-string v0, "upnp:rootdevice"
 
     const/4 v1, 0x0
@@ -135,11 +140,6 @@
 
     const-string v3, "urn:schemas-upnp-org:service:AVTransport:1"
 
-    const-string v4, "urn:schemas-upnp-org:service:RenderingControl:1"
-
-    const-string v5, "urn:schemas-upnp-org:service:ConnectionManager:1"
-
-    .line 302
     filled-new-array/range {v0 .. v5}, [Ljava/lang/String;
 
     move-result-object v0
@@ -174,7 +174,15 @@
     iput-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->pool:Ljava/util/concurrent/ExecutorService;
 
     .line 73
-    new-instance v0, Ljava/util/concurrent/ThreadPoolExecutor;
+    new-instance v1, Ljava/util/concurrent/ThreadPoolExecutor;
+
+    sget-object v6, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+
+    new-instance v7, Ljava/util/concurrent/ArrayBlockingQueue;
+
+    const/16 v0, 0x10
+
+    invoke-direct {v7, v0}, Ljava/util/concurrent/ArrayBlockingQueue;-><init>(I)V
 
     const/4 v2, 0x2
 
@@ -182,31 +190,21 @@
 
     const-wide/16 v4, 0x1e
 
-    sget-object v6, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
-
-    new-instance v7, Ljava/util/concurrent/ArrayBlockingQueue;
-
-    const/16 v1, 0x10
-
-    invoke-direct {v7, v1}, Ljava/util/concurrent/ArrayBlockingQueue;-><init>(I)V
-
-    move-object v1, v0
-
     invoke-direct/range {v1 .. v7}, Ljava/util/concurrent/ThreadPoolExecutor;-><init>(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
 
-    iput-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->requests:Ljava/util/concurrent/ThreadPoolExecutor;
-
-    const-string v0, ""
+    iput-object v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->requests:Ljava/util/concurrent/ThreadPoolExecutor;
 
     .line 86
+    const-string v0, ""
+
     iput-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->currentUri:Ljava/lang/String;
 
     .line 87
     iput-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->currentMeta:Ljava/lang/String;
 
+    .line 88
     const-string v1, "NO_MEDIA_PRESENT"
 
-    .line 88
     iput-object v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
     .line 89
@@ -231,18 +229,18 @@
     .line 97
     iput-object p1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->app:Landroid/app/Application;
 
+    .line 98
     const-string v0, "mcp2p_dlna"
 
     const/4 v1, 0x0
 
-    .line 98
     invoke-virtual {p1, v0, v1}, Landroid/app/Application;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
     move-result-object p1
 
+    .line 99
     const-string v0, "uuid"
 
-    .line 99
     invoke-interface {p1, v0, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -397,7 +395,7 @@
 .end method
 
 .method private allow(Ljava/lang/String;)V
-    .locals 3
+    .locals 2
 
     .line 244
     invoke-direct {p0}, Lcom/mcp2p/dlna/DlnaRenderer;->allowed()Ljava/util/Set;
@@ -408,33 +406,33 @@
     invoke-interface {v0, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     .line 246
-    iget-object p1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->app:Landroid/app/Application;
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->app:Landroid/app/Application;
 
-    const-string v1, "mcp2p_dlna"
+    const-string p1, "mcp2p_dlna"
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
-    invoke-virtual {p1, v1, v2}, Landroid/app/Application;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    invoke-virtual {p0, p1, v1}, Landroid/app/Application;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
-    move-result-object p1
+    move-result-object p0
 
-    const-string v1, "allowed_ips"
+    const-string p1, "allowed_ips"
 
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putStringSet(Ljava/lang/String;Ljava/util/Set;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {p0, p1, v0}, Landroid/content/SharedPreferences$Editor;->putStringSet(Ljava/lang/String;Ljava/util/Set;)Landroid/content/SharedPreferences$Editor;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     return-void
 .end method
 
 .method private allowed()Ljava/util/Set;
-    .locals 4
+    .locals 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -447,28 +445,28 @@
     .line 239
     new-instance v0, Ljava/util/HashSet;
 
-    iget-object v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->app:Landroid/app/Application;
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->app:Landroid/app/Application;
 
-    const-string v2, "mcp2p_dlna"
+    const-string v1, "mcp2p_dlna"
 
-    const/4 v3, 0x0
+    const/4 v2, 0x0
 
-    invoke-virtual {v1, v2, v3}, Landroid/app/Application;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    invoke-virtual {p0, v1, v2}, Landroid/app/Application;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
-    move-result-object v1
+    move-result-object p0
 
-    new-instance v2, Ljava/util/HashSet;
+    new-instance v1, Ljava/util/HashSet;
 
-    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
-
-    const-string v3, "allowed_ips"
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 
     .line 240
-    invoke-interface {v1, v3, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    const-string v2, "allowed_ips"
 
-    move-result-object v1
+    invoke-interface {p0, v2, v1}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
 
-    invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
 
     return-object v0
 .end method
@@ -483,7 +481,7 @@
 
     if-nez v0, :cond_0
 
-    return-void
+    goto :goto_2
 
     .line 363
     :cond_0
@@ -503,10 +501,10 @@
     .line 364
     iget-object v4, p0, Lcom/mcp2p/dlna/DlnaRenderer;->uuid:Ljava/lang/String;
 
+    .line 365
     :cond_1
     const-string v5, "ssdp:all"
 
-    .line 365
     invoke-virtual {p1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
@@ -564,10 +562,10 @@
 
     move-result-object v4
 
+    .line 374
     :try_start_0
     const-string v5, "UTF-8"
 
-    .line 374
     invoke-virtual {v4, v5}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object v4
@@ -590,11 +588,11 @@
     :catch_0
     move-exception v4
 
+    .line 377
     const-string v5, "Mcp2pDlna"
 
     const-string v6, "No se pudo responder M-SEARCH"
 
-    .line 377
     invoke-static {v5, v6, v4}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     :goto_1
@@ -603,6 +601,7 @@
     goto :goto_0
 
     :cond_3
+    :goto_2
     return-void
 .end method
 
@@ -697,12 +696,11 @@
 
     const-string p0, ""
 
-    goto :goto_0
+    return-object p0
 
     :cond_1
     const/4 p0, 0x0
 
-    :goto_0
     return-object p0
 .end method
 
@@ -750,7 +748,7 @@
 .end method
 
 .method private control(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 16
+    .locals 17
 
     move-object/from16 v0, p0
 
@@ -770,11 +768,13 @@
     check-cast v3, Landroid/media/AudioManager;
 
     .line 582
-    invoke-virtual/range {p2 .. p2}, Ljava/lang/String;->hashCode()I
+    invoke-virtual {v1}, Ljava/lang/String;->hashCode()I
 
-    invoke-virtual/range {p2 .. p2}, Ljava/lang/String;->hashCode()I
+    invoke-virtual {v1}, Ljava/lang/String;->hashCode()I
 
     move-result v4
+
+    const/4 v7, 0x0
 
     const/4 v8, 0x3
 
@@ -1164,14 +1164,13 @@
     goto :goto_0
 
     :cond_17
-    const/4 v9, 0x0
+    move v9, v7
 
+    .line 674
     :goto_0
     const-string v1, "PLAYING"
 
     const-string v4, "CurrentURIMetaData"
-
-    const/4 v10, 0x0
 
     const-string v11, "NETWORK"
 
@@ -1185,50 +1184,54 @@
 
     const-string v6, "NOT_IMPLEMENTED"
 
-    const-string v14, "1"
+    const/16 p2, 0x0
 
-    const-string v7, ""
+    const-string v10, "1"
+
+    const/16 v16, 0x64
+
+    const-string v14, ""
 
     packed-switch v9, :pswitch_data_0
 
-    return-object v10
-
-    :pswitch_0
-    const-string v1, "Actions"
-
-    const-string v2, "Play,Stop"
+    return-object p2
 
     .line 628
-    invoke-static {v1, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    :pswitch_0
+    const-string v0, "Actions"
 
-    move-result-object v1
+    const-string v1, "Play,Stop"
 
-    return-object v1
+    invoke-static {v0, v1}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 
     :pswitch_1
-    return-object v7
-
-    :pswitch_2
-    const-string v1, "ConnectionIDs"
+    return-object v14
 
     .line 668
-    invoke-static {v1, v5}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    :pswitch_2
+    const-string v0, "ConnectionIDs"
 
-    move-result-object v1
+    invoke-static {v0, v5}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    return-object v1
+    move-result-object v0
 
-    :pswitch_3
-    const-string v1, "CurrentPresetNameList"
-
-    const-string v2, "FactoryDefaults"
+    return-object v0
 
     .line 658
-    invoke-static {v1, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    :pswitch_3
+    const-string v0, "CurrentPresetNameList"
 
-    move-result-object v1
+    const-string v1, "FactoryDefaults"
 
-    return-object v1
+    invoke-static {v0, v1}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 
     :pswitch_4
     if-eqz v3, :cond_18
@@ -1236,21 +1239,21 @@
     .line 647
     invoke-virtual {v3, v8}, Landroid/media/AudioManager;->isStreamMute(I)Z
 
-    move-result v1
+    move-result v0
 
-    if-eqz v1, :cond_18
+    if-eqz v0, :cond_18
 
-    move-object v5, v14
-
-    :cond_18
-    const-string v1, "CurrentMute"
+    move-object v5, v10
 
     .line 646
-    invoke-static {v1, v5}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    :cond_18
+    const-string v0, "CurrentMute"
 
-    move-result-object v1
+    invoke-static {v0, v5}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    return-object v1
+    move-result-object v0
+
+    return-object v0
 
     .line 613
     :pswitch_5
@@ -1260,65 +1263,65 @@
 
     const-string v2, "CurrentTransportState"
 
-    iget-object v3, v0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
+    iget-object v0, v0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
-    invoke-static {v2, v3}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "CurrentTransportStatus"
+    const-string v0, "CurrentTransportStatus"
 
-    invoke-static {v2, v12}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v12}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "CurrentSpeed"
+    const-string v0, "CurrentSpeed"
 
-    invoke-static {v2, v14}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v10}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    return-object v1
+    return-object v0
 
     .line 663
     :pswitch_6
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Source"
+    const-string v1, "Source"
 
-    invoke-static {v2, v7}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "Sink"
-
-    const-string v3, "http-get:*:video/mp2t:*,http-get:*:video/mp4:*,http-get:*:video/x-matroska:*,http-get:*:application/vnd.apple.mpegurl:*,http-get:*:application/x-mpegURL:*,http-get:*:application/dash+xml:*,http-get:*:audio/mpeg:*,http-get:*:*:*"
-
-    invoke-static {v2, v3}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v1, v14}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    return-object v1
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "Sink"
+
+    const-string v2, "http-get:*:video/mp2t:*,http-get:*:video/mp4:*,http-get:*:video/x-matroska:*,http-get:*:application/vnd.apple.mpegurl:*,http-get:*:application/x-mpegURL:*,http-get:*:application/dash+xml:*,http-get:*:audio/mpeg:*,http-get:*:*:*"
+
+    invoke-static {v1, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 
     .line 615
     :pswitch_7
@@ -1328,7 +1331,7 @@
 
     const-string v2, "Track"
 
-    invoke-static {v2, v14}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v10}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -1354,94 +1357,94 @@
 
     const-string v2, "TrackURI"
 
-    iget-object v3, v0, Lcom/mcp2p/dlna/DlnaRenderer;->currentUri:Ljava/lang/String;
+    iget-object v0, v0, Lcom/mcp2p/dlna/DlnaRenderer;->currentUri:Ljava/lang/String;
 
     .line 616
-    invoke-static {v2, v3}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "RelTime"
+    const-string v0, "RelTime"
 
-    invoke-static {v2, v15}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v15}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "AbsTime"
+    const-string v0, "AbsTime"
 
-    invoke-static {v2, v15}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v15}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "RelCount"
-
-    const-string v3, "2147483647"
+    const-string v0, "RelCount"
 
     .line 617
-    invoke-static {v2, v3}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v2, "2147483647"
 
-    move-result-object v2
+    invoke-static {v0, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v0
 
-    const-string v2, "AbsCount"
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v2, v3}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v0, "AbsCount"
 
-    move-result-object v2
+    invoke-static {v0, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    return-object v1
+    return-object v0
 
     .line 626
     :pswitch_8
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "PlayMedia"
+    const-string v1, "PlayMedia"
 
-    invoke-static {v2, v11}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "RecMedia"
-
-    invoke-static {v2, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "RecQualityModes"
-
-    invoke-static {v2, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v1, v11}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    return-object v1
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "RecMedia"
+
+    invoke-static {v1, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "RecQualityModes"
+
+    invoke-static {v1, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 
     :pswitch_9
-    return-object v7
+    return-object v14
 
     .line 585
     :pswitch_a
@@ -1451,7 +1454,7 @@
 
     if-nez v3, :cond_19
 
-    move-object v3, v7
+    move-object v3, v14
 
     .line 586
     :cond_19
@@ -1464,7 +1467,7 @@
 
     if-nez v2, :cond_1a
 
-    move-object v2, v7
+    move-object v2, v14
 
     .line 588
     :cond_1a
@@ -1484,13 +1487,13 @@
     iput-object v1, v0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
     :cond_1b
-    return-object v7
+    return-object v14
 
     .line 610
     :pswitch_b
-    invoke-direct/range {p0 .. p0}, Lcom/mcp2p/dlna/DlnaRenderer;->stopPlayer()V
+    invoke-direct {v0}, Lcom/mcp2p/dlna/DlnaRenderer;->stopPlayer()V
 
-    return-object v7
+    return-object v14
 
     .line 599
     :pswitch_c
@@ -1502,7 +1505,7 @@
 
     if-eqz v2, :cond_1c
 
-    return-object v10
+    return-object p2
 
     .line 600
     :cond_1c
@@ -1553,151 +1556,151 @@
     invoke-direct {v0, v1}, Lcom/mcp2p/dlna/DlnaRenderer;->requestPlay(Ljava/lang/String;)V
 
     :goto_2
-    return-object v7
+    return-object v14
 
     .line 670
     :pswitch_d
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "RcsID"
+    const-string v1, "RcsID"
 
-    invoke-static {v2, v5}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "AVTransportID"
-
-    invoke-static {v2, v5}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "ProtocolInfo"
-
-    invoke-static {v2, v7}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "PeerConnectionManager"
-
-    .line 671
-    invoke-static {v2, v7}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "PeerConnectionID"
-
-    const-string v3, "-1"
-
-    invoke-static {v2, v3}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "Direction"
-
-    const-string v3, "Input"
-
-    .line 672
-    invoke-static {v2, v3}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "Status"
-
-    invoke-static {v2, v12}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v1, v5}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    return-object v1
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "AVTransportID"
+
+    invoke-static {v1, v5}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "ProtocolInfo"
+
+    invoke-static {v1, v14}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "PeerConnectionManager"
+
+    .line 671
+    invoke-static {v1, v14}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "PeerConnectionID"
+
+    const-string v2, "-1"
+
+    invoke-static {v1, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "Direction"
+
+    const-string v2, "Input"
+
+    .line 672
+    invoke-static {v1, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "Status"
+
+    invoke-static {v1, v12}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 
     .line 624
     :pswitch_e
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "PlayMode"
+    const-string v1, "PlayMode"
 
-    const-string v3, "NORMAL"
+    const-string v2, "NORMAL"
 
-    invoke-static {v2, v3}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "RecQualityMode"
-
-    invoke-static {v2, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v1, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    return-object v1
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :pswitch_f
-    const-string v1, "DesiredMute"
+    const-string v1, "RecQualityMode"
+
+    invoke-static {v1, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 
     .line 649
-    invoke-static {v2, v1}, Lcom/mcp2p/dlna/DlnaRenderer;->arg(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    :pswitch_f
+    const-string v0, "DesiredMute"
 
-    move-result-object v1
+    invoke-static {v2, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->arg(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     if-eqz v3, :cond_22
 
-    if-eqz v1, :cond_22
+    if-eqz v0, :cond_22
 
     .line 651
-    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_20
-
-    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v1
 
-    const-string v2, "true"
-
-    invoke-virtual {v1, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    invoke-virtual {v1, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_1f
+    if-nez v1, :cond_20
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "true"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1f
 
     goto :goto_3
 
     :cond_1f
-    const/4 v6, 0x0
+    move v6, v7
 
     goto :goto_4
 
@@ -1708,24 +1711,20 @@
     :goto_4
     if-eqz v6, :cond_21
 
-    const/16 v14, -0x64
-
-    const/4 v1, 0x0
+    const/16 v0, -0x64
 
     goto :goto_5
 
     :cond_21
-    const/4 v1, 0x0
-
-    const/16 v14, 0x64
+    move/from16 v0, v16
 
     .line 652
     :goto_5
-    invoke-virtual {v3, v8, v14, v1}, Landroid/media/AudioManager;->adjustStreamVolume(III)V
+    invoke-virtual {v3, v8, v0, v7}, Landroid/media/AudioManager;->adjustStreamVolume(III)V
 
     :cond_22
     :pswitch_10
-    return-object v7
+    return-object v14
 
     :pswitch_11
     if-nez v3, :cond_23
@@ -1743,7 +1742,7 @@
     :goto_6
     if-nez v3, :cond_24
 
-    const/4 v1, 0x0
+    move v0, v7
 
     goto :goto_7
 
@@ -1751,78 +1750,70 @@
     :cond_24
     invoke-virtual {v3, v8}, Landroid/media/AudioManager;->getStreamVolume(I)I
 
-    move-result v1
+    move-result v0
 
     :goto_7
     if-nez v5, :cond_25
 
-    const/4 v7, 0x0
-
     goto :goto_8
 
     :cond_25
-    const/16 v2, 0x64
-
-    mul-int/2addr v1, v2
+    mul-int/lit8 v0, v0, 0x64
 
     .line 633
-    div-int v7, v1, v5
+    div-int v7, v0, v5
 
     :goto_8
     invoke-static {v7}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    const-string v2, "CurrentVolume"
+    const-string v1, "CurrentVolume"
 
-    invoke-static {v2, v1}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v1, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    return-object v1
-
-    :pswitch_12
-    const-string v1, "DesiredVolume"
+    return-object v0
 
     .line 636
-    invoke-static {v2, v1}, Lcom/mcp2p/dlna/DlnaRenderer;->arg(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    :pswitch_12
+    const-string v0, "DesiredVolume"
 
-    move-result-object v1
+    invoke-static {v2, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->arg(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     if-eqz v3, :cond_26
 
-    if-eqz v1, :cond_26
+    if-eqz v0, :cond_26
 
     .line 638
     invoke-virtual {v3, v8}, Landroid/media/AudioManager;->getStreamMaxVolume(I)I
 
-    move-result v2
+    move-result v1
 
     .line 640
     :try_start_0
-    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
-    move-result v1
+    move-result v0
 
-    mul-int/2addr v1, v2
+    mul-int/2addr v0, v1
 
-    const/16 v2, 0x64
+    div-int/lit8 v0, v0, 0x64
 
-    div-int/2addr v1, v2
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v3, v8, v1, v2}, Landroid/media/AudioManager;->setStreamVolume(III)V
+    invoke-virtual {v3, v8, v0, v7}, Landroid/media/AudioManager;->setStreamVolume(III)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
     :cond_26
-    return-object v7
+    return-object v14
 
     .line 619
     :pswitch_13
@@ -1841,7 +1832,7 @@
     goto :goto_9
 
     :cond_27
-    move-object v5, v14
+    move-object v5, v10
 
     :goto_9
     const-string v2, "NrTracks"
@@ -1869,61 +1860,61 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v2, v0, Lcom/mcp2p/dlna/DlnaRenderer;->currentMeta:Ljava/lang/String;
+    iget-object v0, v0, Lcom/mcp2p/dlna/DlnaRenderer;->currentMeta:Ljava/lang/String;
 
-    invoke-static {v4, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "NextURI"
+    const-string v0, "NextURI"
 
     .line 621
-    invoke-static {v2, v7}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v14}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "NextURIMetaData"
+    const-string v0, "NextURIMetaData"
 
-    invoke-static {v2, v7}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v14}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "PlayMedium"
+    const-string v0, "PlayMedium"
 
-    invoke-static {v2, v11}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v11}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "RecordMedium"
+    const-string v0, "RecordMedium"
 
     .line 622
-    invoke-static {v2, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "WriteStatus"
+    const-string v0, "WriteStatus"
 
-    invoke-static {v2, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v6}, Lcom/mcp2p/dlna/DlnaRenderer;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    return-object v1
+    return-object v0
 
     :sswitch_data_0
     .sparse-switch
@@ -1983,7 +1974,7 @@
 .end method
 
 .method private description()Ljava/lang/String;
-    .locals 6
+    .locals 5
 
     .line 681
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2005,74 +1996,74 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->uuid:Ljava/lang/String;
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->uuid:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "</UDN><dlna:X_DLNADOC>DMR-1.50</dlna:X_DLNADOC><serviceList>"
+    const-string p0, "</UDN><dlna:X_DLNADOC>DMR-1.50</dlna:X_DLNADOC><serviceList>"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "/avt/control"
+    const-string p0, "/avt/control"
 
-    const-string v2, "/avt/event"
-
-    const-string v3, "urn:schemas-upnp-org:service:AVTransport:1"
-
-    const-string v4, "AVTransport"
-
-    const-string v5, "/avt.xml"
+    const-string v1, "/avt/event"
 
     .line 689
-    invoke-static {v3, v4, v5, v1, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->service(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v2, "urn:schemas-upnp-org:service:AVTransport:1"
 
-    move-result-object v1
+    const-string v3, "AVTransport"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "/avt.xml"
 
-    const-string v1, "/rc/control"
+    invoke-static {v2, v3, v4, p0, v1}, Lcom/mcp2p/dlna/DlnaRenderer;->service(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    const-string v2, "/rc/event"
+    move-result-object p0
 
-    const-string v3, "urn:schemas-upnp-org:service:RenderingControl:1"
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "RenderingControl"
+    const-string p0, "/rc/control"
 
-    const-string v5, "/rc.xml"
+    const-string v1, "/rc/event"
 
     .line 690
-    invoke-static {v3, v4, v5, v1, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->service(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v2, "urn:schemas-upnp-org:service:RenderingControl:1"
 
-    move-result-object v1
+    const-string v3, "RenderingControl"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "/rc.xml"
 
-    const-string v1, "/cm/control"
+    invoke-static {v2, v3, v4, p0, v1}, Lcom/mcp2p/dlna/DlnaRenderer;->service(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    const-string v2, "/cm/event"
+    move-result-object p0
 
-    const-string v3, "urn:schemas-upnp-org:service:ConnectionManager:1"
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "ConnectionManager"
+    const-string p0, "/cm/control"
 
-    const-string v5, "/cm.xml"
+    const-string v1, "/cm/event"
 
     .line 691
-    invoke-static {v3, v4, v5, v1, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->service(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v2, "urn:schemas-upnp-org:service:ConnectionManager:1"
 
-    move-result-object v1
+    const-string v3, "ConnectionManager"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "/cm.xml"
 
-    const-string v1, "</serviceList></device></root>"
+    invoke-static {v2, v3, v4, p0, v1}, Lcom/mcp2p/dlna/DlnaRenderer;->service(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "</serviceList></device></root>"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 .end method
 
 .method private static e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -2205,26 +2196,15 @@
     invoke-static {v0}, Lcom/mcp2p/dlna/DlnaRenderer;->readHead(Ljava/io/InputStream;)Ljava/lang/String;
 
     move-result-object v1
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_2
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     if-nez v1, :cond_0
 
-    .line 505
-    :try_start_1
-    invoke-virtual {p1}, Ljava/net/Socket;->close()V
-    :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
-
-    :catch_0
-    return-void
-
-    :cond_0
-    :try_start_2
-    const-string v2, "\r\n"
+    goto :goto_0
 
     .line 447
+    :cond_0
+    const-string v2, "\r\n"
+
     invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v1
@@ -2242,26 +2222,27 @@
 
     .line 449
     array-length v4, v3
-    :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     const/4 v5, 0x2
 
     if-ge v4, v5, :cond_1
 
     .line 505
-    :try_start_3
+    :goto_0
+    :try_start_1
     invoke-virtual {p1}, Ljava/net/Socket;->close()V
-    :try_end_3
-    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
-    :catch_1
+    :catch_0
     return-void
 
     .line 450
     :cond_1
-    :try_start_4
+    :try_start_2
     aget-object v4, v3, v2
 
     const/4 v5, 0x1
@@ -2277,7 +2258,7 @@
     move v7, v5
 
     .line 453
-    :goto_0
+    :goto_1
     array-length v8, v1
 
     if-ge v7, v8, :cond_3
@@ -2327,12 +2308,12 @@
     :cond_2
     add-int/lit8 v7, v7, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
+    .line 458
     :cond_3
     const-string v1, "content-length"
 
-    .line 458
     invoke-interface {v6, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
@@ -2343,21 +2324,22 @@
     invoke-static {v1}, Lcom/mcp2p/dlna/DlnaRenderer;->bodyLength(Ljava/lang/String;)I
 
     move-result v1
-    :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_2
-    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
+    .line 460
     const-string v7, ""
 
     if-lez v1, :cond_6
 
     .line 461
-    :try_start_5
+    :try_start_3
     new-array v8, v1, [B
 
     move v9, v2
 
-    :goto_1
+    :goto_2
     if-ge v9, v1, :cond_5
 
     sub-int v10, v1, v9
@@ -2369,42 +2351,42 @@
 
     if-gez v10, :cond_4
 
-    goto :goto_2
+    goto :goto_3
 
     :cond_4
     add-int/2addr v9, v10
 
-    goto :goto_1
+    goto :goto_2
 
     .line 468
     :cond_5
-    :goto_2
+    :goto_3
     new-instance v0, Ljava/lang/String;
 
     const-string v1, "UTF-8"
 
     invoke-direct {v0, v8, v2, v9, v1}, Ljava/lang/String;-><init>([BIILjava/lang/String;)V
 
-    goto :goto_3
+    goto :goto_4
 
     :cond_6
     move-object v0, v7
 
     .line 470
-    :goto_3
+    :goto_4
     invoke-virtual {p1}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
 
     move-result-object v1
 
+    .line 471
     const-string v8, "GET"
 
-    .line 471
     invoke-virtual {v8, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
-    :try_end_5
-    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_5} :catch_2
-    .catchall {:try_start_5 .. :try_end_5} :catchall_0
+    :try_end_3
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
     const-string v9, "text/plain"
 
@@ -2418,19 +2400,19 @@
 
     if-nez v8, :cond_10
 
-    :try_start_6
+    :try_start_4
     invoke-virtual {v10, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
     if-eqz v8, :cond_7
 
-    goto/16 :goto_6
+    goto/16 :goto_7
 
+    .line 479
     :cond_7
     const-string v3, "SUBSCRIBE"
 
-    .line 479
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
@@ -2438,49 +2420,49 @@
     if-eqz v3, :cond_8
 
     .line 480
-    new-instance v0, Ljava/util/HashMap;
+    new-instance p0, Ljava/util/HashMap;
 
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
-
-    const-string v2, "SID"
+    invoke-direct {p0}, Ljava/util/HashMap;-><init>()V
 
     .line 481
-    new-instance v3, Ljava/lang/StringBuilder;
+    const-string v0, "SID"
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v4, "uuid:"
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v3, "uuid:"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
     move-result-object v3
 
-    invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    const-string v2, "TIMEOUT"
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    const-string v3, "Second-1800"
+    move-result-object v2
+
+    invoke-interface {p0, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 482
-    invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    const-string v0, "TIMEOUT"
+
+    const-string v2, "Second-1800"
+
+    invoke-interface {p0, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 483
-    invoke-static {v1, v12, v13, v7, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+    invoke-static {v1, v12, v13, v7, p0}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
 
-    goto/16 :goto_9
+    goto/16 :goto_a
 
+    .line 484
     :cond_8
     const-string v3, "UNSUBSCRIBE"
 
-    .line 484
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
@@ -2490,21 +2472,21 @@
     .line 485
     invoke-static {v1, v12, v13, v7, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
 
-    goto/16 :goto_9
+    goto/16 :goto_a
 
+    .line 486
     :cond_9
     const-string v3, "POST"
 
-    .line 486
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
     if-eqz v3, :cond_f
 
+    .line 487
     const-string v3, "soapaction"
 
-    .line 487
     invoke-interface {v6, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
@@ -2515,17 +2497,17 @@
 
     move-object v3, v7
 
-    goto :goto_4
+    goto :goto_5
 
+    .line 488
     :cond_a
     const-string v4, "\""
 
-    .line 488
     invoke-virtual {v3, v4, v7}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v3
 
-    :goto_4
+    :goto_5
     const/16 v4, 0x23
 
     .line 489
@@ -2560,7 +2542,7 @@
 
     const-string v2, "?"
 
-    goto :goto_5
+    goto :goto_6
 
     :cond_d
     invoke-virtual {p1}, Ljava/net/Socket;->getInetAddress()Ljava/net/InetAddress;
@@ -2572,51 +2554,51 @@
     move-result-object v2
 
     .line 493
-    :goto_5
+    :goto_6
     invoke-direct {p0, v7, v3, v0, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->control(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    if-nez p0, :cond_e
+
+    .line 495
+    const-string p0, "500 Internal Server Error"
+
+    const-string v0, "Invalid Action"
+
+    const/16 v2, 0x191
+
+    invoke-static {v2, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->fault(ILjava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    if-nez v0, :cond_e
+    invoke-static {v1, p0, v11, v0, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
 
-    const-string v0, "500 Internal Server Error"
-
-    const-string v2, "Invalid Action"
-
-    const/16 v3, 0x191
-
-    .line 495
-    invoke-static {v3, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->fault(ILjava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v1, v0, v11, v2, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
-
-    goto :goto_9
+    goto :goto_a
 
     .line 497
     :cond_e
-    invoke-static {v7, v3, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->envelope(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v3, p0}, Lcom/mcp2p/dlna/DlnaRenderer;->envelope(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    invoke-static {v1, v12, v11, v0, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+    invoke-static {v1, v12, v11, p0, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
 
-    goto :goto_9
-
-    :cond_f
-    const-string v0, "405 Method Not Allowed"
+    goto :goto_a
 
     .line 500
-    invoke-static {v1, v0, v9, v7, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+    :cond_f
+    const-string p0, "405 Method Not Allowed"
 
-    goto :goto_9
+    invoke-static {v1, p0, v9, v7, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
 
-    :cond_10
-    :goto_6
-    const-string v0, "/description.xml"
+    goto :goto_a
 
     .line 473
+    :cond_10
+    :goto_7
+    const-string v0, "/description.xml"
+
     invoke-virtual {v3, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
@@ -2625,141 +2607,143 @@
 
     invoke-direct {p0}, Lcom/mcp2p/dlna/DlnaRenderer;->description()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    goto :goto_7
-
-    :cond_11
-    const-string v0, "/avt.xml"
+    goto :goto_8
 
     .line 474
-    invoke-virtual {v3, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    :cond_11
+    const-string p0, "/avt.xml"
 
-    move-result v0
+    invoke-virtual {v3, p0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    if-eqz v0, :cond_12
+    move-result p0
+
+    if-eqz p0, :cond_12
 
     invoke-static {}, Lcom/mcp2p/dlna/DlnaRenderer;->scpdAvt()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    goto :goto_7
-
-    :cond_12
-    const-string v0, "/rc.xml"
+    goto :goto_8
 
     .line 475
-    invoke-virtual {v3, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    :cond_12
+    const-string p0, "/rc.xml"
 
-    move-result v0
+    invoke-virtual {v3, p0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    if-eqz v0, :cond_13
+    move-result p0
+
+    if-eqz p0, :cond_13
 
     invoke-static {}, Lcom/mcp2p/dlna/DlnaRenderer;->scpdRc()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    goto :goto_7
-
-    :cond_13
-    const-string v0, "/cm.xml"
+    goto :goto_8
 
     .line 476
-    invoke-virtual {v3, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    :cond_13
+    const-string p0, "/cm.xml"
 
-    move-result v0
+    invoke-virtual {v3, p0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    if-eqz v0, :cond_14
+    move-result p0
+
+    if-eqz p0, :cond_14
 
     invoke-static {}, Lcom/mcp2p/dlna/DlnaRenderer;->scpdCm()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    goto :goto_7
+    goto :goto_8
 
     :cond_14
-    move-object v0, v13
+    move-object p0, v13
 
-    :goto_7
-    if-nez v0, :cond_15
-
-    const-string v0, "404 Not Found"
+    :goto_8
+    if-nez p0, :cond_15
 
     .line 477
-    invoke-static {v1, v0, v9, v7, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+    const-string p0, "404 Not Found"
 
-    goto :goto_9
+    invoke-static {v1, p0, v9, v7, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+
+    goto :goto_a
 
     .line 478
     :cond_15
     invoke-virtual {v10, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_16
-
-    goto :goto_8
-
-    :cond_16
-    move-object v7, v0
-
-    :goto_8
-    invoke-static {v1, v12, v11, v7, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
-    :try_end_6
-    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_6} :catch_2
-    .catchall {:try_start_6 .. :try_end_6} :catchall_0
-
-    .line 505
-    :goto_9
-    :try_start_7
-    invoke-virtual {p1}, Ljava/net/Socket;->close()V
-    :try_end_7
-    .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_7} :catch_3
-
-    goto :goto_a
-
-    :catchall_0
-    move-exception v0
-
-    goto :goto_b
-
-    :catch_2
-    move-exception v0
-
-    :try_start_8
-    const-string v1, "Mcp2pDlna"
-
-    const-string v2, "Petici\u00f3n DLNA fallida"
-
-    .line 503
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_8
-    .catchall {:try_start_8 .. :try_end_8} :catchall_0
+    if-eqz v0, :cond_16
 
     goto :goto_9
 
-    :catch_3
-    :goto_a
-    return-void
+    :cond_16
+    move-object v7, p0
+
+    :goto_9
+    invoke-static {v1, v12, v11, v7, v13}, Lcom/mcp2p/dlna/DlnaRenderer;->send(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+    :try_end_4
+    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_1
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
 
     .line 505
-    :goto_b
-    :try_start_9
+    :goto_a
+    :try_start_5
     invoke-virtual {p1}, Ljava/net/Socket;->close()V
-    :try_end_9
-    .catch Ljava/lang/Exception; {:try_start_9 .. :try_end_9} :catch_4
+    :try_end_5
+    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_5} :catch_2
+
+    return-void
+
+    :catchall_0
+    move-exception p0
+
+    goto :goto_b
+
+    :catch_1
+    move-exception p0
+
+    .line 503
+    :try_start_6
+    const-string v0, "Mcp2pDlna"
+
+    const-string v1, "Petici\u00f3n DLNA fallida"
+
+    invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_0
+
+    .line 505
+    :try_start_7
+    invoke-virtual {p1}, Ljava/net/Socket;->close()V
+    :try_end_7
+    .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_7} :catch_2
+
+    :catch_2
+    return-void
+
+    :goto_b
+    :try_start_8
+    invoke-virtual {p1}, Ljava/net/Socket;->close()V
+    :try_end_8
+    .catch Ljava/lang/Exception; {:try_start_8 .. :try_end_8} :catch_3
 
     .line 506
-    :catch_4
-    throw v0
+    :catch_3
+    throw p0
 .end method
 
 .method private httpLoop()V
     .locals 4
 
+    .line 425
     const-string v0, "Mcp2pDlna"
 
-    .line 425
     :catch_0
     :goto_0
     iget-boolean v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->running:Z
@@ -2780,9 +2764,9 @@
     :try_start_1
     iget-object v2, p0, Lcom/mcp2p/dlna/DlnaRenderer;->requests:Ljava/util/concurrent/ThreadPoolExecutor;
 
-    new-instance v3, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda6;
+    new-instance v3, Lcom/mcp2p/dlna/DlnaRenderer$11;
 
-    invoke-direct {v3, p0, v1}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda6;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/net/Socket;)V
+    invoke-direct {v3, p0, v1}, Lcom/mcp2p/dlna/DlnaRenderer$11;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/net/Socket;)V
 
     invoke-virtual {v2, v3}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
     :try_end_1
@@ -2791,11 +2775,11 @@
 
     goto :goto_0
 
+    .line 431
     :catch_1
     :try_start_2
     const-string v2, "Demasiadas peticiones DLNA a la vez; se descarta una"
 
-    .line 431
     invoke-static {v0, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_2
@@ -2816,17 +2800,18 @@
 
     if-nez v2, :cond_0
 
-    return-void
+    goto :goto_1
 
+    .line 436
     :cond_0
     const-string v2, "accept() fall\u00f3"
 
-    .line 436
     invoke-static {v0, v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     goto :goto_0
 
     :cond_1
+    :goto_1
     return-void
 .end method
 
@@ -2948,10 +2933,10 @@
 
     const/4 v0, 0x0
 
+    .line 123
     :try_start_0
     const-string v1, "uimode"
 
-    .line 123
     invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
@@ -2979,14 +2964,14 @@
 
     move-result-object p0
 
+    .line 126
     const-string v1, "android.software.leanback"
 
-    .line 126
     invoke-virtual {p0, v1}, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_2
 
     const-string v1, "amazon.hardware.fire_tv"
 
@@ -2995,7 +2980,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_2
 
     const-string v1, "android.hardware.touchscreen"
 
@@ -3006,13 +2991,18 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    if-nez p0, :cond_2
+    if-nez p0, :cond_1
+
+    goto :goto_0
 
     :cond_1
-    move v0, v2
+    return v0
+
+    :cond_2
+    :goto_0
+    return v2
 
     :catch_0
-    :cond_2
     return v0
 .end method
 
@@ -3042,9 +3032,9 @@
     .line 203
     iput-boolean v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->launchedByUs:Z
 
+    .line 204
     const-string v1, "TRANSITIONING"
 
-    .line 204
     iput-object v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
     .line 205
@@ -3062,9 +3052,9 @@
 
     move-result-object v2
 
+    .line 210
     const-string v3, "mcp2p"
 
-    .line 210
     invoke-virtual {v2, v3}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -3107,9 +3097,9 @@
 
     if-nez v4, :cond_1
 
+    .line 216
     const-string v0, "com.mcp2p.app.extra.P2P_INPUT"
 
-    .line 216
     invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v2
@@ -3118,10 +3108,10 @@
 
     goto :goto_1
 
+    .line 218
     :cond_1
     const-string v2, "com.mcp2p.app.extra.URL"
 
-    .line 218
     invoke-virtual {v3, v2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
     :goto_1
@@ -3145,9 +3135,9 @@
     .line 221
     iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->main:Landroid/os/Handler;
 
-    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda0;
+    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$10;
 
-    invoke-direct {v1, p0, v3}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda0;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Landroid/content/Intent;)V
+    invoke-direct {v1, p0, v3}, Lcom/mcp2p/dlna/DlnaRenderer$10;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Landroid/content/Intent;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -3166,9 +3156,9 @@
 
     if-nez v0, :cond_0
 
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    goto :goto_0
+    return-object p0
 
     .line 299
     :cond_0
@@ -3184,20 +3174,19 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->httpPort:I
+    iget p0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->httpPort:I
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v0, "/description.xml"
+    const-string p0, "/description.xml"
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    :goto_0
-    return-object v0
+    return-object p0
 .end method
 
 .method private notifyLoop()V
@@ -3209,9 +3198,9 @@
 
     if-eqz v0, :cond_0
 
+    .line 384
     const-string v0, "ssdp:alive"
 
-    .line 384
     invoke-direct {p0, v0}, Lcom/mcp2p/dlna/DlnaRenderer;->sendNotify(Ljava/lang/String;)V
 
     const-wide/16 v0, 0x7530
@@ -3237,7 +3226,7 @@
 
     if-nez v0, :cond_0
 
-    return-void
+    goto :goto_0
 
     .line 314
     :cond_0
@@ -3264,26 +3253,26 @@
 
     if-eqz v0, :cond_2
 
-    :goto_0
-    return-void
+    goto :goto_0
 
+    .line 317
     :cond_2
     const-string v0, "Mcp2pDlna"
 
     const-string v1, "Cambio de red: se reinicia el anuncio DLNA"
 
-    .line 317
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 318
-    iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->ssdp:Ljava/net/MulticastSocket;
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->ssdp:Ljava/net/MulticastSocket;
 
-    if-eqz v0, :cond_3
+    if-eqz p0, :cond_3
 
     .line 319
-    invoke-virtual {v0}, Ljava/net/MulticastSocket;->close()V
+    invoke-virtual {p0}, Ljava/net/MulticastSocket;->close()V
 
     :cond_3
+    :goto_0
     return-void
 .end method
 
@@ -3445,9 +3434,9 @@
     :goto_1
     iget-object v2, p0, Lcom/mcp2p/dlna/DlnaRenderer;->main:Landroid/os/Handler;
 
-    new-instance v3, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda11;
+    new-instance v3, Lcom/mcp2p/dlna/DlnaRenderer$9;
 
-    invoke-direct {v3, p0, p1, v1, v0}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda11;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v3, p0, p1, v1, v0}, Lcom/mcp2p/dlna/DlnaRenderer$9;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -3482,18 +3471,18 @@
 
     aget-object v7, p0, v3
 
+    .line 707
     const-string v8, "\\|"
 
     const/4 v9, -0x1
 
-    .line 707
     invoke-virtual {v7, v8, v9}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
 
     move-result-object v7
 
+    .line 708
     const-string v8, "<action><name>"
 
-    .line 708
     invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     aget-object v8, v7, v2
@@ -3539,9 +3528,9 @@
 
     move-result-object v10
 
+    .line 711
     const-string v11, "<argument><name>"
 
-    .line 711
     invoke-virtual {v0, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     aget-object v11, v10, v6
@@ -3588,20 +3577,20 @@
 
     goto :goto_1
 
+    .line 715
     :cond_1
     const-string v4, "</argumentList></action>"
 
-    .line 715
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
+    .line 717
     :cond_2
     const-string p0, "</actionList><serviceStateTable>"
 
-    .line 717
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 718
@@ -3619,9 +3608,9 @@
 
     move-result-object v3
 
+    .line 720
     const-string v7, "<stateVariable sendEvents=\""
 
-    .line 720
     invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     array-length v7, v3
@@ -3663,10 +3652,10 @@
 
     goto :goto_3
 
+    .line 723
     :cond_4
     const-string p0, "</serviceStateTable></scpd>"
 
-    .line 723
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -3678,6 +3667,11 @@
 
 .method private static scpdAvt()Ljava/lang/String;
     .locals 31
+
+    .line 728
+    const-string v13, "GetDeviceCapabilities|in:InstanceID:A_ARG_TYPE_InstanceID,out:PlayMedia:PossiblePlaybackStorageMedia,out:RecMedia:PossibleRecordStorageMedia,out:RecQualityModes:PossibleRecordQualityModes"
+
+    const-string v14, "GetCurrentTransportActions|in:InstanceID:A_ARG_TYPE_InstanceID,out:Actions:CurrentTransportActions"
 
     const-string v0, "SetAVTransportURI|in:InstanceID:A_ARG_TYPE_InstanceID,in:CurrentURI:AVTransportURI,in:CurrentURIMetaData:AVTransportURIMetaData"
 
@@ -3705,14 +3699,13 @@
 
     const-string v12, "GetTransportSettings|in:InstanceID:A_ARG_TYPE_InstanceID,out:PlayMode:CurrentPlayMode,out:RecQualityMode:CurrentRecordQualityMode"
 
-    const-string v13, "GetDeviceCapabilities|in:InstanceID:A_ARG_TYPE_InstanceID,out:PlayMedia:PossiblePlaybackStorageMedia,out:RecMedia:PossibleRecordStorageMedia,out:RecQualityModes:PossibleRecordQualityModes"
-
-    const-string v14, "GetCurrentTransportActions|in:InstanceID:A_ARG_TYPE_InstanceID,out:Actions:CurrentTransportActions"
-
-    .line 728
     filled-new-array/range {v0 .. v14}, [Ljava/lang/String;
 
     move-result-object v0
+
+    const-string v29, "A_ARG_TYPE_SeekTarget:string"
+
+    const-string v30, "A_ARG_TYPE_InstanceID:ui4"
 
     const-string v1, "TransportState:string"
 
@@ -3770,10 +3763,6 @@
 
     const-string v28, "A_ARG_TYPE_SeekMode:string"
 
-    const-string v29, "A_ARG_TYPE_SeekTarget:string"
-
-    const-string v30, "A_ARG_TYPE_InstanceID:ui4"
-
     filled-new-array/range {v1 .. v30}, [Ljava/lang/String;
 
     move-result-object v1
@@ -3788,16 +3777,20 @@
 .method private static scpdCm()Ljava/lang/String;
     .locals 11
 
+    .line 775
     const-string v0, "GetCurrentConnectionIDs|out:ConnectionIDs:CurrentConnectionIDs"
 
     const-string v1, "GetCurrentConnectionInfo|in:ConnectionID:A_ARG_TYPE_ConnectionID,out:RcsID:A_ARG_TYPE_RcsID,out:AVTransportID:A_ARG_TYPE_AVTransportID,out:ProtocolInfo:A_ARG_TYPE_ProtocolInfo,out:PeerConnectionManager:A_ARG_TYPE_ConnectionManager,out:PeerConnectionID:A_ARG_TYPE_ConnectionID,out:Direction:A_ARG_TYPE_Direction,out:Status:A_ARG_TYPE_ConnectionStatus"
 
     const-string v2, "GetProtocolInfo|out:Source:SourceProtocolInfo,out:Sink:SinkProtocolInfo"
 
-    .line 775
     filled-new-array {v2, v0, v1}, [Ljava/lang/String;
 
     move-result-object v0
+
+    const-string v9, "A_ARG_TYPE_AVTransportID:i4"
+
+    const-string v10, "A_ARG_TYPE_RcsID:i4"
 
     const-string v1, "SourceProtocolInfo:string:yes"
 
@@ -3815,10 +3808,6 @@
 
     const-string v8, "A_ARG_TYPE_ConnectionID:i4"
 
-    const-string v9, "A_ARG_TYPE_AVTransportID:i4"
-
-    const-string v10, "A_ARG_TYPE_RcsID:i4"
-
     filled-new-array/range {v1 .. v10}, [Ljava/lang/String;
 
     move-result-object v1
@@ -3833,6 +3822,11 @@
 .method private static scpdRc()Ljava/lang/String;
     .locals 8
 
+    .line 761
+    const-string v4, "GetMute|in:InstanceID:A_ARG_TYPE_InstanceID,in:Channel:A_ARG_TYPE_Channel,out:CurrentMute:Mute"
+
+    const-string v5, "SetMute|in:InstanceID:A_ARG_TYPE_InstanceID,in:Channel:A_ARG_TYPE_Channel,in:DesiredMute:Mute"
+
     const-string v0, "ListPresets|in:InstanceID:A_ARG_TYPE_InstanceID,out:CurrentPresetNameList:PresetNameList"
 
     const-string v1, "SelectPreset|in:InstanceID:A_ARG_TYPE_InstanceID,in:PresetName:A_ARG_TYPE_PresetName"
@@ -3841,14 +3835,13 @@
 
     const-string v3, "SetVolume|in:InstanceID:A_ARG_TYPE_InstanceID,in:Channel:A_ARG_TYPE_Channel,in:DesiredVolume:Volume"
 
-    const-string v4, "GetMute|in:InstanceID:A_ARG_TYPE_InstanceID,in:Channel:A_ARG_TYPE_Channel,out:CurrentMute:Mute"
-
-    const-string v5, "SetMute|in:InstanceID:A_ARG_TYPE_InstanceID,in:Channel:A_ARG_TYPE_Channel,in:DesiredMute:Mute"
-
-    .line 761
     filled-new-array/range {v0 .. v5}, [Ljava/lang/String;
 
     move-result-object v0
+
+    const-string v6, "A_ARG_TYPE_InstanceID:ui4"
+
+    const-string v7, "A_ARG_TYPE_PresetName:string"
 
     const-string v1, "PresetNameList:string"
 
@@ -3859,10 +3852,6 @@
     const-string v4, "LastChange:string:yes"
 
     const-string v5, "A_ARG_TYPE_Channel:string"
-
-    const-string v6, "A_ARG_TYPE_InstanceID:ui4"
-
-    const-string v7, "A_ARG_TYPE_PresetName:string"
 
     filled-new-array/range {v1 .. v7}, [Ljava/lang/String;
 
@@ -3897,9 +3886,9 @@
         }
     .end annotation
 
+    .line 536
     const-string v0, "UTF-8"
 
-    .line 536
     invoke-virtual {p3, v0}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object p3
@@ -3919,19 +3908,19 @@
 
     if-eqz p2, :cond_0
 
+    .line 538
     const-string v2, "Content-Type: "
 
-    .line 538
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    .line 539
     :cond_0
     const-string p2, "Content-Length: "
 
-    .line 539
     invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     array-length p2, p3
@@ -4025,7 +4014,7 @@
 
     if-nez v0, :cond_0
 
-    return-void
+    goto/16 :goto_2
 
     :cond_0
     const/4 v1, 0x0
@@ -4079,11 +4068,11 @@
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
+    .line 401
     :catch_1
     :try_start_4
     const-string v1, "239.255.255.250"
 
-    .line 401
     invoke-static {v1}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
 
     move-result-object v1
@@ -4154,9 +4143,9 @@
 
     move-result-object v6
 
+    .line 412
     const-string v7, "UTF-8"
 
-    .line 412
     invoke-virtual {v6, v7}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object v6
@@ -4186,35 +4175,35 @@
     goto :goto_2
 
     :catchall_0
-    move-exception p1
+    move-exception p0
 
     move-object v1, v2
 
     goto :goto_3
 
     :catch_2
-    move-exception p1
+    move-exception p0
 
     move-object v1, v2
 
     goto :goto_1
 
     :catchall_1
-    move-exception p1
+    move-exception p0
 
     goto :goto_3
 
     :catch_3
-    move-exception p1
-
-    :goto_1
-    :try_start_5
-    const-string v0, "Mcp2pDlna"
-
-    const-string v2, "NOTIFY fallido"
+    move-exception p0
 
     .line 416
-    invoke-static {v0, v2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :goto_1
+    :try_start_5
+    const-string p1, "Mcp2pDlna"
+
+    const-string v0, "NOTIFY fallido"
+
+    invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_1
 
@@ -4234,7 +4223,7 @@
 
     .line 419
     :cond_5
-    throw p1
+    throw p0
 .end method
 
 .method private static service(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -4368,18 +4357,22 @@
 
     move-result-object v0
 
+    .line 335
     const-string v1, "239.255.255.250"
 
-    .line 335
     invoke-static {v1}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
 
     move-result-object v1
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
+
+    .line 339
+    iget-object v3, p0, Lcom/mcp2p/dlna/DlnaRenderer;->ssdp:Ljava/net/MulticastSocket;
 
     if-eqz v0, :cond_2
 
     .line 337
-    iget-object v3, p0, Lcom/mcp2p/dlna/DlnaRenderer;->ssdp:Ljava/net/MulticastSocket;
-
+    :try_start_3
     new-instance v4, Ljava/net/InetSocketAddress;
 
     invoke-direct {v4, v1, v2}, Ljava/net/InetSocketAddress;-><init>(Ljava/net/InetAddress;I)V
@@ -4390,13 +4383,12 @@
 
     .line 339
     :cond_2
-    iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->ssdp:Ljava/net/MulticastSocket;
-
-    invoke-virtual {v0, v1}, Ljava/net/MulticastSocket;->joinGroup(Ljava/net/InetAddress;)V
+    invoke-virtual {v3, v1}, Ljava/net/MulticastSocket;->joinGroup(Ljava/net/InetAddress;)V
 
     :goto_1
     const/16 v0, 0x1000
 
+    .line 341
     new-array v1, v0, [B
 
     .line 342
@@ -4432,9 +4424,9 @@
 
     invoke-direct {v3, v4, v7, v5, v6}, Ljava/lang/String;-><init>([BIILjava/lang/String;)V
 
+    .line 346
     const-string v4, "M-SEARCH"
 
-    .line 346
     invoke-virtual {v3, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v4
@@ -4443,10 +4435,10 @@
 
     goto :goto_2
 
+    .line 347
     :cond_3
     const-string v4, "ST"
 
-    .line 347
     invoke-static {v3, v4}, Lcom/mcp2p/dlna/DlnaSender;->header(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
@@ -4466,8 +4458,8 @@
     move-result-object v2
 
     invoke-direct {p0, v3, v2}, Lcom/mcp2p/dlna/DlnaRenderer;->answerSearch(Ljava/lang/String;Ljava/net/SocketAddress;)V
-    :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
+    :try_end_3
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
 
     goto :goto_2
 
@@ -4479,14 +4471,14 @@
 
     if-nez v1, :cond_5
 
-    return-void
+    goto :goto_3
 
+    .line 353
     :cond_5
     const-string v1, "Mcp2pDlna"
 
     const-string v2, "SSDP del receptor reinici\u00e1ndose"
 
-    .line 353
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 354
@@ -4500,15 +4492,16 @@
     const-wide/16 v0, 0x1388
 
     .line 355
-    :try_start_3
+    :try_start_4
     invoke-static {v0, v1}, Ljava/lang/Thread;->sleep(J)V
-    :try_end_3
-    .catch Ljava/lang/InterruptedException; {:try_start_3 .. :try_end_3} :catch_2
+    :try_end_4
+    .catch Ljava/lang/InterruptedException; {:try_start_4 .. :try_end_4} :catch_2
 
     goto/16 :goto_0
 
     :catch_2
     :cond_7
+    :goto_3
     return-void
 .end method
 
@@ -4577,36 +4570,36 @@
     .line 154
     iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->pool:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda2;
+    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$5;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda2;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$5;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
     .line 155
     iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->pool:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda3;
+    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$6;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda3;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$6;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
     .line 156
     iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->pool:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda4;
+    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$7;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda4;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$7;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
     .line 157
     iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->app:Landroid/app/Application;
 
-    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda5;
+    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$8;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda5;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$8;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
 
     invoke-static {v0, v1}, Lcom/mcp2p/dlna/Net;->watchNetworks(Landroid/content/Context;Ljava/lang/Runnable;)V
 
@@ -4625,17 +4618,17 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->httpPort:I
+    iget p0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->httpPort:I
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    const-string v1, "Mcp2pDlna"
+    const-string v0, "Mcp2pDlna"
 
-    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     return-void
 .end method
@@ -4665,7 +4658,7 @@
 
     if-eqz v0, :cond_1
 
-    return-void
+    goto :goto_0
 
     .line 114
     :cond_1
@@ -4682,8 +4675,6 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_1
-
     :cond_2
     :goto_0
     return-void
@@ -4691,14 +4682,13 @@
     :catchall_0
     move-exception p0
 
+    .line 117
     const-string v0, "Mcp2pDlna"
 
     const-string v1, "No se pudo iniciar el receptor DLNA"
 
-    .line 117
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_1
     return-void
 .end method
 
@@ -4708,9 +4698,9 @@
     .line 287
     iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->main:Landroid/os/Handler;
 
-    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda1;
+    new-instance v1, Lcom/mcp2p/dlna/DlnaRenderer$0;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda1;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/dlna/DlnaRenderer$0;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -4733,7 +4723,7 @@
 .end method
 
 .method private usn(Ljava/lang/String;)Ljava/lang/String;
-    .locals 2
+    .locals 1
 
     .line 305
     iget-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->uuid:Ljava/lang/String;
@@ -4742,33 +4732,30 @@
 
     move-result v0
 
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->uuid:Ljava/lang/String;
+
     if-eqz v0, :cond_0
 
-    iget-object p1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->uuid:Ljava/lang/String;
-
-    goto :goto_0
+    return-object p0
 
     :cond_0
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->uuid:Ljava/lang/String;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p0, "::"
 
-    const-string v1, "::"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object p0
 
-    :goto_0
-    return-object p1
+    return-object p0
 .end method
 
 
@@ -4785,9 +4772,10 @@
 .method synthetic lambda$launchPlayer$0$com-mcp2p-dlna-DlnaRenderer(Landroid/content/Intent;)V
     .locals 4
 
-    .line 0
+    .line 223
     const-string v0, "Mcp2pDlna"
 
+    .line 0
     const-string v1, "DLNA: reproduciendo "
 
     .line 223
@@ -4817,9 +4805,9 @@
     .line 225
     iput-boolean v2, p0, Lcom/mcp2p/dlna/DlnaRenderer;->launchedByUs:Z
 
+    .line 226
     const-string v2, "TRANSITIONING"
 
-    .line 226
     iput-object v2, p0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
     .line 227
@@ -4827,9 +4815,9 @@
 
     invoke-virtual {v2, p1}, Landroid/app/Application;->startActivity(Landroid/content/Intent;)V
 
+    .line 228
     const-string v2, "com.mcp2p.app.extra.P2P_INPUT"
 
-    .line 228
     invoke-virtual {p1, v2}, Landroid/content/Intent;->hasExtra(Ljava/lang/String;)Z
 
     move-result p1
@@ -4852,22 +4840,21 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    goto :goto_1
+    return-void
 
     :catch_0
     move-exception p1
 
+    .line 230
     const-string v1, "STOPPED"
 
-    .line 230
     iput-object v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
-    const-string v1, "No se pudo abrir el reproductor"
-
     .line 231
-    invoke-static {v0, v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    const-string p0, "No se pudo abrir el reproductor"
 
-    :goto_1
+    invoke-static {v0, p0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
     return-void
 .end method
 
@@ -4913,10 +4900,9 @@
 .method synthetic lambda$requestPlay$3$com-mcp2p-dlna-DlnaRenderer(Landroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 0
+    .line 277
     const-string p1, "STOPPED"
 
-    .line 277
     iput-object p1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
     return-void
@@ -4925,10 +4911,9 @@
 .method synthetic lambda$requestPlay$4$com-mcp2p-dlna-DlnaRenderer(Landroid/content/DialogInterface;)V
     .locals 0
 
-    .line 0
+    .line 278
     const-string p1, "STOPPED"
 
-    .line 278
     iput-object p1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
     return-void
@@ -4973,10 +4958,10 @@
 
     invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
 
+    .line 268
     :cond_1
     const-string v1, "TRANSITIONING"
 
-    .line 268
     iput-object v1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
     .line 269
@@ -5018,42 +5003,42 @@
 
     move-result-object p2
 
-    new-instance v0, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda7;
+    new-instance v0, Lcom/mcp2p/dlna/DlnaRenderer$1;
 
-    invoke-direct {v0, p0, p3}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda7;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;)V
-
-    const-string v1, "Reproducir"
+    invoke-direct {v0, p0, p3}, Lcom/mcp2p/dlna/DlnaRenderer$1;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;)V
 
     .line 272
+    const-string v1, "Reproducir"
+
     invoke-virtual {p2, v1, v0}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p2
 
-    new-instance v0, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda8;
+    new-instance v0, Lcom/mcp2p/dlna/DlnaRenderer$2;
 
-    invoke-direct {v0, p0, p1, p3}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda8;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;Ljava/lang/String;)V
-
-    const-string p1, "Permitir siempre"
+    invoke-direct {v0, p0, p1, p3}, Lcom/mcp2p/dlna/DlnaRenderer$2;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 273
+    const-string p1, "Permitir siempre"
+
     invoke-virtual {p2, p1, v0}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    new-instance p2, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda9;
+    new-instance p2, Lcom/mcp2p/dlna/DlnaRenderer$3;
 
-    invoke-direct {p2, p0}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda9;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
-
-    const-string p3, "Rechazar"
+    invoke-direct {p2, p0}, Lcom/mcp2p/dlna/DlnaRenderer$3;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
 
     .line 277
+    const-string p3, "Rechazar"
+
     invoke-virtual {p1, p3, p2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    new-instance p2, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda10;
+    new-instance p2, Lcom/mcp2p/dlna/DlnaRenderer$4;
 
-    invoke-direct {p2, p0}, Lcom/mcp2p/dlna/DlnaRenderer$$ExternalSyntheticLambda10;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
+    invoke-direct {p2, p0}, Lcom/mcp2p/dlna/DlnaRenderer$4;-><init>(Lcom/mcp2p/dlna/DlnaRenderer;)V
 
     .line 278
     invoke-virtual {p1, p2}, Landroid/app/AlertDialog$Builder;->setOnCancelListener(Landroid/content/DialogInterface$OnCancelListener;)Landroid/app/AlertDialog$Builder;
@@ -5071,18 +5056,18 @@
     invoke-virtual {p1}, Landroid/app/AlertDialog;->show()V
 
     .line 281
-    iget-object p1, p0, Lcom/mcp2p/dlna/DlnaRenderer;->pendingDialog:Landroid/app/AlertDialog;
+    iget-object p0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->pendingDialog:Landroid/app/AlertDialog;
 
-    const/4 p2, -0x1
+    const/4 p1, -0x1
 
-    invoke-virtual {p1, p2}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+    invoke-virtual {p0, p1}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
 
-    move-result-object p1
+    move-result-object p0
 
-    if-eqz p1, :cond_2
+    if-eqz p0, :cond_2
 
     .line 282
-    invoke-virtual {p1}, Landroid/widget/Button;->requestFocus()Z
+    invoke-virtual {p0}, Landroid/widget/Button;->requestFocus()Z
 
     :cond_2
     return-void
@@ -5090,25 +5075,25 @@
     .line 264
     :cond_3
     :goto_0
-    new-instance p2, Ljava/lang/StringBuilder;
+    new-instance p0, Ljava/lang/StringBuilder;
 
-    const-string p3, "Env\u00edo DLNA de "
+    const-string p2, "Env\u00edo DLNA de "
 
-    invoke-direct {p2, p3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {p0, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string p1, " ignorado: McP2P-TV no est\u00e1 en primer plano"
 
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object p0
 
-    const-string p2, "Mcp2pDlna"
+    const-string p1, "Mcp2pDlna"
 
-    invoke-static {p2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     return-void
 .end method
@@ -5142,9 +5127,9 @@
     .line 290
     iput-boolean v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->launchedByUs:Z
 
+    .line 291
     const-string v0, "STOPPED"
 
-    .line 291
     iput-object v0, p0, Lcom/mcp2p/dlna/DlnaRenderer;->state:Ljava/lang/String;
 
     return-void

@@ -29,31 +29,31 @@
 .end method
 
 .method static check(Landroid/content/Context;Z)Z
-    .locals 18
+    .locals 21
 
     move-object/from16 v0, p0
 
+    .line 351
     const-string v1, "https://telegra.ph/Agenda-deportiva-la-flotilla-"
 
     const/4 v2, 0x0
 
-    .line 351
     :try_start_0
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v3
     :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
     const-wide/16 v5, 0x0
 
+    .line 352
     const-string v7, "agenda_at"
 
     if-nez p1, :cond_0
 
-    .line 352
     :try_start_1
-    invoke-static/range {p0 .. p0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v8
 
@@ -100,21 +100,24 @@
 
     const/4 v15, 0x2
 
-    new-array v5, v15, [Ljava/lang/Object;
-
     invoke-virtual {v8, v15}, Ljava/util/Calendar;->get(I)I
 
-    move-result v6
+    move-result v16
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    const/4 v12, 0x1
+    move/from16 v17, v2
 
-    add-int/2addr v6, v12
+    const/4 v2, 0x1
 
-    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    add-int/lit8 v16, v16, 0x1
 
-    move-result-object v6
+    move-wide/from16 v18, v5
 
-    aput-object v6, v5, v2
+    :try_start_2
+    invoke-static/range {v16 .. v16}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
 
     invoke-virtual {v8, v10}, Ljava/util/Calendar;->get(I)I
 
@@ -124,7 +127,9 @@
 
     move-result-object v6
 
-    aput-object v6, v5, v12
+    filled-new-array {v5, v6}, [Ljava/lang/Object;
+
+    move-result-object v5
 
     invoke-static {v13, v14, v5}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -135,89 +140,85 @@
 
     const-string v13, "Lista %02d/%02d/%d"
 
-    const/4 v14, 0x3
-
-    new-array v12, v14, [Ljava/lang/Object;
-
     invoke-virtual {v8, v10}, Ljava/util/Calendar;->get(I)I
 
-    move-result v17
+    move-result v14
 
-    invoke-static/range {v17 .. v17}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v14}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v17
-
-    aput-object v17, v12, v2
+    move-result-object v14
 
     .line 359
     invoke-virtual {v8, v15}, Ljava/util/Calendar;->get(I)I
 
-    move-result v17
+    move-result v16
 
-    const/4 v10, 0x1
+    add-int/lit8 v16, v16, 0x1
 
-    add-int/lit8 v17, v17, 0x1
+    move/from16 p1, v15
 
-    invoke-static/range {v17 .. v17}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static/range {v16 .. v16}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v16
+    move-result-object v15
 
-    aput-object v16, v12, v10
+    invoke-virtual {v8, v2}, Ljava/util/Calendar;->get(I)I
 
-    invoke-virtual {v8, v10}, Ljava/util/Calendar;->get(I)I
+    move-result v16
 
-    move-result v17
+    move/from16 v20, v2
 
-    invoke-static/range {v17 .. v17}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static/range {v16 .. v16}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v10
+    move-result-object v2
 
-    aput-object v10, v12, v15
+    filled-new-array {v14, v15, v2}, [Ljava/lang/Object;
+
+    move-result-object v2
 
     .line 358
-    invoke-static {v6, v13, v12}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v6, v13, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 360
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v6
 
-    .line 360
-    new-instance v10, Ljava/lang/StringBuilder;
+    invoke-static {v6}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->download(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object v6
 
-    invoke-virtual {v10, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v10, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v10
-
-    invoke-static {v10}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->download(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v10
-
-    if-eqz v10, :cond_2
-
-    const-string v12, "acestream://"
+    if-eqz v6, :cond_2
 
     .line 361
-    invoke-virtual {v10, v12}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    const-string v13, "acestream://"
 
-    move-result v12
+    invoke-virtual {v6, v13}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    if-eqz v12, :cond_2
+    move-result v13
+
+    if-eqz v13, :cond_2
 
     .line 362
-    invoke-static {v10}, Lcom/mcp2p/tv/HomeScreen$AgendaSync;->parse(Ljava/lang/String;)Ljava/util/ArrayList;
+    invoke-static {v6}, Lcom/mcp2p/tv/HomeScreen$AgendaSync;->parse(Ljava/lang/String;)Ljava/util/ArrayList;
 
-    move-result-object v10
+    move-result-object v6
 
     .line 363
-    invoke-virtual {v10}, Ljava/util/ArrayList;->isEmpty()Z
+    invoke-virtual {v6}, Ljava/util/ArrayList;->isEmpty()Z
 
-    move-result v12
+    move-result v13
 
-    if-nez v12, :cond_2
+    if-nez v13, :cond_2
 
     .line 364
     new-instance v11, Ljava/lang/StringBuilder;
@@ -241,171 +242,133 @@
     .line 365
     invoke-virtual {v11}, Ljava/lang/Long;->longValue()J
 
-    move-result-wide v11
+    move-result-wide v13
 
-    invoke-static {v0, v11, v12}, Lcom/mcp2p/tv/HomeScreen;->deletePlaylist(Landroid/content/Context;J)V
+    invoke-static {v0, v13, v14}, Lcom/mcp2p/tv/HomeScreen;->deletePlaylist(Landroid/content/Context;J)V
 
+    .line 366
     :cond_1
     const-string v11, "S3.a"
 
-    .line 366
     invoke-static {v11}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v11
 
-    const-string v12, "e"
-
-    const/4 v13, 0x4
-
-    new-array v14, v13, [Ljava/lang/Class;
-
     .line 367
-    const-class v13, Landroid/content/Context;
+    const-string v13, "e"
 
-    aput-object v13, v14, v2
+    new-array v12, v12, [Ljava/lang/Class;
 
-    const-class v13, Ljava/lang/String;
+    const-class v14, Landroid/content/Context;
 
-    const/16 v16, 0x1
+    aput-object v14, v12, v17
 
-    aput-object v13, v14, v16
+    const-class v14, Ljava/lang/String;
 
-    const-class v13, Ljava/lang/String;
+    aput-object v14, v12, v20
 
-    aput-object v13, v14, v15
+    const-class v14, Ljava/lang/String;
 
-    sget-object v13, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
+    aput-object v14, v12, p1
 
-    const/16 v17, 0x3
+    sget-object v14, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
 
-    aput-object v13, v14, v17
+    const/4 v15, 0x3
 
-    invoke-virtual {v11, v12, v14}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    aput-object v14, v12, v15
+
+    invoke-virtual {v11, v13, v12}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v12
 
-    const/4 v13, 0x4
+    new-instance v13, Ljava/lang/StringBuilder;
 
-    new-array v13, v13, [Ljava/lang/Object;
+    invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
 
-    aput-object v0, v13, v2
+    invoke-virtual {v13, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const/4 v14, 0x1
+    invoke-virtual {v13, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    aput-object v6, v13, v14
-
-    new-instance v6, Ljava/lang/StringBuilder;
-
-    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v6, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v13}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v5
-
-    aput-object v5, v13, v15
-
-    const-wide/16 v5, 0x0
 
     .line 368
-    invoke-static {v5, v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    invoke-static/range {v18 .. v19}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    move-result-object v14
+    move-result-object v13
 
-    const/4 v5, 0x3
+    filled-new-array {v0, v2, v5, v13}, [Ljava/lang/Object;
 
-    aput-object v14, v13, v5
+    move-result-object v2
 
-    const/4 v6, 0x0
+    const/4 v5, 0x0
 
-    invoke-virtual {v12, v6, v13}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v12, v5, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v12
+    move-result-object v2
 
-    check-cast v12, Ljava/lang/Long;
+    check-cast v2, Ljava/lang/Long;
 
     .line 367
-    invoke-virtual {v12}, Ljava/lang/Long;->longValue()J
-
-    move-result-wide v12
-
-    const-string v14, "a"
-
-    new-array v6, v5, [Ljava/lang/Class;
+    invoke-virtual {v2}, Ljava/lang/Long;->longValue()J
 
     .line 369
-    const-class v5, Landroid/content/Context;
+    const-string v12, "a"
 
-    aput-object v5, v6, v2
+    new-array v13, v15, [Ljava/lang/Class;
 
-    sget-object v5, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
+    const-class v14, Landroid/content/Context;
 
-    const/16 v16, 0x1
+    aput-object v14, v13, v17
 
-    aput-object v5, v6, v16
+    sget-object v14, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
 
-    const-class v5, Ljava/util/ArrayList;
+    aput-object v14, v13, v20
 
-    aput-object v5, v6, v15
+    const-class v14, Ljava/util/ArrayList;
 
-    invoke-virtual {v11, v14, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    aput-object v14, v13, p1
 
-    move-result-object v5
-
-    const/4 v6, 0x3
-
-    new-array v6, v6, [Ljava/lang/Object;
-
-    aput-object v0, v6, v2
-
-    invoke-static {v12, v13}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    invoke-virtual {v11, v12, v13}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v11
 
-    const/4 v12, 0x1
+    filled-new-array {v0, v2, v6}, [Ljava/lang/Object;
 
-    aput-object v11, v6, v12
+    move-result-object v2
 
-    aput-object v10, v6, v15
+    invoke-virtual {v11, v5, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    const/4 v10, 0x0
+    move/from16 v2, v20
 
-    invoke-virtual {v5, v10, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    const/4 v5, 0x5
-
-    const/4 v6, 0x1
-
-    const/4 v11, 0x1
+    move v11, v2
 
     goto :goto_1
 
     :cond_2
-    const/4 v5, 0x5
-
-    const/4 v6, 0x1
+    move/from16 v2, v20
 
     .line 373
     :goto_1
-    invoke-virtual {v8, v5, v6}, Ljava/util/Calendar;->add(II)V
+    invoke-virtual {v8, v10, v2}, Ljava/util/Calendar;->add(II)V
 
     add-int/lit8 v9, v9, 0x1
 
-    move v10, v5
+    move/from16 v2, v17
 
-    const-wide/16 v5, 0x0
+    move-wide/from16 v5, v18
 
     goto/16 :goto_0
 
-    .line 375
     :cond_3
-    invoke-static/range {p0 .. p0}, Lcom/mcp2p/tv/HomeScreen$AgendaSync;->pruneOld(Landroid/content/Context;)V
+    move/from16 v17, v2
+
+    .line 375
+    invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen$AgendaSync;->pruneOld(Landroid/content/Context;)V
 
     .line 376
-    invoke-static/range {p0 .. p0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
 
@@ -418,22 +381,30 @@
     move-result-object v0
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
     return v11
 
     :catchall_0
     move-exception v0
 
-    const-string v1, "Mcp2pHome"
+    goto :goto_2
 
-    const-string v3, "No se pudo sincronizar la agenda"
+    :catchall_1
+    move-exception v0
+
+    move/from16 v17, v2
 
     .line 379
-    invoke-static {v1, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :goto_2
+    const-string v1, "Mcp2pHome"
 
-    return v2
+    const-string v2, "No se pudo sincronizar la agenda"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    return v17
 .end method
 
 .method static findBySource(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/Long;
@@ -529,38 +500,72 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
+    .line 426
     const-string v1, "W3.c"
 
-    .line 426
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
 
-    const-class v2, Ljava/lang/String;
+    const/4 v2, 0x7
+
+    new-array v2, v2, [Ljava/lang/Class;
 
     const-class v3, Ljava/lang/String;
 
-    sget-object v4, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+    const/4 v4, 0x0
+
+    .line 436
+    invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v7
+
+    .line 426
+    aput-object v3, v2, v4
+
+    const-class v3, Ljava/lang/String;
+
+    const/4 v4, 0x1
+
+    aput-object v3, v2, v4
+
+    const/4 v3, 0x2
+
+    sget-object v5, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    aput-object v5, v2, v3
+
+    const/4 v3, 0x3
 
     const-class v5, Ljava/lang/String;
 
-    const-class v6, Ljava/lang/String;
+    aput-object v5, v2, v3
 
-    const-class v7, Ljava/lang/String;
+    const/4 v3, 0x4
 
-    sget-object v8, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+    const-class v5, Ljava/lang/String;
 
-    filled-new-array/range {v2 .. v8}, [Ljava/lang/Class;
+    aput-object v5, v2, v3
 
-    move-result-object v2
+    const/4 v3, 0x5
+
+    const-class v5, Ljava/lang/String;
+
+    aput-object v5, v2, v3
+
+    const/4 v3, 0x6
+
+    sget-object v5, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    aput-object v5, v2, v3
 
     invoke-virtual {v1, v2}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
     move-result-object v1
 
+    .line 428
     const-string v2, "(?s)<p>(.*?)</p>"
 
-    .line 428
     invoke-static {v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object v2
@@ -569,192 +574,181 @@
 
     move-result-object p0
 
+    .line 429
     const-string v2, ""
 
     move-object v3, v2
 
-    move-object v4, v3
+    move-object v12, v3
 
-    move-object v5, v4
+    move-object v13, v12
 
     .line 430
     :cond_0
     :goto_0
     invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
 
-    move-result v6
+    move-result v5
 
-    if-eqz v6, :cond_7
-
-    const/4 v6, 0x1
+    if-eqz v5, :cond_7
 
     .line 431
-    invoke-virtual {p0, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    invoke-virtual {p0, v4}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    const-string v6, "<[^>]+>"
+
+    invoke-virtual {v5, v6, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v5}, Lcom/mcp2p/tv/HomeScreen$AgendaSync;->unescape(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v6
-
-    const-string v7, "<[^>]+>"
-
-    invoke-virtual {v6, v7, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-static {v6}, Lcom/mcp2p/tv/HomeScreen$AgendaSync;->unescape(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v8
-
-    const-string v6, "acestream://"
 
     .line 432
-    invoke-virtual {v8, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    const-string v5, "acestream://"
 
-    move-result v6
+    invoke-virtual {v6, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    if-eqz v6, :cond_4
+    move-result v5
+
+    if-eqz v5, :cond_4
 
     .line 433
-    new-instance v6, Ljava/lang/StringBuilder;
+    new-instance v5, Ljava/lang/StringBuilder;
 
-    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v7
+    move-result v8
 
-    if-eqz v7, :cond_1
+    if-eqz v8, :cond_1
 
-    move-object v7, v2
+    move-object v8, v2
 
     goto :goto_1
 
     :cond_1
-    new-instance v7, Ljava/lang/StringBuilder;
+    new-instance v8, Ljava/lang/StringBuilder;
 
     const-string v9, " "
 
-    invoke-direct {v7, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v8
 
     :goto_1
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v7
+    move-result v8
 
-    if-eqz v7, :cond_2
+    if-eqz v8, :cond_2
 
-    move-object v7, v2
+    move-object v8, v2
 
     goto :goto_2
 
     :cond_2
-    new-instance v7, Ljava/lang/StringBuilder;
+    new-instance v8, Ljava/lang/StringBuilder;
 
     const-string v9, " \u00b7 "
 
-    invoke-direct {v7, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v8
 
     :goto_2
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v5
 
     .line 434
-    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v5
 
     .line 435
-    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v7
+    move-result v8
 
-    if-eqz v7, :cond_3
+    if-eqz v8, :cond_3
 
-    const-string v6, "Evento"
-
-    :cond_3
-    move-object v7, v6
-
-    const/4 v6, 0x0
+    const-string v5, "Evento"
 
     .line 436
-    invoke-static {v6}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    :cond_3
+    const-string v10, "Agenda"
 
-    move-result-object v9
+    const-string v8, ""
 
-    const-string v10, ""
+    const-string v9, ""
 
-    const-string v11, ""
+    move-object v11, v7
 
-    const-string v12, "Agenda"
+    filled-new-array/range {v5 .. v11}, [Ljava/lang/Object;
 
-    invoke-static {v6}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move-result-object v5
 
-    move-result-object v13
+    invoke-virtual {v1, v5}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
 
-    filled-new-array/range {v7 .. v13}, [Ljava/lang/Object;
+    move-result-object v5
 
-    move-result-object v6
+    invoke-virtual {v0, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    invoke-virtual {v1, v6}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v6
-
-    invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto/16 :goto_0
-
-    :cond_4
-    const-string v6, "(?s).*\\d{2}:\\d{2}\\s*\\|.*"
+    goto :goto_0
 
     .line 437
-    invoke-virtual {v8, v6}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+    :cond_4
+    const-string v5, "(?s).*\\d{2}:\\d{2}\\s*\\|.*"
 
-    move-result v6
+    invoke-virtual {v6, v5}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
-    if-eqz v6, :cond_5
+    move-result v5
 
-    move-object v4, v2
+    if-eqz v5, :cond_5
 
-    move-object v5, v4
+    move-object v12, v2
 
-    move-object v3, v8
+    move-object v13, v12
+
+    move-object v3, v6
 
     goto/16 :goto_0
 
-    :cond_5
-    const-string v6, "\ud83d\udcfa"
-
     .line 439
-    invoke-virtual {v8, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    :cond_5
+    const-string v5, "\ud83d\udcfa"
 
-    move-result v7
+    invoke-virtual {v6, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    if-eqz v7, :cond_6
+    move-result v8
+
+    if-eqz v8, :cond_6
 
     .line 440
-    invoke-virtual {v8, v6, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    invoke-virtual {v6, v5, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v5
 
@@ -766,21 +760,21 @@
 
     invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v13
 
     goto/16 :goto_0
 
-    :cond_6
-    const-string v6, "\ud83c\udd9a"
-
     .line 441
-    invoke-virtual {v8, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    :cond_6
+    const-string v5, "\ud83c\udd9a"
 
-    move-result v6
+    invoke-virtual {v6, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    if-eqz v6, :cond_0
+    move-result v5
 
-    move-object v4, v8
+    if-eqz v5, :cond_0
+
+    move-object v12, v6
 
     goto/16 :goto_0
 
@@ -989,11 +983,11 @@
 .method static unescape(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
+    .line 449
     const-string v0, "&amp;"
 
     const-string v1, "&"
 
-    .line 449
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0

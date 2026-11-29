@@ -96,20 +96,20 @@
     :catchall_0
     move-exception v0
 
+    .line 531
     const-string v1, "Mcp2pTvFocus"
 
     const-string v2, "Puntero (ignorado)"
 
-    .line 531
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 533
     :goto_0
     invoke-super {p0, p1}, Lcom/mcp2p/tv/WindowCallbackWrapper;->dispatchGenericMotionEvent(Landroid/view/MotionEvent;)Z
 
-    move-result p1
+    move-result p0
 
-    return p1
+    return p0
 .end method
 
 .method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
@@ -127,25 +127,25 @@
 
     if-eqz v0, :cond_0
 
-    const/4 p1, 0x1
+    const/4 p0, 0x1
 
-    return p1
+    return p0
 
     :catchall_0
     move-exception v0
 
+    .line 515
     const-string v1, "Mcp2pTvFocus"
 
     const-string v2, "Tecla MEN\u00da (ignorado)"
 
-    .line 515
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 517
     :cond_0
     invoke-super {p0, p1}, Lcom/mcp2p/tv/WindowCallbackWrapper;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 
-    move-result p1
+    move-result p0
 
-    return p1
+    return p0
 .end method

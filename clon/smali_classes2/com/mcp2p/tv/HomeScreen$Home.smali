@@ -60,9 +60,9 @@
 
     iput-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->io:Ljava/util/concurrent/ExecutorService;
 
+    .line 795
     const-string v0, "id"
 
-    .line 795
     iput-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->pendingFocus:Ljava/lang/String;
 
     .line 798
@@ -273,9 +273,9 @@
 
     move-result-object p0
 
-    new-instance p2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda46;
+    new-instance p2, Lcom/mcp2p/tv/HomeScreen$Home$2;
 
-    invoke-direct {p2, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda46;-><init>(Ljava/lang/Runnable;)V
+    invoke-direct {p2, p1}, Lcom/mcp2p/tv/HomeScreen$Home$2;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {p0, p2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -296,11 +296,11 @@
 .method action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
     .locals 6
 
-    const/4 v2, 0x0
-
     const/16 v3, 0x42
 
     const/4 v5, 0x0
+
+    const/4 v2, 0x0
 
     move-object v0, p0
 
@@ -311,112 +311,112 @@
     .line 1123
     invoke-virtual/range {v0 .. v5}, Lcom/mcp2p/tv/HomeScreen$Home;->card(Ljava/lang/String;IILandroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)Landroid/widget/LinearLayout;
 
-    move-result-object p1
+    move-result-object p0
 
-    const/4 p4, 0x0
+    const/4 p1, 0x0
 
     .line 1124
-    invoke-virtual {p1, p4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {p0, p1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const/16 v0, 0x10
+    const/16 p4, 0x10
 
     .line 1125
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {p0, p4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/high16 v0, 0x41800000    # 16.0f
+    const/high16 p4, 0x41800000    # 16.0f
 
     .line 1126
-    invoke-virtual {p0, v0}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, p4}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v0
+    move-result p4
 
     const/high16 v1, 0x41600000    # 14.0f
 
-    invoke-virtual {p0, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v2
 
-    invoke-virtual {p1, v0, p4, v2, p4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {p0, p4, p1, v2, p1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 1127
-    invoke-virtual {p1, p3}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {p0, p3}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    const/high16 v0, 0x41880000    # 17.0f
+    const/high16 p4, 0x41880000    # 17.0f
 
     const v2, -0x56431a
 
     .line 1128
-    invoke-virtual {p0, p2, v0, v2, p4}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v0, p2, p4, v2, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object p2
 
-    const/16 v0, 0x11
+    const/16 p4, 0x11
 
     .line 1129
-    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {p2, p4}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1130
-    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+    new-instance p4, Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    invoke-direct {p4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     const v2, 0x247d6bff
 
     .line 1131
-    invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-virtual {p4, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     const/high16 v2, 0x41200000    # 10.0f
 
     .line 1132
-    invoke-virtual {p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v2
 
     int-to-float v2, v2
 
-    invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    invoke-virtual {p4, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     .line 1133
-    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p2, p4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1134
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance p4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v2, 0x42100000    # 36.0f
 
-    invoke-virtual {p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v3
 
-    invoke-virtual {p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v2
 
-    invoke-direct {v0, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {p4, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     const/high16 v2, 0x41400000    # 12.0f
 
     .line 1135
-    invoke-virtual {p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v2
 
-    iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v2, p4, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 1136
-    invoke-virtual {p1, p2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, p2, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     const p2, -0x110f08
 
-    const/4 v0, 0x1
+    const/4 p4, 0x1
 
     .line 1137
-    invoke-virtual {p0, p3, v1, p2, v0}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v0, p3, v1, p2, p4}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object p2
 
     .line 1138
-    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {p2, p4}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 1139
     sget-object p3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
@@ -426,15 +426,15 @@
     .line 1140
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v0, -0x2
+    const/4 p4, -0x2
 
-    const/high16 v1, 0x3f800000    # 1.0f
+    const/high16 v0, 0x3f800000    # 1.0f
 
-    invoke-direct {p3, p4, v0, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {p3, p1, p4, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {p1, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    return-object p1
+    return-object p0
 .end method
 
 .method addList(I)V
@@ -452,25 +452,25 @@
     if-lt v0, v1, :cond_0
 
     .line 1319
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    const-string v0, "Ya tienes 4 listas en el Inicio: quita una (MEN\u00da sobre la lista) para a\u00f1adir otra"
+    const-string p1, "Ya tienes 4 listas en el Inicio: quita una (MEN\u00da sobre la lista) para a\u00f1adir otra"
 
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
     return-void
 
     .line 1322
     :cond_0
-    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-static {v0, p1}, Lcom/mcp2p/tv/HomeScreen;->importList(Landroid/app/Activity;I)V
+    invoke-static {p0, p1}, Lcom/mcp2p/tv/HomeScreen;->importList(Landroid/app/Activity;I)V
 
     return-void
 .end method
@@ -575,22 +575,22 @@
 
     invoke-virtual {v5, v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    .line 1019
     const-string v4, "OK"
 
-    .line 1019
     invoke-virtual {p0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->key(Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v4
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    .line 1020
     const-string v4, "Abrir"
 
     const/high16 v6, 0x41380000    # 11.5f
 
     const v7, -0xa29d86
 
-    .line 1020
     invoke-virtual {p0, v4, v6, v7, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v4
@@ -604,18 +604,18 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    .line 1022
     const-string v4, "MEN\u00da"
 
-    .line 1022
     invoke-virtual {p0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->key(Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v4
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    .line 1023
     const-string v4, "Opciones"
 
-    .line 1023
     invoke-virtual {p0, v4, v6, v7, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v4
@@ -629,18 +629,18 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    .line 1025
     const-string v2, "ATR\u00c1S"
 
-    .line 1025
     invoke-virtual {p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->key(Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    .line 1026
     const-string v2, "Salir"
 
-    .line 1026
     invoke-virtual {p0, v2, v6, v7, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v1
@@ -652,9 +652,9 @@
 
     invoke-virtual {p0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v2
+    move-result p0
 
-    invoke-direct {v1, v8, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v1, v8, p0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v5, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -744,9 +744,9 @@
     :cond_0
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
+    .line 920
     const-string v4, "McP2P"
 
-    .line 920
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 921
@@ -780,9 +780,9 @@
     invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 925
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda27;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$5;
 
-    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda27;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$5;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-string v3, "\u2302"
 
@@ -795,9 +795,9 @@
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 926
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda28;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$6;
 
-    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda28;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$6;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-string v3, "\u2630"
 
@@ -810,9 +810,9 @@
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 927
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda29;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$7;
 
-    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda29;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$7;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-string v3, "\u2661"
 
@@ -825,9 +825,9 @@
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 928
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda30;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$8;
 
-    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda30;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$8;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-string v3, "\u25b6"
 
@@ -840,9 +840,9 @@
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 929
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda31;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$9;
 
-    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda31;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$9;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-string v3, "\u2708"
 
@@ -871,9 +871,9 @@
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 932
-    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda32;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$10;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda32;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$10;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-string v2, "\u2699"
 
@@ -881,9 +881,9 @@
 
     invoke-virtual {p0, v2, v3, v5, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->nav(Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/view/View;
 
-    move-result-object v1
+    move-result-object p0
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v0, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     return-object v0
 .end method
@@ -965,13 +965,13 @@
     .line 991
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    .line 992
     const-string v4, "\u00bfQu\u00e9 quieres ver?"
 
     const/high16 v5, 0x41480000    # 12.5f
 
     const v6, -0x726d56
 
-    .line 992
     invoke-virtual {p0, v4, v5, v6, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v4
@@ -1002,17 +1002,17 @@
     .line 996
     new-instance v1, Landroid/widget/TextClock;
 
-    iget-object v3, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-direct {v1, v3}, Landroid/widget/TextClock;-><init>(Landroid/content/Context;)V
-
-    const-string v3, "HH:mm"
+    invoke-direct {v1, p0}, Landroid/widget/TextClock;-><init>(Landroid/content/Context;)V
 
     .line 997
-    invoke-virtual {v1, v3}, Landroid/widget/TextClock;->setFormat24Hour(Ljava/lang/CharSequence;)V
+    const-string p0, "HH:mm"
+
+    invoke-virtual {v1, p0}, Landroid/widget/TextClock;->setFormat24Hour(Ljava/lang/CharSequence;)V
 
     .line 998
-    invoke-virtual {v1, v3}, Landroid/widget/TextClock;->setFormat12Hour(Ljava/lang/CharSequence;)V
+    invoke-virtual {v1, p0}, Landroid/widget/TextClock;->setFormat12Hour(Ljava/lang/CharSequence;)V
 
     .line 999
     invoke-virtual {v1, v6}, Landroid/widget/TextClock;->setTextColor(I)V
@@ -1151,9 +1151,9 @@
     :goto_1
     invoke-virtual {p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result p2
+    move-result p0
 
-    iput p2, p1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput p0, p1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 1091
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
@@ -1214,42 +1214,42 @@
 
     move-result-object v1
 
-    iget-object v2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-virtual {v1, v2}, Landroid/content/ClipData$Item;->coerceToText(Landroid/content/Context;)Ljava/lang/CharSequence;
+    invoke-virtual {v1, p0}, Landroid/content/ClipData$Item;->coerceToText(Landroid/content/Context;)Ljava/lang/CharSequence;
 
-    move-result-object v1
+    move-result-object p0
 
-    if-nez v1, :cond_2
+    if-nez p0, :cond_2
 
-    const-string v1, ""
+    .line 1585
+    const-string p0, ""
 
     goto :goto_0
 
-    .line 1585
     :cond_2
-    invoke-interface {v1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+    invoke-interface {p0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object p0
 
-    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object p0
 
     .line 1586
     :goto_0
-    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v2
+    move-result v1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    if-eqz v2, :cond_3
+    if-eqz v1, :cond_3
 
-    goto :goto_1
+    return-object v0
 
     :cond_3
-    move-object v0, v1
+    return-object p0
 
     :catchall_0
     :cond_4
@@ -1258,32 +1258,32 @@
 .end method
 
 .method colorFor(Ljava/lang/String;)I
-    .locals 2
+    .locals 1
 
-    const/16 v0, 0xc
-
-    new-array v1, v0, [I
+    const/16 p0, 0xc
 
     .line 1310
-    fill-array-data v1, :array_0
+    new-array v0, p0, [I
+
+    fill-array-data v0, :array_0
 
     if-nez p1, :cond_0
 
+    .line 1312
     const-string p1, ""
 
-    .line 1312
     :cond_0
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
 
     move-result p1
 
-    invoke-static {p1, v0}, Ljava/lang/Math;->floorMod(II)I
+    invoke-static {p1, p0}, Ljava/lang/Math;->floorMod(II)I
 
-    move-result p1
+    move-result p0
 
-    aget p1, v1, p1
+    aget p0, v0, p0
 
-    return p1
+    return p0
 
     :array_0
     .array-data 4
@@ -1369,25 +1369,25 @@
 
     move-result-object v0
 
-    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda5;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$47;
 
-    invoke-direct {v1, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda5;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
-
-    const-string p1, "Quitar"
+    invoke-direct {v1, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$47;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
     .line 1442
-    invoke-virtual {v0, p1, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    const-string p0, "Quitar"
 
-    move-result-object p1
+    invoke-virtual {v0, p0, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
 
     .line 1458
-    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
 .end method
 
 .method dashed()Landroid/graphics/drawable/GradientDrawable;
-    .locals 5
+    .locals 4
 
     .line 1290
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
@@ -1435,13 +1435,13 @@
 
     invoke-virtual {p0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v3
+    move-result p0
 
-    int-to-float v3, v3
+    int-to-float p0, p0
 
-    const v4, -0xdbd7c1
+    const v3, -0xdbd7c1
 
-    invoke-virtual {v0, v1, v4, v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(IIFF)V
+    invoke-virtual {v0, v1, v3, v2, p0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(IIFF)V
 
     return-object v0
 .end method
@@ -1504,33 +1504,33 @@
 
     invoke-virtual {v2, v3, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
+    .line 1305
     new-array v0, v1, [I
 
-    .line 1305
     invoke-virtual {p0}, Lcom/mcp2p/tv/HomeScreen$Home;->dashed()Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v1
+    move-result-object p0
 
-    invoke-virtual {v2, v0, v1}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v2, v0, p0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
     return-object v2
 .end method
 
 .method dp(F)I
-    .locals 1
+    .locals 0
 
     .line 803
-    iget v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->d:F
+    iget p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->d:F
 
-    mul-float/2addr p1, v0
+    mul-float/2addr p1, p0
 
-    const/high16 v0, 0x3f000000    # 0.5f
+    const/high16 p0, 0x3f000000    # 0.5f
 
-    add-float/2addr p1, v0
+    add-float/2addr p1, p0
 
-    float-to-int p1, p1
+    float-to-int p0, p1
 
-    return p1
+    return p0
 .end method
 
 .method favCard(Lcom/mcp2p/tv/HomeScreen$FavItem;)Landroid/view/View;
@@ -1559,61 +1559,61 @@
 
     move-result-object v3
 
+    new-instance v6, Lcom/mcp2p/tv/HomeScreen$Home$40;
+
+    invoke-direct {v6, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$40;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
+
+    new-instance v7, Lcom/mcp2p/tv/HomeScreen$Home$41;
+
+    invoke-direct {v7, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$41;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
+
     const/4 v4, 0x0
 
     const/16 v5, 0x64
-
-    new-instance v6, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda16;
-
-    invoke-direct {v6, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda16;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
-
-    new-instance v7, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda17;
-
-    invoke-direct {v7, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda17;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
 
     move-object v2, p0
 
     invoke-virtual/range {v2 .. v7}, Lcom/mcp2p/tv/HomeScreen$Home;->card(Ljava/lang/String;IILandroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)Landroid/widget/LinearLayout;
 
-    move-result-object v0
+    move-result-object p0
 
-    const/high16 v1, 0x41000000    # 8.0f
+    const/high16 v0, 0x41000000    # 8.0f
 
     .line 1258
-    invoke-virtual {p0, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v0}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v2
+    move-result v1
 
     const/high16 v3, 0x41200000    # 10.0f
 
-    invoke-virtual {p0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v4
 
-    invoke-virtual {p0, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v0}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v5
 
-    invoke-virtual {p0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v3
 
-    invoke-virtual {v0, v2, v4, v5, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {p0, v1, v4, v5, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
     .line 1259
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {p0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 1260
     iget-object v3, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->title:Ljava/lang/String;
 
-    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {p0, v3}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 1261
     new-instance v3, Landroid/widget/FrameLayout;
 
-    iget-object v4, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object v4, v2, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
     invoke-direct {v3, v4}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
@@ -1625,7 +1625,7 @@
     .line 1263
     iget-object v5, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->title:Ljava/lang/String;
 
-    invoke-virtual {p0, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->colorFor(Ljava/lang/String;)I
+    invoke-virtual {v2, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->colorFor(Ljava/lang/String;)I
 
     move-result v5
 
@@ -1634,7 +1634,7 @@
     const/high16 v5, 0x41300000    # 11.0f
 
     .line 1264
-    invoke-virtual {p0, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v5
 
@@ -1646,7 +1646,7 @@
     invoke-virtual {v3, v4}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1266
-    invoke-virtual {v3, v2}, Landroid/widget/FrameLayout;->setClipToOutline(Z)V
+    invoke-virtual {v3, v1}, Landroid/widget/FrameLayout;->setClipToOutline(Z)V
 
     .line 1267
     iget-object v5, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->title:Ljava/lang/String;
@@ -1659,7 +1659,7 @@
 
     const/4 v7, -0x1
 
-    invoke-virtual {p0, v5, v6, v7, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v2, v5, v6, v7, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v5
 
@@ -1678,7 +1678,7 @@
     .line 1270
     new-instance v8, Landroid/widget/ImageView;
 
-    iget-object v9, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object v9, v2, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
     invoke-direct {v8, v9}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
@@ -1690,19 +1690,19 @@
     const/high16 v9, 0x40800000    # 4.0f
 
     .line 1272
-    invoke-virtual {p0, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v10
 
-    invoke-virtual {p0, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v11
 
-    invoke-virtual {p0, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v12
 
-    invoke-virtual {p0, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v9
 
@@ -1721,9 +1721,9 @@
     invoke-static {v8, v9, v5}, Lcom/mcp2p/tv/HomeScreen;->loadLogo(Landroid/widget/ImageView;Ljava/lang/String;Landroid/view/View;)V
 
     .line 1276
-    new-instance v5, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda18;
+    new-instance v5, Lcom/mcp2p/tv/HomeScreen$Home$42;
 
-    invoke-direct {v5, v8, v4}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda18;-><init>(Landroid/widget/ImageView;Landroid/graphics/drawable/GradientDrawable;)V
+    invoke-direct {v5, v8, v4}, Lcom/mcp2p/tv/HomeScreen$Home$42;-><init>(Landroid/widget/ImageView;Landroid/graphics/drawable/GradientDrawable;)V
 
     invoke-virtual {v8, v5}, Landroid/widget/ImageView;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
@@ -1732,17 +1732,17 @@
 
     const/high16 v5, 0x42300000    # 44.0f
 
-    invoke-virtual {p0, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v8
 
-    invoke-virtual {p0, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v5
 
     invoke-direct {v4, v8, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1280
     iget-object p1, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->title:Ljava/lang/String;
@@ -1751,40 +1751,40 @@
 
     const v4, -0x110f08
 
-    invoke-virtual {p0, p1, v3, v4, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v2, p1, v3, v4, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object p1
 
     .line 1281
-    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 1282
-    sget-object v2, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    sget-object v1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     .line 1283
     invoke-virtual {p1, v6}, Landroid/widget/TextView;->setGravity(I)V
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
     .line 1284
-    invoke-virtual {p0, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v2, v0}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v1
+    move-result v0
 
-    invoke-virtual {p1, v2, v1, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {p1, v1, v0, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 1285
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v2, -0x2
+    const/4 v1, -0x2
 
-    invoke-direct {v1, v7, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v0, v7, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    return-object v0
+    return-object p0
 .end method
 
 .method favOptions(Lcom/mcp2p/tv/HomeScreen$FavItem;)V
@@ -1814,26 +1814,26 @@
 
     move-result-object v1
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda20;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$48;
 
-    invoke-direct {v2, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda20;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
+    invoke-direct {v2, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$48;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
 
     .line 1479
     invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    move-result-object p1
+    move-result-object p0
 
-    const-string v0, "Cancelar"
+    const-string p1, "Cancelar"
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
     .line 1496
-    invoke-virtual {p1, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {p0, p1, v0}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    move-result-object p1
+    move-result-object p0
 
     .line 1497
-    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
 .end method
@@ -1841,55 +1841,56 @@
 .method fillOpenRow()V
     .locals 7
 
+    .line 1096
+    new-instance v4, Lcom/mcp2p/tv/HomeScreen$Home$28;
+
+    invoke-direct {v4, p0}, Lcom/mcp2p/tv/HomeScreen$Home$28;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+
+    const/4 v5, 0x0
+
     const-string v1, "id"
 
     const/16 v2, 0x190
 
     const/16 v3, 0x42
 
-    .line 1096
-    new-instance v4, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda38;
-
-    invoke-direct {v4, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda38;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
-
-    const/4 v5, 0x0
-
     move-object v0, p0
 
     invoke-virtual/range {v0 .. v5}, Lcom/mcp2p/tv/HomeScreen$Home;->card(Ljava/lang/String;IILandroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)Landroid/widget/LinearLayout;
 
-    move-result-object v0
+    move-result-object p0
 
     const/4 v1, 0x0
 
     .line 1097
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {p0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     const/16 v2, 0x10
 
     .line 1098
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     const/high16 v2, 0x41900000    # 18.0f
 
     .line 1099
-    invoke-virtual {p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v2
 
     const/high16 v3, 0x41300000    # 11.0f
 
-    invoke-virtual {p0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v3
 
-    invoke-virtual {v0, v2, v1, v3, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    const-string v2, "Reproducir ID o enlace"
+    invoke-virtual {p0, v2, v1, v3, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 1100
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+    const-string v2, "Reproducir ID o enlace"
 
+    invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 1101
     const-string v2, "Reproducir"
 
     const/high16 v3, 0x41600000    # 14.0f
@@ -1898,21 +1899,20 @@
 
     const/4 v5, 0x1
 
-    .line 1101
-    invoke-virtual {p0, v2, v3, v4, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v0, v2, v3, v4, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     const/high16 v2, 0x41500000    # 13.0f
 
     const v3, -0xa29d86
 
+    .line 1102
     const-string v4, "ID AceStream, magnet o enlace\u2026"
 
-    .line 1102
-    invoke-virtual {p0, v4, v2, v3, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v0, v4, v2, v3, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
@@ -1927,13 +1927,13 @@
     const/high16 v3, 0x41400000    # 12.0f
 
     .line 1105
-    invoke-virtual {p0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v3
 
     const/high16 v4, 0x41200000    # 10.0f
 
-    invoke-virtual {p0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v5
 
@@ -1948,16 +1948,16 @@
 
     invoke-direct {v3, v1, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     const/high16 v2, 0x41700000    # 15.0f
 
     const/4 v3, -0x1
 
+    .line 1107
     const-string v5, "\u25b6"
 
-    .line 1107
-    invoke-virtual {p0, v5, v2, v3, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v0, v5, v2, v3, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
@@ -1977,7 +1977,7 @@
     invoke-virtual {v3, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 1111
-    invoke-virtual {p0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v4
 
@@ -1993,29 +1993,29 @@
 
     const/high16 v4, 0x42280000    # 42.0f
 
-    invoke-virtual {p0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v5
 
-    invoke-virtual {p0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v0, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v4
 
     invoke-direct {v3, v5, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1114
-    iget-object v2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->openRow:Landroid/widget/LinearLayout;
+    iget-object v2, v0, Lcom/mcp2p/tv/HomeScreen$Home;->openRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v2, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1116
-    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->openRow:Landroid/widget/LinearLayout;
+    iget-object p0, v0, Lcom/mcp2p/tv/HomeScreen$Home;->openRow:Landroid/widget/LinearLayout;
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda39;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$29;
 
-    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda39;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v2, v0}, Lcom/mcp2p/tv/HomeScreen$Home$29;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-string v3, "qr"
 
@@ -2023,16 +2023,16 @@
 
     const-string v5, "Lista por QR"
 
-    invoke-virtual {p0, v3, v4, v5, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
+    invoke-virtual {v0, v3, v4, v5, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
 
     move-result-object v2
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1117
-    new-instance v0, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda40;
+    new-instance p0, Lcom/mcp2p/tv/HomeScreen$Home$30;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda40;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {p0, v0}, Lcom/mcp2p/tv/HomeScreen$Home$30;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-string v2, "usb"
 
@@ -2040,12 +2040,12 @@
 
     const-string v4, "Desde USB"
 
-    invoke-virtual {p0, v2, v3, v4, v0}, Lcom/mcp2p/tv/HomeScreen$Home;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
+    invoke-virtual {v0, v2, v3, v4, p0}, Lcom/mcp2p/tv/HomeScreen$Home;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p0
 
     .line 1118
-    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v2
 
@@ -2054,9 +2054,9 @@
     iput v1, v2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 1119
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->openRow:Landroid/widget/LinearLayout;
+    iget-object v0, v0, Lcom/mcp2p/tv/HomeScreen$Home;->openRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v0, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     return-void
 .end method
@@ -2069,7 +2069,7 @@
 
     if-nez v0, :cond_0
 
-    return-void
+    goto :goto_1
 
     .line 1619
     :cond_0
@@ -2079,9 +2079,9 @@
 
     if-nez v0, :cond_1
 
+    .line 1620
     const-string v1, "list:"
 
-    .line 1620
     invoke-virtual {p1, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
@@ -2101,9 +2101,9 @@
 
     if-nez v0, :cond_3
 
+    .line 1621
     const-string v2, "fav:"
 
-    .line 1621
     invoke-virtual {p1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result p1
@@ -2156,11 +2156,12 @@
     iput-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->pendingFocus:Ljava/lang/String;
 
     :cond_5
+    :goto_1
     return-void
 .end method
 
 .method gap(I)Landroid/view/View;
-    .locals 3
+    .locals 2
 
     .line 1045
     new-instance v0, Landroid/view/View;
@@ -2176,11 +2177,11 @@
 
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result p1
+    move-result p0
 
-    const/4 v2, 0x1
+    const/4 p1, 0x1
 
-    invoke-direct {v1, p1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v1, p0, p1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -2261,9 +2262,9 @@
 
     invoke-virtual {p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v2
+    move-result p0
 
-    invoke-virtual {p2, p1, v1, v1, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {p2, p1, v1, v1, p0}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 1061
     invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
@@ -2273,28 +2274,27 @@
 .end method
 
 .method isShown()Z
-    .locals 1
+    .locals 0
 
     .line 807
-    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->root:Landroid/widget/FrameLayout;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->root:Landroid/widget/FrameLayout;
 
-    if-eqz v0, :cond_0
+    if-eqz p0, :cond_0
 
-    invoke-virtual {v0}, Landroid/widget/FrameLayout;->isAttachedToWindow()Z
+    invoke-virtual {p0}, Landroid/widget/FrameLayout;->isAttachedToWindow()Z
 
-    move-result v0
+    move-result p0
 
-    if-eqz v0, :cond_0
+    if-eqz p0, :cond_0
 
-    const/4 v0, 0x1
+    const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    :goto_0
-    return v0
+    return p0
 .end method
 
 .method key(Ljava/lang/String;)Landroid/view/View;
@@ -2380,9 +2380,9 @@
     .line 1039
     invoke-virtual {p0, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v1
+    move-result p0
 
-    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput p0, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 1040
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
@@ -2394,22 +2394,22 @@
     .locals 0
 
     .line 929
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-static {p1}, Lcom/mcp2p/tv/HomeScreen;->openTelegram(Landroid/app/Activity;)V
+    invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->openTelegram(Landroid/app/Activity;)V
 
     return-void
 .end method
 
 .method synthetic lambda$buildRail$11$com-mcp2p-tv-HomeScreen$Home(Landroid/view/View;)V
-    .locals 1
+    .locals 0
 
     .line 932
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    const-string v0, "SettingsActivity"
+    const-string p1, "SettingsActivity"
 
-    invoke-static {p1, v0}, Lcom/mcp2p/tv/HomeScreen;->openActivity(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p0, p1}, Lcom/mcp2p/tv/HomeScreen;->openActivity(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -2417,10 +2417,9 @@
 .method synthetic lambda$buildRail$6$com-mcp2p-tv-HomeScreen$Home(Landroid/view/View;)V
     .locals 0
 
-    .line 0
+    .line 925
     const-string p1, "id"
 
-    .line 925
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->focusKey(Ljava/lang/String;)V
 
     return-void
@@ -2430,35 +2429,35 @@
     .locals 0
 
     .line 926
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-static {p1}, Lcom/mcp2p/tv/HomeScreen;->openListManager(Landroid/app/Activity;)V
+    invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->openListManager(Landroid/app/Activity;)V
 
     return-void
 .end method
 
 .method synthetic lambda$buildRail$8$com-mcp2p-tv-HomeScreen$Home(Landroid/view/View;)V
-    .locals 1
+    .locals 0
 
     .line 927
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    const-string v0, "FavoritesActivity"
+    const-string p1, "FavoritesActivity"
 
-    invoke-static {p1, v0}, Lcom/mcp2p/tv/HomeScreen;->openActivity(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p0, p1}, Lcom/mcp2p/tv/HomeScreen;->openActivity(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method
 
 .method synthetic lambda$buildRail$9$com-mcp2p-tv-HomeScreen$Home(Landroid/view/View;)V
-    .locals 1
+    .locals 0
 
     .line 928
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    const-string v0, "MediaLibraryActivity"
+    const-string p1, "MediaLibraryActivity"
 
-    invoke-static {p1, v0}, Lcom/mcp2p/tv/HomeScreen;->openActivity(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p0, p1}, Lcom/mcp2p/tv/HomeScreen;->openActivity(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -2477,9 +2476,9 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
+    .line 1454
     const-string p1, "addlist"
 
-    .line 1454
     iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->pendingFocus:Ljava/lang/String;
 
     .line 1455
@@ -2499,6 +2498,7 @@
 
     invoke-static {v0, v1, v2}, Lcom/mcp2p/tv/HomeScreen;->deletePlaylist(Landroid/content/Context;J)V
 
+    .line 1446
     const-string p1, "Lista quitada: ya puedes a\u00f1adir otra"
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -2508,22 +2508,23 @@
     :catchall_0
     move-exception p1
 
+    .line 1448
     const-string v0, "Mcp2pHome"
 
     const-string v1, "No se pudo quitar la lista"
 
-    .line 1448
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
+    .line 1449
     const-string p1, "No se ha podido quitar la lista"
 
     .line 1452
     :goto_0
     sget-object v0, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
-    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda45;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$20;
 
-    invoke-direct {v1, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda45;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$20;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -2536,9 +2537,9 @@
     .line 1442
     iget-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->io:Ljava/util/concurrent/ExecutorService;
 
-    new-instance p3, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda4;
+    new-instance p3, Lcom/mcp2p/tv/HomeScreen$Home$27;
 
-    invoke-direct {p3, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda4;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
+    invoke-direct {p3, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$27;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
     invoke-interface {p2, p3}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -2546,18 +2547,18 @@
 .end method
 
 .method synthetic lambda$favCard$21$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$FavItem;Landroid/view/View;)V
-    .locals 2
+    .locals 1
 
     .line 1254
-    iget-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    iget-object v0, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->input:Ljava/lang/String;
+    iget-object p2, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->input:Ljava/lang/String;
 
     iget-object p1, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->title:Ljava/lang/String;
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    invoke-static {p2, v0, p1, v1}, Lcom/mcp2p/tv/HomeScreen;->play(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)Z
+    invoke-static {p0, p2, p1, v0}, Lcom/mcp2p/tv/HomeScreen;->play(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)Z
 
     return-void
 .end method
@@ -2568,9 +2569,9 @@
     .line 1255
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->removeFav(Lcom/mcp2p/tv/HomeScreen$FavItem;)V
 
-    const/4 p1, 0x1
+    const/4 p0, 0x1
 
-    return p1
+    return p0
 .end method
 
 .method synthetic lambda$favOptions$36$com-mcp2p-tv-HomeScreen$Home()V
@@ -2631,11 +2632,11 @@
     :catchall_0
     move-exception p1
 
+    .line 1488
     const-string v0, "Mcp2pHome"
 
     const-string v1, "No se pudo quitar el favorito"
 
-    .line 1488
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 1490
@@ -2643,9 +2644,9 @@
     :goto_0
     sget-object p1, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
-    new-instance v0, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda0;
+    new-instance v0, Lcom/mcp2p/tv/HomeScreen$Home$46;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda0;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home$46;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -2653,21 +2654,21 @@
 .end method
 
 .method synthetic lambda$favOptions$38$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$FavItem;Landroid/content/DialogInterface;I)V
-    .locals 1
+    .locals 0
 
     .line 0
     if-nez p3, :cond_0
 
     .line 1481
-    iget-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    iget-object p3, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->input:Ljava/lang/String;
+    iget-object p2, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->input:Ljava/lang/String;
 
     iget-object p1, p1, Lcom/mcp2p/tv/HomeScreen$FavItem;->title:Ljava/lang/String;
 
-    const/4 v0, 0x0
+    const/4 p3, 0x0
 
-    invoke-static {p2, p3, p1, v0}, Lcom/mcp2p/tv/HomeScreen;->play(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)Z
+    invoke-static {p0, p2, p1, p3}, Lcom/mcp2p/tv/HomeScreen;->play(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)Z
 
     return-void
 
@@ -2675,9 +2676,9 @@
     :cond_0
     iget-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->io:Ljava/util/concurrent/ExecutorService;
 
-    new-instance p3, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda11;
+    new-instance p3, Lcom/mcp2p/tv/HomeScreen$Home$35;
 
-    invoke-direct {p3, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda11;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
+    invoke-direct {p3, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$35;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
 
     invoke-interface {p2, p3}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -2718,37 +2719,35 @@
 .end method
 
 .method synthetic lambda$listCard$19$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;Landroid/view/View;)V
-    .locals 2
-
-    .line 0
-    const-string p2, "PELICULAS"
+    .locals 1
 
     .line 1225
+    const-string p2, "PELICULAS"
+
     iget-object v0, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->name:Ljava/lang/String;
 
     invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
+    .line 1226
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+
     if-eqz p2, :cond_0
 
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    .line 1225
+    invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->openTelegram(Landroid/app/Activity;)V
 
-    invoke-static {p1}, Lcom/mcp2p/tv/HomeScreen;->openTelegram(Landroid/app/Activity;)V
-
-    goto :goto_0
+    return-void
 
     .line 1226
     :cond_0
-    iget-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-wide p1, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
 
-    iget-wide v0, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
+    const/4 v0, 0x0
 
-    const/4 p1, 0x0
+    invoke-static {p0, p1, p2, v0}, Lcom/mcp2p/tv/HomeScreen;->openPlaylistFromHome(Landroid/app/Activity;JZ)V
 
-    invoke-static {p2, v0, v1, p1}, Lcom/mcp2p/tv/HomeScreen;->openPlaylistFromHome(Landroid/app/Activity;JZ)V
-
-    :goto_0
     return-void
 .end method
 
@@ -2758,9 +2757,9 @@
     .line 1228
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->listOptions(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
-    const/4 p1, 0x1
+    const/4 p0, 0x1
 
-    return p1
+    return p0
 .end method
 
 .method synthetic lambda$listOptions$25$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;Landroid/content/DialogInterface;I)V
@@ -2772,27 +2771,27 @@
     if-nez p3, :cond_0
 
     .line 1344
-    iget-object p3, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
     iget-wide v0, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
 
-    invoke-static {p3, v0, v1, p2}, Lcom/mcp2p/tv/HomeScreen;->openPlaylistFromHome(Landroid/app/Activity;JZ)V
+    invoke-static {p0, v0, v1, p2}, Lcom/mcp2p/tv/HomeScreen;->openPlaylistFromHome(Landroid/app/Activity;JZ)V
 
-    goto :goto_0
+    return-void
 
     :cond_0
     if-ne p3, p2, :cond_1
 
     .line 1345
-    iget-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    iget-wide v0, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
+    iget-wide p1, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
 
-    const/4 p1, 0x0
+    const/4 p3, 0x0
 
-    invoke-static {p2, v0, v1, p1}, Lcom/mcp2p/tv/HomeScreen;->openPlaylistFromHome(Landroid/app/Activity;JZ)V
+    invoke-static {p0, p1, p2, p3}, Lcom/mcp2p/tv/HomeScreen;->openPlaylistFromHome(Landroid/app/Activity;JZ)V
 
-    goto :goto_0
+    return-void
 
     :cond_1
     const/4 p2, 0x2
@@ -2802,7 +2801,7 @@
     .line 1346
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->renameList(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
-    goto :goto_0
+    return-void
 
     :cond_2
     const/4 p2, 0x3
@@ -2812,13 +2811,12 @@
     .line 1347
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->toggleHome(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
-    goto :goto_0
+    return-void
 
     .line 1348
     :cond_3
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->confirmDelete(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
-    :goto_0
     return-void
 .end method
 
@@ -2858,17 +2856,17 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    return-void
 
     :catchall_0
-    move-exception p1
-
-    const-string p2, "Mcp2pHome"
-
-    const-string v0, "Fallo al pintar el Inicio (ignorado)"
+    move-exception p0
 
     .line 1611
-    invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    const-string p1, "Mcp2pHome"
+
+    const-string p2, "Fallo al pintar el Inicio (ignorado)"
+
+    invoke-static {p1, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     :cond_1
     :goto_0
@@ -2893,11 +2891,11 @@
     :catchall_0
     move-exception v0
 
+    .line 1602
     const-string v1, "Mcp2pHome"
 
     const-string v2, "No se pudieron leer listas/favoritos"
 
-    .line 1602
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     const/4 v0, 0x0
@@ -2906,9 +2904,9 @@
     :goto_0
     sget-object v1, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda21;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$43;
 
-    invoke-direct {v2, p0, p1, v0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda21;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;ILcom/mcp2p/tv/HomeScreen$Data;)V
+    invoke-direct {v2, p0, p1, v0}, Lcom/mcp2p/tv/HomeScreen$Home$43;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;ILcom/mcp2p/tv/HomeScreen$Data;)V
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -2973,11 +2971,11 @@
     :catchall_0
     move-exception p1
 
+    .line 1467
     const-string v0, "Mcp2pHome"
 
     const-string v1, "No se pudo quitar el favorito"
 
-    .line 1467
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 1469
@@ -2985,9 +2983,9 @@
     :goto_0
     sget-object p1, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
-    new-instance v0, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda15;
+    new-instance v0, Lcom/mcp2p/tv/HomeScreen$Home$36;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda15;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home$36;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -3019,9 +3017,9 @@
     .line 1386
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
+    .line 1387
     const-string p1, "pick"
 
-    .line 1387
     iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->pendingFocus:Ljava/lang/String;
 
     .line 1388
@@ -3033,62 +3031,55 @@
 .method synthetic lambda$renameList$27$com-mcp2p-tv-HomeScreen$Home(Ljava/lang/String;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
     .locals 4
 
-    .line 0
-    const/4 v0, 0x0
-
     .line 1378
     :try_start_0
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-static {v1}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
+    invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
-    move-result-object v1
+    move-result-object v0
 
-    const-string v2, "UPDATE playlists SET name=? WHERE _id=?"
+    const-string v1, "UPDATE playlists SET name=? WHERE _id=?"
 
-    const/4 v3, 0x2
+    iget-wide v2, p2, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
 
-    new-array v3, v3, [Ljava/lang/Object;
+    invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    aput-object p1, v3, v0
+    move-result-object p2
 
-    iget-wide p1, p2, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
-
-    invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    filled-new-array {p1, p2}, [Ljava/lang/Object;
 
     move-result-object p1
 
-    const/4 p2, 0x1
-
-    aput-object p1, v3, p2
-
-    invoke-virtual {v1, v2, v3}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;[Ljava/lang/Object;)V
+    invoke-virtual {v0, v1, p1}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;[Ljava/lang/Object;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    move v0, p2
+    const/4 p1, 0x1
 
     goto :goto_0
 
     :catchall_0
     move-exception p1
 
+    .line 1381
     const-string p2, "Mcp2pHome"
 
-    const-string v1, "No se pudo renombrar la lista"
+    const-string v0, "No se pudo renombrar la lista"
 
-    .line 1381
-    invoke-static {p2, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    const/4 p1, 0x0
 
     .line 1384
     :goto_0
-    sget-object p1, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
+    sget-object p2, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
-    new-instance p2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda10;
+    new-instance v0, Lcom/mcp2p/tv/HomeScreen$Home$26;
 
-    invoke-direct {p2, p0, v0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda10;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Z)V
+    invoke-direct {v0, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$26;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Z)V
 
-    invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    invoke-virtual {p2, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     return-void
 .end method
@@ -3119,15 +3110,15 @@
     if-eqz p3, :cond_0
 
     .line 1371
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    const-string p2, "El nombre no puede estar vac\u00edo"
+    const-string p1, "El nombre no puede estar vac\u00edo"
 
-    invoke-static {p1, p2, p4}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p0, p1, p4}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
     return-void
 
@@ -3149,9 +3140,9 @@
     :cond_1
     iget-object p3, p0, Lcom/mcp2p/tv/HomeScreen$Home;->io:Ljava/util/concurrent/ExecutorService;
 
-    new-instance p4, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda22;
+    new-instance p4, Lcom/mcp2p/tv/HomeScreen$Home$22;
 
-    invoke-direct {p4, p0, p1, p2}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda22;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Ljava/lang/String;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
+    invoke-direct {p4, p0, p1, p2}, Lcom/mcp2p/tv/HomeScreen$Home$22;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Ljava/lang/String;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
     invoke-interface {p3, p4}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -3168,7 +3159,7 @@
 .end method
 
 .method synthetic lambda$render$17$com-mcp2p-tv-HomeScreen$Home(Lcom/mcp2p/tv/HomeScreen$Data;Landroid/view/View;)V
-    .locals 3
+    .locals 2
 
     .line 1179
     iget-object p2, p1, Lcom/mcp2p/tv/HomeScreen$Data;->lists:Ljava/util/List;
@@ -3179,29 +3170,28 @@
 
     if-nez p2, :cond_0
 
-    iget-object p2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
     iget-object p1, p1, Lcom/mcp2p/tv/HomeScreen$Data;->lists:Ljava/util/List;
 
-    const/4 v0, 0x0
+    const/4 p2, 0x0
 
-    invoke-interface {p1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {p1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p1
 
     check-cast p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;
 
-    iget-wide v1, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
+    iget-wide v0, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
 
-    invoke-static {p2, v1, v2, v0}, Lcom/mcp2p/tv/HomeScreen;->openPlaylistFromHome(Landroid/app/Activity;JZ)V
+    invoke-static {p0, v0, v1, p2}, Lcom/mcp2p/tv/HomeScreen;->openPlaylistFromHome(Landroid/app/Activity;JZ)V
 
-    goto :goto_0
+    return-void
 
     .line 1180
     :cond_0
     invoke-virtual {p0}, Lcom/mcp2p/tv/HomeScreen$Home;->showAddDialog()V
 
-    :goto_0
     return-void
 .end method
 
@@ -3287,13 +3277,13 @@
     .line 880
     iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    new-instance v0, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda19;
+    new-instance v0, Lcom/mcp2p/tv/HomeScreen$Home$33;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda19;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v0, p0}, Lcom/mcp2p/tv/HomeScreen$Home$33;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
-    const/4 v1, 0x1
+    const/4 p0, 0x1
 
-    invoke-static {p1, v1, v0}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->ensure(Landroid/content/Context;ZLjava/lang/Runnable;)V
+    invoke-static {p1, p0, v0}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->ensure(Landroid/content/Context;ZLjava/lang/Runnable;)V
 
     return-void
 .end method
@@ -3318,37 +3308,33 @@
 .end method
 
 .method synthetic lambda$showAddDialog$24$com-mcp2p-tv-HomeScreen$Home(Landroid/content/DialogInterface;I)V
-    .locals 1
+    .locals 0
 
     .line 1333
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
     if-nez p2, :cond_0
 
-    const/4 p2, 0x2
+    const/4 p1, 0x2
 
     goto :goto_0
 
     :cond_0
-    const/4 v0, 0x1
+    const/4 p1, 0x1
 
-    if-ne p2, v0, :cond_1
+    if-ne p2, p1, :cond_1
 
-    const/4 p2, 0x0
-
-    goto :goto_0
+    const/4 p1, 0x0
 
     :cond_1
-    move p2, v0
-
     :goto_0
-    invoke-static {p1, p2}, Lcom/mcp2p/tv/HomeScreen;->importList(Landroid/app/Activity;I)V
+    invoke-static {p0, p1}, Lcom/mcp2p/tv/HomeScreen;->importList(Landroid/app/Activity;I)V
 
     return-void
 .end method
 
 .method synthetic lambda$showIdDialog$39$com-mcp2p-tv-HomeScreen$Home(Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 1
+    .locals 0
 
     .line 1518
     invoke-virtual {p0}, Lcom/mcp2p/tv/HomeScreen$Home;->clipboard()Ljava/lang/String;
@@ -3358,19 +3344,19 @@
     if-nez p2, :cond_0
 
     .line 1519
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    const-string p2, "El portapapeles est\u00e1 vac\u00edo"
+    const-string p1, "El portapapeles est\u00e1 vac\u00edo"
 
-    const/4 v0, 0x0
+    const/4 p2, 0x0
 
-    invoke-static {p1, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p0, p1, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    goto :goto_0
+    return-void
 
     .line 1521
     :cond_0
@@ -3379,15 +3365,14 @@
     .line 1522
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
-    move-result-object p2
+    move-result-object p0
 
-    invoke-interface {p2}, Landroid/text/Editable;->length()I
+    invoke-interface {p0}, Landroid/text/Editable;->length()I
 
-    move-result p2
+    move-result p0
 
-    invoke-virtual {p1, p2}, Landroid/widget/EditText;->setSelection(I)V
+    invoke-virtual {p1, p0}, Landroid/widget/EditText;->setSelection(I)V
 
-    :goto_0
     return-void
 .end method
 
@@ -3426,10 +3411,10 @@
 
     if-eqz v1, :cond_1
 
-    const-string p2, "Introduce una ID o URL"
-
     .line 1559
-    invoke-virtual {p1, p2}, Landroid/widget/EditText;->setError(Ljava/lang/CharSequence;)V
+    const-string p0, "Introduce una ID o URL"
+
+    invoke-virtual {p1, p0}, Landroid/widget/EditText;->setError(Ljava/lang/CharSequence;)V
 
     return-void
 
@@ -3443,13 +3428,13 @@
     invoke-static {p1, v0}, Lcom/mcp2p/tv/HomeScreen;->remember(Landroid/content/Context;Ljava/lang/String;)V
 
     .line 1564
-    iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    const/4 p2, 0x0
+    const/4 p1, 0x0
 
-    const/4 v1, 0x1
+    const/4 p2, 0x1
 
-    invoke-static {p1, v0, p2, v1}, Lcom/mcp2p/tv/HomeScreen;->play(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)Z
+    invoke-static {p0, v0, p1, p2}, Lcom/mcp2p/tv/HomeScreen;->play(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)Z
 
     return-void
 .end method
@@ -3501,9 +3486,9 @@
 
     invoke-static {p1, p3}, Lcom/mcp2p/tv/HomeScreen;->saveHidden(Landroid/content/Context;Ljava/util/Set;)V
 
+    .line 1430
     const-string p1, "pick"
 
-    .line 1430
     iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->pendingFocus:Ljava/lang/String;
 
     .line 1431
@@ -3546,116 +3531,116 @@
 
     move-result-object v4
 
+    new-instance v7, Lcom/mcp2p/tv/HomeScreen$Home$31;
+
+    invoke-direct {v7, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$31;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
+
+    new-instance v8, Lcom/mcp2p/tv/HomeScreen$Home$32;
+
+    invoke-direct {v8, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$32;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
+
     const/4 v5, 0x0
 
     const/16 v6, 0x58
-
-    new-instance v7, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda8;
-
-    invoke-direct {v7, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda8;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
-
-    new-instance v8, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda9;
-
-    invoke-direct {v8, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda9;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
     move-object v3, p0
 
     invoke-virtual/range {v3 .. v8}, Lcom/mcp2p/tv/HomeScreen$Home;->card(Ljava/lang/String;IILandroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)Landroid/widget/LinearLayout;
 
-    move-result-object v0
+    move-result-object p0
 
     .line 1231
-    iget-object v1, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->name:Ljava/lang/String;
+    iget-object v0, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->name:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 1233
-    new-instance v1, Landroid/view/View;
+    new-instance v0, Landroid/view/View;
 
-    iget-object v2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object v1, v3, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
     .line 1234
+    sget-object v1, Lcom/mcp2p/tv/HomeScreen;->LIST_COLORS:[I
+
+    iget-wide v4, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->abs(J)J
+
+    move-result-wide v4
+
     sget-object v2, Lcom/mcp2p/tv/HomeScreen;->LIST_COLORS:[I
 
-    iget-wide v3, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
+    array-length v2, v2
 
-    invoke-static {v3, v4}, Ljava/lang/Math;->abs(J)J
+    int-to-long v6, v2
 
-    move-result-wide v3
+    rem-long/2addr v4, v6
 
-    sget-object v5, Lcom/mcp2p/tv/HomeScreen;->LIST_COLORS:[I
+    long-to-int v2, v4
 
-    array-length v5, v5
+    aget v1, v1, v2
 
-    int-to-long v5, v5
-
-    rem-long/2addr v3, v5
-
-    long-to-int v3, v3
-
-    aget v2, v2, v3
-
-    invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundColor(I)V
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
     .line 1235
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v3, 0x40a00000    # 5.0f
+    const/high16 v2, 0x40a00000    # 5.0f
 
-    invoke-virtual {p0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v3, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v3
+    move-result v2
 
     const/4 v4, -0x1
 
-    invoke-direct {v2, v4, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v1, v4, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/4 v3, 0x0
+    const/4 v2, 0x0
 
-    invoke-virtual {v0, v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     .line 1236
-    new-instance v1, Landroid/widget/FrameLayout;
+    new-instance v0, Landroid/widget/FrameLayout;
 
-    iget-object v2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object v1, v3, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-direct {v1, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
     .line 1237
-    iget-object v2, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->source:Ljava/lang/String;
+    iget-object v1, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->source:Ljava/lang/String;
 
-    invoke-static {v2}, Lcom/mcp2p/tv/HomeScreen;->sourceLabel(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/mcp2p/tv/HomeScreen;->sourceLabel(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
     .line 1238
-    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v5
 
     if-eqz v5, :cond_0
 
-    const-string v2, ""
+    const-string v1, ""
 
     goto :goto_0
 
     :cond_0
     sget-object v5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    invoke-virtual {v2, v5}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
+    invoke-virtual {v1, v5}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
     :goto_0
     const/high16 v5, 0x41180000    # 9.5f
 
     const v6, -0xa29d86
 
-    invoke-virtual {p0, v2, v5, v6, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v3, v1, v5, v6, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
-    move-result-object v2
+    move-result-object v1
 
     .line 1239
     new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
@@ -3666,51 +3651,51 @@
 
     invoke-direct {v5, v7, v7, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    invoke-virtual {v1, v2, v5}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v1, v5}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1240
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x3f800000    # 1.0f
 
-    invoke-direct {v2, v4, v3, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v1, v4, v2, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1241
-    iget-object v1, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->name:Ljava/lang/String;
+    iget-object v0, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->name:Ljava/lang/String;
 
-    const/high16 v2, 0x41680000    # 14.5f
+    const/high16 v1, 0x41680000    # 14.5f
 
     const v4, -0x110f08
 
     const/4 v5, 0x1
 
-    invoke-virtual {p0, v1, v2, v4, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v3, v0, v1, v4, v5}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
-    move-result-object v1
+    move-result-object v0
 
     .line 1242
-    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 1243
-    sget-object v2, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    sget-object v1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     .line 1244
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1245
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "es-ES"
+    const-string v1, "es-ES"
 
-    invoke-static {v2}, Ljava/util/Locale;->forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;
+    invoke-static {v1}, Ljava/util/Locale;->forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;
 
-    move-result-object v2
+    move-result-object v1
 
     iget v4, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->count:I
 
@@ -3724,11 +3709,11 @@
 
     const-string v6, "%,d"
 
-    invoke-static {v2, v6, v4}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v1, v6, v4}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget p1, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->count:I
 
@@ -3742,33 +3727,33 @@
     const-string p1, " enlaces"
 
     :goto_1
-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const/high16 v1, 0x41380000    # 11.5f
-
-    const v2, -0x726d56
-
-    invoke-virtual {p0, p1, v1, v2, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
 
-    const/high16 v1, 0x40400000    # 3.0f
+    const/high16 v0, 0x41380000    # 11.5f
+
+    const v1, -0x726d56
+
+    invoke-virtual {v3, p1, v0, v1, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object p1
+
+    const/high16 v0, 0x40400000    # 3.0f
 
     .line 1247
-    invoke-virtual {p0, v1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v3, v0}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v1
+    move-result v0
 
-    invoke-virtual {p1, v3, v1, v3, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {p1, v2, v0, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 1248
-    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {p0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    return-object v0
+    return-object p0
 .end method
 
 .method listOptions(Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
@@ -3790,83 +3775,65 @@
 
     move-result-object v0
 
-    const/4 v1, 0x5
-
-    new-array v1, v1, [Ljava/lang/String;
-
-    const/4 v3, 0x0
-
-    const-string v4, "Ver todos los enlaces"
-
-    aput-object v4, v1, v3
-
-    const/4 v3, 0x1
-
-    const-string v4, "Ver por categor\u00edas"
-
-    aput-object v4, v1, v3
-
-    const/4 v3, 0x2
-
-    const-string v4, "Renombrar"
-
-    aput-object v4, v1, v3
-
     .line 1342
-    iget-object v3, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-static {v3}, Lcom/mcp2p/tv/HomeScreen;->hiddenLists(Landroid/content/Context;)Ljava/util/Set;
+    invoke-static {v1}, Lcom/mcp2p/tv/HomeScreen;->hiddenLists(Landroid/content/Context;)Ljava/util/Set;
 
-    move-result-object v3
+    move-result-object v1
 
-    iget-wide v4, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
+    iget-wide v2, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
 
-    invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    move-result-object v4
+    move-result-object v2
 
-    invoke-interface {v3, v4}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    invoke-interface {v1, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result v1
 
-    if-eqz v3, :cond_0
+    if-eqz v1, :cond_0
 
-    const-string v3, "Mostrar en el Inicio"
+    const-string v1, "Mostrar en el Inicio"
 
     goto :goto_0
 
     :cond_0
-    const-string v3, "Ocultar del Inicio"
+    const-string v1, "Ocultar del Inicio"
 
     :goto_0
-    const/4 v4, 0x3
+    const-string v2, "Quitar lista"
 
-    aput-object v3, v1, v4
+    const-string v3, "Ver todos los enlaces"
 
-    const-string v3, "Quitar lista"
+    const-string v4, "Ver por categor\u00edas"
 
-    aput-object v3, v1, v2
+    const-string v5, "Renombrar"
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda7;
+    filled-new-array {v3, v4, v5, v1, v2}, [Ljava/lang/String;
 
-    invoke-direct {v2, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda7;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
+    move-result-object v1
+
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$34;
+
+    invoke-direct {v2, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$34;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
     .line 1341
     invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    move-result-object p1
+    move-result-object p0
 
-    const-string v0, "Cancelar"
+    const-string p1, "Cancelar"
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
     .line 1350
-    invoke-virtual {p1, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {p0, p1, v0}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    move-result-object p1
+    move-result-object p0
 
     .line 1351
-    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
 .end method
@@ -3953,9 +3920,9 @@
 
     const/4 v2, 0x0
 
+    .line 950
     new-array v5, v2, [I
 
-    .line 950
     new-instance v6, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -3971,9 +3938,9 @@
     .line 953
     invoke-static {v1}, Lcom/mcp2p/tv/TvFocus;->markOwnStyle(Landroid/view/View;)V
 
+    .line 954
     const-string p4, "\u2302"
 
-    .line 954
     invoke-virtual {p1, p4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p4
@@ -3997,10 +3964,10 @@
 
     goto :goto_0
 
+    .line 955
     :cond_1
     const-string p4, "\u2661"
 
-    .line 955
     invoke-virtual {p1, p4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p4
@@ -4134,9 +4101,9 @@
     invoke-virtual {v1, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 964
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda6;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$21;
 
-    invoke-direct {v2, p4, p3, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda6;-><init>(Landroid/widget/ImageView;ZLandroid/widget/TextView;)V
+    invoke-direct {v2, p4, p3, p1}, Lcom/mcp2p/tv/HomeScreen$Home$21;-><init>(Landroid/widget/ImageView;ZLandroid/widget/TextView;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
 
@@ -4228,9 +4195,9 @@
     .line 978
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result p1
+    move-result p0
 
-    iput p1, p2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput p0, p2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     .line 979
     invoke-virtual {v0, p2}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
@@ -4239,7 +4206,7 @@
 .end method
 
 .method ownFocus(Landroid/view/View;F)V
-    .locals 1
+    .locals 0
 
     .line 1659
     invoke-static {p1}, Lcom/mcp2p/tv/TvFocus;->markOwnStyle(Landroid/view/View;)V
@@ -4247,19 +4214,19 @@
     .line 1660
     invoke-static {}, Lcom/mcp2p/tv/AppInfo;->isLowMemory()Z
 
-    move-result v0
+    move-result p0
 
-    if-eqz v0, :cond_0
+    if-eqz p0, :cond_0
 
     return-void
 
     .line 1661
     :cond_0
-    new-instance v0, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda41;
+    new-instance p0, Lcom/mcp2p/tv/HomeScreen$Home$24;
 
-    invoke-direct {v0, p2}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda41;-><init>(F)V
+    invoke-direct {p0, p2}, Lcom/mcp2p/tv/HomeScreen$Home$24;-><init>(F)V
 
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
+    invoke-virtual {p1, p0}, Landroid/view/View;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
 
     return-void
 .end method
@@ -4289,9 +4256,9 @@
     :cond_0
     iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->io:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda44;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$44;
 
-    invoke-direct {v2, p0, v0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda44;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;I)V
+    invoke-direct {v2, p0, v0}, Lcom/mcp2p/tv/HomeScreen$Home$44;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;I)V
 
     invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -4304,9 +4271,9 @@
     .line 1463
     iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->io:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda48;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$1;
 
-    invoke-direct {v1, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda48;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
+    invoke-direct {v1, p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$1;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$FavItem;)V
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -4336,9 +4303,9 @@
     .line 1358
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSelectAllOnFocus(Z)V
 
+    .line 1359
     const-string v2, "Nombre de la lista"
 
-    .line 1359
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
     .line 1360
@@ -4405,32 +4372,32 @@
 
     move-result-object v1
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda47;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$45;
 
-    invoke-direct {v2, p0, v0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda47;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Landroid/widget/EditText;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
-
-    const-string p1, "Guardar"
+    invoke-direct {v2, p0, v0, p1}, Lcom/mcp2p/tv/HomeScreen$Home$45;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Landroid/widget/EditText;Lcom/mcp2p/tv/HomeScreen$PlaylistItem;)V
 
     .line 1368
-    invoke-virtual {v1, p1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    const-string p0, "Guardar"
 
-    move-result-object p1
+    invoke-virtual {v1, p0, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
 
     .line 1392
-    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
 .end method
 
 .method render()V
-    .locals 15
+    .locals 14
 
     .line 1145
     iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->data:Lcom/mcp2p/tv/HomeScreen$Data;
 
     if-nez v0, :cond_0
 
-    return-void
+    goto/16 :goto_6
 
     .line 1147
     :cond_0
@@ -4566,338 +4533,340 @@
 
     if-ge v1, v2, :cond_4
 
+    .line 1157
+    new-instance v9, Lcom/mcp2p/tv/HomeScreen$Home$37;
+
+    invoke-direct {v9, p0}, Lcom/mcp2p/tv/HomeScreen$Home$37;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+
+    const/4 v10, 0x0
+
     const-string v6, "addlist"
 
     const/4 v7, 0x0
 
     const/16 v8, 0x58
 
-    .line 1157
-    new-instance v9, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda1;
-
-    invoke-direct {v9, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda1;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
-
-    const/4 v10, 0x0
-
     move-object v5, p0
 
     invoke-virtual/range {v5 .. v10}, Lcom/mcp2p/tv/HomeScreen$Home;->card(Ljava/lang/String;IILandroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)Landroid/widget/LinearLayout;
 
-    move-result-object v1
+    move-result-object p0
 
     .line 1158
-    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {p0, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const/16 v5, 0x11
+    const/16 v1, 0x11
 
     .line 1159
-    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {p0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 1160
-    invoke-virtual {p0}, Lcom/mcp2p/tv/HomeScreen$Home;->dashedStates()Landroid/graphics/drawable/StateListDrawable;
+    invoke-virtual {v5}, Lcom/mcp2p/tv/HomeScreen$Home;->dashedStates()Landroid/graphics/drawable/StateListDrawable;
 
-    move-result-object v5
+    move-result-object v1
 
-    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    const-string v5, "A\u00f1adir lista"
+    invoke-virtual {p0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1161
-    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+    const-string v1, "A\u00f1adir lista"
 
-    const-string v5, "\uff0b  A\u00f1adir lista"
+    invoke-virtual {p0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 1162
+    const-string v1, "\uff0b  A\u00f1adir lista"
 
     const/high16 v6, 0x41580000    # 13.5f
 
-    .line 1162
-    invoke-virtual {p0, v5, v6, v3, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v5, v1, v6, v3, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
-    move-result-object v5
+    move-result-object v1
 
-    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {p0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1163
-    iget-object v5, p0, Lcom/mcp2p/tv/HomeScreen$Home;->listsRow:Landroid/widget/LinearLayout;
+    iget-object v1, v5, Lcom/mcp2p/tv/HomeScreen$Home;->listsRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v5, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v1, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    goto :goto_2
+
+    :cond_4
+    move-object v5, p0
 
     .line 1165
-    :cond_4
     :goto_2
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->listsRow:Landroid/widget/LinearLayout;
+    iget-object p0, v5, Lcom/mcp2p/tv/HomeScreen$Home;->listsRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getChildCount()I
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result p0
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    const/high16 v11, 0x41400000    # 12.0f
+
+    if-ge p0, v2, :cond_5
+
+    .line 1166
+    new-instance p0, Landroid/view/View;
+
+    iget-object v6, v5, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+
+    invoke-direct {p0, v6}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 1167
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v7, 0x42b00000    # 88.0f
+
+    invoke-virtual {v5, v7}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+
+    move-result v7
+
+    invoke-direct {v6, v4, v7, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    .line 1168
+    invoke-virtual {v5, v11}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v1
 
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const/high16 v6, 0x41400000    # 12.0f
-
-    if-ge v1, v2, :cond_5
-
-    .line 1166
-    new-instance v1, Landroid/view/View;
-
-    iget-object v7, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
-
-    invoke-direct {v1, v7}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    .line 1167
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v8, 0x42b00000    # 88.0f
-
-    invoke-virtual {p0, v8}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
-
-    move-result v8
-
-    invoke-direct {v7, v4, v8, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    .line 1168
-    invoke-virtual {p0, v6}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
-
-    move-result v5
-
-    iput v5, v7, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v1, v6, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 1169
-    iget-object v5, p0, Lcom/mcp2p/tv/HomeScreen$Home;->listsRow:Landroid/widget/LinearLayout;
+    iget-object v1, v5, Lcom/mcp2p/tv/HomeScreen$Home;->listsRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v5, v1, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, p0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_2
 
     .line 1171
     :cond_5
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->listsRow:Landroid/widget/LinearLayout;
+    iget-object p0, v5, Lcom/mcp2p/tv/HomeScreen$Home;->listsRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getChildCount()I
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v2
 
-    const/4 v7, 0x1
+    const/4 v12, 0x1
 
-    sub-int/2addr v2, v7
+    sub-int/2addr v2, v12
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
-    move-result-object v1
+    move-result-object p0
 
     .line 1172
-    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    move-result-object v1
+    move-result-object p0
 
-    check-cast v1, Landroid/widget/LinearLayout$LayoutParams;
+    check-cast p0, Landroid/widget/LinearLayout$LayoutParams;
 
-    iput v4, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v4, p0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 1175
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
+    iget-object p0, v5, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v1}, Landroid/widget/LinearLayout;->removeAllViews()V
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
     .line 1176
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->favsHeader:Landroid/widget/TextView;
+    iget-object p0, v5, Lcom/mcp2p/tv/HomeScreen$Home;->favsHeader:Landroid/widget/TextView;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget v8, v0, Lcom/mcp2p/tv/HomeScreen$Data;->totalFavs:I
+    iget v6, v0, Lcom/mcp2p/tv/HomeScreen$Data;->totalFavs:I
 
-    const/16 v9, 0xc
+    const/16 v7, 0xc
 
-    invoke-static {v8, v9}, Ljava/lang/Math;->min(II)I
+    invoke-static {v6, v7}, Ljava/lang/Math;->min(II)I
 
-    move-result v8
+    move-result v6
 
-    invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v8, " de 12"
+    const-string v6, " de 12"
 
-    invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1177
-    iget-object v1, v0, Lcom/mcp2p/tv/HomeScreen$Data;->favs:Ljava/util/List;
+    iget-object p0, v0, Lcom/mcp2p/tv/HomeScreen$Data;->favs:Ljava/util/List;
 
-    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
 
-    move-result v1
+    move-result p0
 
     const/4 v2, -0x2
 
-    const/4 v8, -0x1
+    const/4 v13, -0x1
 
-    if-eqz v1, :cond_6
-
-    const-string v10, "nofavs"
-
-    const/4 v11, 0x0
-
-    const/16 v12, 0x58
+    if-eqz p0, :cond_6
 
     .line 1178
-    new-instance v13, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda2;
+    new-instance v9, Lcom/mcp2p/tv/HomeScreen$Home$38;
 
-    invoke-direct {v13, p0, v0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda2;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$Data;)V
+    invoke-direct {v9, v5, v0}, Lcom/mcp2p/tv/HomeScreen$Home$38;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Lcom/mcp2p/tv/HomeScreen$Data;)V
 
-    const/4 v14, 0x0
+    const/4 v10, 0x0
 
-    move-object v9, p0
+    const-string v6, "nofavs"
 
-    invoke-virtual/range {v9 .. v14}, Lcom/mcp2p/tv/HomeScreen$Home;->card(Ljava/lang/String;IILandroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)Landroid/widget/LinearLayout;
+    const/4 v7, 0x0
 
-    move-result-object v1
+    const/16 v8, 0x58
+
+    invoke-virtual/range {v5 .. v10}, Lcom/mcp2p/tv/HomeScreen$Home;->card(Ljava/lang/String;IILandroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)Landroid/widget/LinearLayout;
+
+    move-result-object p0
 
     .line 1182
-    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    move-result-object v9
+    move-result-object v6
 
-    check-cast v9, Landroid/widget/LinearLayout$LayoutParams;
+    check-cast v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    iput v4, v9, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v4, v6, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    const/16 v9, 0x10
+    const/16 v6, 0x10
 
     .line 1183
-    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    const-string v9, "Sin favoritos"
+    invoke-virtual {p0, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 1184
-    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+    const-string v6, "Sin favoritos"
 
-    const/high16 v9, 0x41600000    # 14.0f
+    invoke-virtual {p0, v6}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    const v10, -0x110f08
+    const/high16 v6, 0x41600000    # 14.0f
 
-    const-string v11, "\u2661  A\u00fan no tienes favoritos"
+    const v7, -0x110f08
 
     .line 1185
-    invoke-virtual {p0, v11, v9, v10, v7}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    const-string v8, "\u2661  A\u00fan no tienes favoritos"
 
-    move-result-object v9
+    invoke-virtual {v5, v8, v6, v7, v12}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
-    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    move-result-object v6
 
-    const-string v9, "Abre una lista y pulsa \u2661 junto a un canal para tenerlo aqu\u00ed."
-
-    const/high16 v10, 0x41480000    # 12.5f
+    invoke-virtual {p0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1186
-    invoke-virtual {p0, v9, v10, v3, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    const-string v6, "Abre una lista y pulsa \u2661 junto a un canal para tenerlo aqu\u00ed."
+
+    const/high16 v7, 0x41480000    # 12.5f
+
+    invoke-virtual {v5, v6, v7, v3, v4}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v3
 
-    const/high16 v9, 0x40a00000    # 5.0f
+    const/high16 v6, 0x40a00000    # 5.0f
 
     .line 1187
-    invoke-virtual {p0, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v5, v6}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v9
+    move-result v6
 
-    invoke-virtual {v3, v4, v9, v4, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v3, v4, v6, v4, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 1188
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {p0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1189
-    invoke-virtual {p0}, Lcom/mcp2p/tv/HomeScreen$Home;->row()Landroid/widget/LinearLayout;
+    invoke-virtual {v5}, Lcom/mcp2p/tv/HomeScreen$Home;->row()Landroid/widget/LinearLayout;
 
     move-result-object v3
 
     .line 1190
-    invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1191
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
+    iget-object p0, v5, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
 
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v9, v8, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v6, v13, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v1, v3, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_6
-    const/4 v1, 0x0
+    const/4 p0, 0x0
 
     move v3, v4
 
     .line 1194
     :goto_3
-    iget-object v9, v0, Lcom/mcp2p/tv/HomeScreen$Data;->favs:Ljava/util/List;
+    iget-object v6, v0, Lcom/mcp2p/tv/HomeScreen$Data;->favs:Ljava/util/List;
 
-    invoke-interface {v9}, Ljava/util/List;->size()I
+    invoke-interface {v6}, Ljava/util/List;->size()I
 
-    move-result v9
+    move-result v6
 
-    if-ge v3, v9, :cond_9
+    if-ge v3, v6, :cond_9
 
     .line 1195
-    rem-int/lit8 v9, v3, 0x6
+    rem-int/lit8 v6, v3, 0x6
 
-    if-nez v9, :cond_8
+    if-nez v6, :cond_8
 
     .line 1196
-    invoke-virtual {p0}, Lcom/mcp2p/tv/HomeScreen$Home;->row()Landroid/widget/LinearLayout;
+    invoke-virtual {v5}, Lcom/mcp2p/tv/HomeScreen$Home;->row()Landroid/widget/LinearLayout;
 
-    move-result-object v1
+    move-result-object p0
 
     .line 1197
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v9, v8, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v6, v13, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     if-lez v3, :cond_7
 
     .line 1198
-    invoke-virtual {p0, v6}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v5, v11}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result v10
+    move-result v7
 
-    iput v10, v9, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v7, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 1199
     :cond_7
-    iget-object v10, p0, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
+    iget-object v7, v5, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v10, v1, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, p0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1201
     :cond_8
-    iget-object v9, v0, Lcom/mcp2p/tv/HomeScreen$Data;->favs:Ljava/util/List;
+    iget-object v6, v0, Lcom/mcp2p/tv/HomeScreen$Data;->favs:Ljava/util/List;
 
-    invoke-interface {v9, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v6, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v9
+    move-result-object v6
 
-    check-cast v9, Lcom/mcp2p/tv/HomeScreen$FavItem;
+    check-cast v6, Lcom/mcp2p/tv/HomeScreen$FavItem;
 
-    invoke-virtual {p0, v9}, Lcom/mcp2p/tv/HomeScreen$Home;->favCard(Lcom/mcp2p/tv/HomeScreen$FavItem;)Landroid/view/View;
+    invoke-virtual {v5, v6}, Lcom/mcp2p/tv/HomeScreen$Home;->favCard(Lcom/mcp2p/tv/HomeScreen$FavItem;)Landroid/view/View;
 
-    move-result-object v9
+    move-result-object v6
 
-    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {p0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_3
 
     :cond_9
-    if-eqz v1, :cond_b
+    if-eqz p0, :cond_b
 
     .line 1204
     :goto_4
-    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getChildCount()I
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v0
 
@@ -4908,7 +4877,7 @@
     .line 1205
     new-instance v0, Landroid/view/View;
 
-    iget-object v2, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object v2, v5, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
     invoke-direct {v0, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
@@ -4917,108 +4886,109 @@
 
     const/high16 v3, 0x42c80000    # 100.0f
 
-    invoke-virtual {p0, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v5, v3}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v3
 
-    invoke-direct {v2, v4, v3, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v2, v4, v3, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 1207
-    invoke-virtual {p0, v6}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
+    invoke-virtual {v5, v11}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
     move-result v3
 
     iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 1208
-    invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p0, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_4
 
     :cond_a
-    move v0, v4
+    move p0, v4
 
     .line 1210
     :goto_5
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
+    iget-object v0, v5, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getChildCount()I
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v0
+
+    if-ge p0, v0, :cond_b
+
+    .line 1211
+    iget-object v0, v5, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0, p0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    .line 1212
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_b
+    sub-int/2addr v1, v12
 
-    .line 1211
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->favsRow:Landroid/widget/LinearLayout;
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
-    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    move-result-object v0
 
-    move-result-object v1
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    check-cast v1, Landroid/widget/LinearLayout;
+    move-result-object v0
 
-    .line 1212
-    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getChildCount()I
+    check-cast v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result v2
+    iput v4, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    sub-int/2addr v2, v7
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/widget/LinearLayout$LayoutParams;
-
-    iput v4, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
-
-    add-int/lit8 v0, v0, 0x1
+    add-int/lit8 p0, p0, 0x1
 
     goto :goto_5
 
     .line 1216
     :cond_b
-    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->pendingFocus:Ljava/lang/String;
+    iget-object p0, v5, Lcom/mcp2p/tv/HomeScreen$Home;->pendingFocus:Ljava/lang/String;
 
-    if-eqz v0, :cond_c
+    if-eqz p0, :cond_c
 
     .line 1218
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->root:Landroid/widget/FrameLayout;
+    iget-object v0, v5, Lcom/mcp2p/tv/HomeScreen$Home;->root:Landroid/widget/FrameLayout;
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda3;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$39;
 
-    invoke-direct {v2, p0, v0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda3;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Ljava/lang/String;)V
+    invoke-direct {v1, v5, p0}, Lcom/mcp2p/tv/HomeScreen$Home$39;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Ljava/lang/String;)V
 
-    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->post(Ljava/lang/Runnable;)Z
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->post(Ljava/lang/Runnable;)Z
 
     :cond_c
+    :goto_6
     return-void
 .end method
 
 .method row()Landroid/widget/LinearLayout;
-    .locals 2
+    .locals 1
 
     .line 1067
     new-instance v0, Landroid/widget/LinearLayout;
 
-    iget-object v1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    const/4 v1, 0x0
+    const/4 p0, 0x0
 
     .line 1068
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v0, p0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 1069
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
+    invoke-virtual {v0, p0}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
 
     .line 1070
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClipToPadding(Z)V
+    invoke-virtual {v0, p0}, Landroid/widget/LinearLayout;->setClipToPadding(Z)V
 
     return-object v0
 .end method
@@ -5042,9 +5012,9 @@
     .line 816
     sget-object v0, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
-    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda43;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$0;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda43;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$0;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-wide/32 v2, 0x1b7740
 
@@ -5059,9 +5029,9 @@
     .line 826
     iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda23;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$11;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda23;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$11;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const/4 v2, 0x0
 
@@ -5282,29 +5252,29 @@
 
     iput-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->listsHeader:Landroid/widget/TextView;
 
+    .line 859
     const-string v1, "Mis listas"
 
-    .line 859
     invoke-virtual {p0, v1, v0}, Lcom/mcp2p/tv/HomeScreen$Home;->header(Ljava/lang/String;Landroid/widget/TextView;)Landroid/view/View;
 
     move-result-object v0
 
     check-cast v0, Landroid/widget/LinearLayout;
 
+    .line 860
     const-string v1, "\u2699 Elegir"
 
     const/high16 v4, 0x41380000    # 11.5f
 
     const v5, -0x110f08
 
-    .line 860
     invoke-virtual {p0, v1, v4, v5, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v1
 
+    .line 861
     const-string v6, "pick"
 
-    .line 861
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
     .line 862
@@ -5349,15 +5319,15 @@
 
     invoke-virtual {v1, v12}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
+    .line 866
     const-string v12, "Elegir qu\u00e9 listas ver en el Inicio"
 
-    .line 866
     invoke-virtual {v1, v12}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 867
-    new-instance v12, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda24;
+    new-instance v12, Lcom/mcp2p/tv/HomeScreen$Home$12;
 
-    invoke-direct {v12, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda24;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v12, p0}, Lcom/mcp2p/tv/HomeScreen$Home$12;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     invoke-virtual {v1, v12}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -5376,16 +5346,16 @@
     .line 870
     invoke-virtual {v0, v1, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    .line 871
     const-string v1, "\u27f3 Actualizar"
 
-    .line 871
     invoke-virtual {p0, v1, v4, v5, v2}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v1
 
+    .line 872
     const-string v4, "upd"
 
-    .line 872
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
     .line 873
@@ -5420,15 +5390,15 @@
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
+    .line 877
     const-string v4, "Actualizar la lista tvonline"
 
-    .line 877
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 878
-    new-instance v4, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda25;
+    new-instance v4, Lcom/mcp2p/tv/HomeScreen$Home$13;
 
-    invoke-direct {v4, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda25;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v4, p0}, Lcom/mcp2p/tv/HomeScreen$Home$13;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -5524,18 +5494,18 @@
 
     move-result-object v0
 
-    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda26;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$14;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda26;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$14;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     invoke-virtual {v0, v1}, Landroid/view/ViewTreeObserver;->addOnWindowFocusChangeListener(Landroid/view/ViewTreeObserver$OnWindowFocusChangeListener;)V
 
     .line 904
     invoke-virtual {p0}, Lcom/mcp2p/tv/HomeScreen$Home;->reload()V
 
+    .line 905
     const-string v0, "id"
 
-    .line 905
     invoke-virtual {p0, v0}, Lcom/mcp2p/tv/HomeScreen$Home;->focusKey(Ljava/lang/String;)V
 
     return-void
@@ -5556,17 +5526,17 @@
     if-lt v0, v1, :cond_0
 
     .line 1327
-    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    const-string v1, "Ya tienes 4 listas en el Inicio: quita una (MEN\u00da sobre la lista) para a\u00f1adir otra"
+    const-string v0, "Ya tienes 4 listas en el Inicio: quita una (MEN\u00da sobre la lista) para a\u00f1adir otra"
 
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
-    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object v0
+    move-result-object p0
 
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
     return-void
 
@@ -5595,26 +5565,26 @@
 
     move-result-object v1
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda14;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$25;
 
-    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda14;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$25;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     .line 1332
     invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    move-result-object v0
+    move-result-object p0
 
-    const-string v1, "Cancelar"
+    const-string v0, "Cancelar"
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
     .line 1334
-    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {p0, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    move-result-object v0
+    move-result-object p0
 
     .line 1335
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
 .end method
@@ -5665,9 +5635,9 @@
     .line 1505
     invoke-virtual {v2, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
+    .line 1506
     const-string v3, "ID AceStream, magnet o URL"
 
-    .line 1506
     invoke-virtual {v2, v3}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
     const/high16 v3, 0x41900000    # 18.0f
@@ -5713,18 +5683,18 @@
 
     invoke-direct {v8, v9}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
+    .line 1515
     const-string v9, "Pegar"
 
-    .line 1515
     invoke-virtual {v8, v9}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     .line 1516
     invoke-virtual {v8, v6}, Landroid/widget/Button;->setAllCaps(Z)V
 
     .line 1517
-    new-instance v9, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda33;
+    new-instance v9, Lcom/mcp2p/tv/HomeScreen$Home$15;
 
-    invoke-direct {v9, p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda33;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Landroid/widget/EditText;)V
+    invoke-direct {v9, p0, v2}, Lcom/mcp2p/tv/HomeScreen$Home$15;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Landroid/widget/EditText;)V
 
     invoke-virtual {v8, v9}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -5786,9 +5756,9 @@
     invoke-virtual {v10, v9}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     .line 1533
-    new-instance v11, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda34;
+    new-instance v11, Lcom/mcp2p/tv/HomeScreen$Home$16;
 
-    invoke-direct {v11, v2, v9}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda34;-><init>(Landroid/widget/EditText;Ljava/lang/String;)V
+    invoke-direct {v11, v2, v9}, Lcom/mcp2p/tv/HomeScreen$Home$16;-><init>(Landroid/widget/EditText;Ljava/lang/String;)V
 
     invoke-virtual {v10, v11}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -5840,9 +5810,9 @@
 
     const v3, -0xa29d86
 
+    .line 1545
     const-string v4, "Recientes: elige uno para rellenar la casilla"
 
-    .line 1545
     invoke-virtual {p0, v4, v1, v3, v6}, Lcom/mcp2p/tv/HomeScreen$Home;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v1
@@ -5907,23 +5877,23 @@
     move-result-object v0
 
     .line 1556
-    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda35;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$17;
 
-    invoke-direct {v1, p0, v2, v0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda35;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Landroid/widget/EditText;Landroid/app/AlertDialog;)V
+    invoke-direct {v1, p0, v2, v0}, Lcom/mcp2p/tv/HomeScreen$Home$17;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Landroid/widget/EditText;Landroid/app/AlertDialog;)V
 
     .line 1566
-    new-instance v3, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda36;
+    new-instance p0, Lcom/mcp2p/tv/HomeScreen$Home$18;
 
-    invoke-direct {v3, v1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda36;-><init>(Ljava/lang/Runnable;)V
+    invoke-direct {p0, v1}, Lcom/mcp2p/tv/HomeScreen$Home$18;-><init>(Ljava/lang/Runnable;)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/EditText;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V
+    invoke-virtual {v2, p0}, Landroid/widget/EditText;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V
 
     .line 1574
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda37;
+    new-instance p0, Lcom/mcp2p/tv/HomeScreen$Home$19;
 
-    invoke-direct {v2, v0, v1}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda37;-><init>(Landroid/app/AlertDialog;Ljava/lang/Runnable;)V
+    invoke-direct {p0, v0, v1}, Lcom/mcp2p/tv/HomeScreen$Home$19;-><init>(Landroid/app/AlertDialog;Ljava/lang/Runnable;)V
 
-    invoke-virtual {v0, v2}, Landroid/app/AlertDialog;->setOnShowListener(Landroid/content/DialogInterface$OnShowListener;)V
+    invoke-virtual {v0, p0}, Landroid/app/AlertDialog;->setOnShowListener(Landroid/content/DialogInterface$OnShowListener;)V
 
     .line 1575
     invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
@@ -6043,9 +6013,9 @@
 
     move-result-object v1
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda12;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$3;
 
-    invoke-direct {v2, v4}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda12;-><init>([Z)V
+    invoke-direct {v2, v4}, Lcom/mcp2p/tv/HomeScreen$Home$3;-><init>([Z)V
 
     .line 1424
     invoke-virtual {v1, v3, v4, v2}, Landroid/app/AlertDialog$Builder;->setMultiChoiceItems([Ljava/lang/CharSequence;[ZLandroid/content/DialogInterface$OnMultiChoiceClickListener;)Landroid/app/AlertDialog$Builder;
@@ -6061,34 +6031,34 @@
 
     move-result-object v1
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda13;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$4;
 
-    invoke-direct {v2, p0, v0, v4}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda13;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Ljava/util/List;[Z)V
-
-    const-string v0, "Guardar"
+    invoke-direct {v2, p0, v0, v4}, Lcom/mcp2p/tv/HomeScreen$Home$4;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;Ljava/util/List;[Z)V
 
     .line 1426
-    invoke-virtual {v1, v0, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    const-string p0, "Guardar"
 
-    move-result-object v0
+    invoke-virtual {v1, p0, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
 
     .line 1433
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
 
     .line 1411
     :cond_2
     :goto_1
-    iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    const-string v2, "A\u00fan no tienes listas"
+    const-string v0, "A\u00fan no tienes listas"
 
-    invoke-static {v0, v2, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object v0
+    move-result-object p0
 
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
     return-void
 .end method
@@ -6156,43 +6126,43 @@
     .line 1650
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result p1
+    move-result p0
 
-    const p2, -0x90702a
+    const p1, -0x90702a
 
-    invoke-virtual {p3, p1, p2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+    invoke-virtual {p3, p0, p1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
     .line 1651
-    new-instance p1, Landroid/graphics/drawable/StateListDrawable;
+    new-instance p0, Landroid/graphics/drawable/StateListDrawable;
 
-    invoke-direct {p1}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
+    invoke-direct {p0}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
 
-    const p2, 0x101009c
+    const p1, 0x101009c
 
     .line 1652
-    filled-new-array {p2}, [I
+    filled-new-array {p1}, [I
 
-    move-result-object p2
+    move-result-object p1
 
-    invoke-virtual {p1, p2, p3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p0, p1, p3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    const p2, 0x10100a7
+    const p1, 0x10100a7
 
     .line 1653
-    filled-new-array {p2}, [I
+    filled-new-array {p1}, [I
 
-    move-result-object p2
+    move-result-object p1
 
-    invoke-virtual {p1, p2, p3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p0, p1, p3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    const/4 p2, 0x0
-
-    new-array p2, p2, [I
+    const/4 p1, 0x0
 
     .line 1654
-    invoke-virtual {p1, p2, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+    new-array p1, p1, [I
 
-    return-object p1
+    invoke-virtual {p0, p1, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    return-object p0
 .end method
 
 .method text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
@@ -6232,13 +6202,13 @@
     .line 1638
     invoke-virtual {p0, p1}, Lcom/mcp2p/tv/HomeScreen$Home;->dp(F)I
 
-    move-result p1
+    move-result p0
 
-    int-to-float p1, p1
+    int-to-float p0, p0
 
-    const/high16 p2, 0x3f800000    # 1.0f
+    const/high16 p1, 0x3f800000    # 1.0f
 
-    invoke-virtual {v0, p1, p2}, Landroid/widget/TextView;->setLineSpacing(FF)V
+    invoke-virtual {v0, p0, p1}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
     return-object v0
 .end method
@@ -6264,9 +6234,7 @@
 
     move-result v1
 
-    xor-int/lit8 v1, v1, 0x1
-
-    if-eqz v1, :cond_0
+    if-nez v1, :cond_0
 
     .line 1399
     iget-wide v2, p1, Lcom/mcp2p/tv/HomeScreen$PlaylistItem;->id:J
@@ -6298,7 +6266,7 @@
     .line 1402
     iget-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    if-eqz v1, :cond_1
+    if-nez v1, :cond_1
 
     const-string v0, "Oculta del Inicio (sigue en Listas)"
 
@@ -6317,9 +6285,9 @@
     .line 1403
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
+    .line 1404
     const-string p1, "pick"
 
-    .line 1404
     iput-object p1, p0, Lcom/mcp2p/tv/HomeScreen$Home;->pendingFocus:Ljava/lang/String;
 
     .line 1405
@@ -6348,18 +6316,18 @@
     :cond_0
     iget-object v0, p0, Lcom/mcp2p/tv/HomeScreen$Home;->a:Landroid/app/Activity;
 
-    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda42;
+    new-instance v2, Lcom/mcp2p/tv/HomeScreen$Home$23;
 
-    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda42;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v2, p0}, Lcom/mcp2p/tv/HomeScreen$Home$23;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     invoke-static {v0, v1, v2}, Lcom/mcp2p/tv/HomeScreen$TvOnline;->ensure(Landroid/content/Context;ZLjava/lang/Runnable;)V
 
     .line 822
     sget-object v0, Lcom/mcp2p/tv/HomeScreen;->MAIN:Landroid/os/Handler;
 
-    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda43;
+    new-instance v1, Lcom/mcp2p/tv/HomeScreen$Home$0;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$$ExternalSyntheticLambda43;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/tv/HomeScreen$Home$0;-><init>(Lcom/mcp2p/tv/HomeScreen$Home;)V
 
     const-wide/32 v2, 0x1b7740
 

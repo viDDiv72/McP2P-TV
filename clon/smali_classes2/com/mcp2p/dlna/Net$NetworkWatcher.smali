@@ -37,9 +37,9 @@
     .locals 0
 
     .line 94
-    iget-object p1, p0, Lcom/mcp2p/dlna/Net$NetworkWatcher;->onChange:Ljava/lang/Runnable;
+    iget-object p0, p0, Lcom/mcp2p/dlna/Net$NetworkWatcher;->onChange:Ljava/lang/Runnable;
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method
@@ -48,9 +48,9 @@
     .locals 0
 
     .line 98
-    iget-object p1, p0, Lcom/mcp2p/dlna/Net$NetworkWatcher;->onChange:Ljava/lang/Runnable;
+    iget-object p0, p0, Lcom/mcp2p/dlna/Net$NetworkWatcher;->onChange:Ljava/lang/Runnable;
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method

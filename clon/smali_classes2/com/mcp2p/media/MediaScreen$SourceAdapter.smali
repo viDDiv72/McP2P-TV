@@ -60,19 +60,18 @@
 
     if-eqz v0, :cond_0
 
-    const/4 v0, 0x1
+    const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
     :cond_0
-    iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->items:Ljava/util/List;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->items:Ljava/util/List;
 
-    invoke-interface {v0}, Ljava/util/List;->size()I
+    invoke-interface {p0}, Ljava/util/List;->size()I
 
-    move-result v0
+    move-result p0
 
-    :goto_0
-    return v0
+    return p0
 .end method
 
 .method public getItem(I)Ljava/lang/Object;
@@ -83,44 +82,42 @@
 
     if-eqz v0, :cond_0
 
-    goto :goto_0
+    return-object v0
 
     :cond_0
-    iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->items:Ljava/util/List;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->items:Ljava/util/List;
 
-    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p0
 
-    :goto_0
-    return-object v0
+    return-object p0
 .end method
 
 .method public getItemId(I)J
-    .locals 2
+    .locals 0
 
-    int-to-long v0, p1
+    int-to-long p0, p1
 
-    return-wide v0
+    return-wide p0
 .end method
 
 .method public getItemViewType(I)I
     .locals 0
 
     .line 1289
-    iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->message:Ljava/lang/String;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->message:Ljava/lang/String;
 
-    if-eqz p1, :cond_0
+    if-eqz p0, :cond_0
 
-    const/4 p1, 0x1
+    const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
     :cond_0
-    const/4 p1, 0x0
+    const/4 p0, 0x0
 
-    :goto_0
-    return p1
+    return p0
 .end method
 
 .method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
@@ -213,17 +210,17 @@
     invoke-virtual {p2, p1, v0, p3, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 1303
-    iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->s:Lcom/mcp2p/media/MediaScreen$Screen;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->s:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    const p3, -0xebe9db
+    const p1, -0xebe9db
 
-    const/16 v0, 0xc
+    const/16 p3, 0xc
 
-    invoke-virtual {p1, p3, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->round(II)Landroid/graphics/drawable/GradientDrawable;
+    invoke-virtual {p0, p1, p3}, Lcom/mcp2p/media/MediaScreen$Screen;->round(II)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p2, p0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     return-object p2
 
@@ -306,9 +303,9 @@
     .line 1318
     iget-object p1, p3, Lcom/mcp2p/media/MediaScreen$Row;->root:Landroid/widget/LinearLayout;
 
-    new-instance p3, Lcom/mcp2p/media/MediaScreen$SourceAdapter$$ExternalSyntheticLambda0;
+    new-instance p3, Lcom/mcp2p/media/MediaScreen$SourceAdapter$0;
 
-    invoke-direct {p3, p0, v0}, Lcom/mcp2p/media/MediaScreen$SourceAdapter$$ExternalSyntheticLambda0;-><init>(Lcom/mcp2p/media/MediaScreen$SourceAdapter;Lcom/mcp2p/media/Sources$Stream;)V
+    invoke-direct {p3, p0, v0}, Lcom/mcp2p/media/MediaScreen$SourceAdapter$0;-><init>(Lcom/mcp2p/media/MediaScreen$SourceAdapter;Lcom/mcp2p/media/Sources$Stream;)V
 
     invoke-virtual {p1, p3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -316,39 +313,38 @@
 .end method
 
 .method public getViewTypeCount()I
-    .locals 1
+    .locals 0
 
-    const/4 v0, 0x2
+    const/4 p0, 0x2
 
-    return v0
+    return p0
 .end method
 
 .method public isEnabled(I)Z
     .locals 0
 
     .line 1293
-    iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->message:Ljava/lang/String;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->message:Ljava/lang/String;
 
-    if-nez p1, :cond_0
+    if-nez p0, :cond_0
 
-    const/4 p1, 0x1
+    const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
     :cond_0
-    const/4 p1, 0x0
+    const/4 p0, 0x0
 
-    :goto_0
-    return p1
+    return p0
 .end method
 
 .method synthetic lambda$getView$0$com-mcp2p-media-MediaScreen$SourceAdapter(Lcom/mcp2p/media/Sources$Stream;Landroid/view/View;)V
     .locals 0
 
     .line 1318
-    iget-object p2, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->s:Lcom/mcp2p/media/MediaScreen$Screen;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$SourceAdapter;->s:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    invoke-virtual {p2, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->play(Lcom/mcp2p/media/Sources$Stream;)V
+    invoke-virtual {p0, p1}, Lcom/mcp2p/media/MediaScreen$Screen;->play(Lcom/mcp2p/media/Sources$Stream;)V
 
     return-void
 .end method

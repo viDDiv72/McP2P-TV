@@ -402,6 +402,7 @@
 
     const/16 v4, 0x4000
 
+    .line 159
     :try_start_3
     new-array v4, v4, [B
 
@@ -503,14 +504,14 @@
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
     :cond_7
+    const/4 p0, 0x1
+
     if-eqz p1, :cond_8
 
     .line 177
     invoke-virtual {p1}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_8
-    const/4 p0, 0x1
-
     return p0
 
     .line 172
@@ -660,7 +661,7 @@
 
     if-nez v0, :cond_0
 
-    return-void
+    goto :goto_1
 
     .line 97
     :cond_0
@@ -718,7 +719,7 @@
     :cond_3
     if-nez v0, :cond_4
 
-    return-void
+    goto :goto_1
 
     .line 104
     :cond_4
@@ -729,7 +730,7 @@
     :cond_5
     if-nez v0, :cond_6
 
-    return-void
+    goto :goto_1
 
     .line 107
     :cond_6
@@ -740,15 +741,16 @@
     .line 109
     sget-object p1, Lcom/mcp2p/media/Images;->MAIN:Landroid/os/Handler;
 
-    new-instance p2, Lcom/mcp2p/media/Images$$ExternalSyntheticLambda1;
+    new-instance p2, Lcom/mcp2p/media/Images$1;
 
-    invoke-direct {p2, p3, p0, v0}, Lcom/mcp2p/media/Images$$ExternalSyntheticLambda1;-><init>(Ljava/lang/String;Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V
+    invoke-direct {p2, p3, p0, v0}, Lcom/mcp2p/media/Images$1;-><init>(Ljava/lang/String;Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     :catchall_0
+    :goto_1
     return-void
 .end method
 
@@ -807,9 +809,9 @@
     .line 93
     sget-object v0, Lcom/mcp2p/media/Images;->POOL:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v2, Lcom/mcp2p/media/Images$$ExternalSyntheticLambda0;
+    new-instance v2, Lcom/mcp2p/media/Images$0;
 
-    invoke-direct {v2, p0, p1, p2, v1}, Lcom/mcp2p/media/Images$$ExternalSyntheticLambda0;-><init>(Landroid/widget/ImageView;Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v2, p0, p1, p2, v1}, Lcom/mcp2p/media/Images$0;-><init>(Landroid/widget/ImageView;Ljava/lang/String;ILjava/lang/String;)V
 
     invoke-interface {v0, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -874,7 +876,7 @@
 
     if-nez p0, :cond_0
 
-    return-void
+    goto :goto_1
 
     .line 136
     :cond_0
@@ -903,5 +905,6 @@
     goto :goto_0
 
     :cond_2
+    :goto_1
     return-void
 .end method

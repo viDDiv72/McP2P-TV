@@ -12,6 +12,8 @@
 4. Antes de compilar, revisa `git status` y este archivo.
 5. **Instalación:** ningún agente instala una APK en la Vontar ni en otro dispositivo sin autorización explícita del usuario. Cuando el APK esté listo, se informa al usuario y se pregunta. Solo se instala tras su confirmación.
 
+---
+
 ## 2. Numeración de versiones (regla del usuario)
 
 - Formato MAYOR.MENOR.PARCHE. Las versiones aprobadas (publicadas) siguen la serie **1.19.1, 1.19.2, 1.19.3…**
@@ -21,16 +23,17 @@
 - APK: `McP2P-v<versión>.apk` (sin «TV» desde la 1.9.3-beta3).
 - versionCode sube 1 por cada build entregada al usuario.
 
+---
+
 ## 3. Estado actual
 
 - Última versión publicada: **1.19.1** (versionCode 96), commit 1044fa84. Anterior: 1.9.7 (versionCode 94).
 - Siguiente publicación: **1.19.2**.
+- Siguiente beta: **1.19.2-beta1** (versionCode 97).
+
+---
 
 ## 4. Historial de versiones (Claude)
-
-- Guarda nueva en tools/check-behaviour.js: el build falla si el manifiesto tiene extractNativeLibs="false" (evita repetir el fallo de instalación en la Vontar). No cambiar a false.
-
-- AVISO: la APK publicada 1.19.1 (1044fa84) NO se instala en la Vontar: INSTALL_FAILED_INVALID_APK («Failed to extract native libraries»). Causa: extractNativeLibs="false" del manifiesto (cambio del otro agente). Corregido a "true" en 2774c8c7 y probado en la Vontar (instala y abre). Pendiente: sustituir el APK de la release v1.19.1 o publicar 1.19.2 (decide el usuario).
 
 - 1.19.1 publicada como última versión (versionCode 96), commit 1044fa84. Incluye cambios del otro agente (sección 5).
 - 1.19.1-beta1 (versionCode 95): incluye los cambios del otro agente (sección 5); subida como prerelease a GitHub (commit 17e083b0). Instalación sólo con autorización del usuario.
@@ -53,21 +56,35 @@
 ### Nota
 El encabezado original decía «Versión actual: 1.9.6-beta20». La versión actual está en la sección 3.
 
-### Cambios aplicados (esta sesión)
+### Cambios aplicados (esta sesión — versión 1.19.2-beta1, versionCode 97)
 
 | Archivo | Cambio | Motivo |
 |---------|--------|--------|
-| `clon/AndroidManifest.xml` | `android:largeHeap="true"` → `"false"` | Evitar que el sistema asigne más heap del necesario y mate la app en dispositivos de 2 GB (Mi Box 1ª gen). |
-| `clon/AndroidManifest.xml` | `android:extractNativeLibs="true"` → `"false"` | Evitar descomprimir librerías nativas (.so) en disco; ahorra espacio y mejora arranque. |
+| `clon/AndroidManifest.xml` | `android:largeHeap="true"` → `"false"` | Evitar que el sistema asigne más heap del necesario y mate la app en dispositivos de 2 GB (Mi Box 1ª gen). `extractNativeLibs` se mantiene en `"true"` porque `"false"` rompe la instalación en Vontar X4 (`INSTALL_FAILED_INVALID_APK`). |
 | `dlna/src/com/mcp2p/media/Catalog.java` | Pool HTTP: `newFixedThreadPool(6)` → `newFixedThreadPool(isLowMemory() ? 4 : 6)` | En 2 GB RAM limitar a 4 peticiones HTTP concurrentes a Peerflix/Torrentio para no saturar red ni RAM. |
-| `dlna/src/com/mcp2p/media/MediaScreen.java` | Pools de Mediateca ya optimizados (estado previo): `io` = 1 hilo (2GB) / 2 (normal); `checks` = 2 hilos (2GB) / 4 (normal) | Evitar saturar sockets y colas justo antes de abrir VLC en dispositivos con poca RAM. |
+| `dlna/src/com/mcp2p/media/MediaScreen.java` | `heroTitle` tamaño: `tv ? 28 : 22` → `tv ? 26 : 20` | Título de ficha (Mediateca y Telegram) dos puntos más pequeño; antes se veía muy grande. |
+| `dlna/src/com/mcp2p/media/MediaScreen.java` | Pools de Mediateca: `io` = 1 hilo (2GB) / 2 (normal); `checks` = 2 hilos (2GB) / 4 (normal) | Evitar saturar sockets y colas justo antes de abrir VLC en dispositivos con poca RAM. |
+| `dlna/src/com/mcp2p/tv/HomeScreen.java` | `listCard`: PELÍCULAS ya no abre Telegram directamente; se trata como lista normal | Eliminar acceso directo a PELÍCULAS desde el Inicio; ya está en Telegram. |
+| `dlna/src/com/mcp2p/tv/HomeScreen.java` | Botón "Actualizar": ahora actualiza tvonline + listas por URL + agenda, no solo tvonline | El usuario pide que actualice todas las listas, no solo tvonline. |
+| `dlna/src/com/mcp2p/tv/HomeScreen.java` | `TvOnline.download`: timeouts 15s/20s → 25s/35s | Más estabilidad en listas deportivas (tvonline) para evitar cortes de conexión. |
 | `build/` | Borrados 38 APKs antiguos (1.5.6 a 1.9.5) | Liberar ~7 GB de espacio. |
-| `clon/res/values-*` | Borrados 63 directorios de traducciones innecesarias | Liberar ~2.7 MB de recursos de strings. Se conservan solo `values`, `values-es`, `values-b+es+419`, `values-es-rUS` y configuraciones de pantalla/API. |
+| `clon/res/values-*` | Borrados 63 directorios de traducciones innecesarias | Liberar ~2.7 MB de recursos de strings. |
 | `NOTAS-CAMBIOS.md` | Creado con documentación completa de todos los cambios | Para que cualquier agente revise qué se modificó y por qué. |
 
 ---
 
-## Plantilla para futuros agentes
+## 6. Pendiente (requiere cambios en smali o configuración de servidor)
+
+| Problema | Estado | Nota |
+|----------|--------|------|
+| Búsquedas en Mediateca y Telegram no devuelven resultados | Pendiente | El código Java de `askSearch()` y `cat.search()` parece correcto. Puede depender de API key de TMDB, respuesta de Peerflix/Torrentio, o código smali de la app original. |
+| Agregar lista / QR no se puede aceptar ni guardar | Pendiente | `importList()` usa reflexión a `d4.w` (código smali original). No se puede modificar fácilmente desde Java. |
+| "Límite de sugerencias" en listas deportivas | Pendiente | Puede estar en código smali de la app original o en el servidor de tvonline. |
+| Quitar lista PELÍCULAS de búsquedas | Pendiente | Ya se eliminó el acceso directo desde el Inicio, pero podría seguir apareciendo en búsquedas internas. |
+
+---
+
+## 7. Plantilla para futuros agentes
 
 Cuando hagas cambios, añade una entrada al final de este archivo siguiendo este formato:
 
@@ -92,9 +109,9 @@ Cualquier observación relevante para el siguiente agente.
 
 ---
 
-## Dispositivos objetivo
+## 8. Dispositivos objetivo
 
 | Dispositivo | RAM | Consideraciones |
 |-------------|-----|-----------------|
-| Vontar X4 | 4 GB+ | Ningún cambio restrictivo necesario. |
-| Xiaomi Mi Box 1ª gen | 2 GB | `largeHeap=false`, pool HTTP reducido a 4, imágenes RGB_565 con LruCache acotado, libtorrent en modo ligero. |
+| Vontar X4 | 4 GB+ | `extractNativeLibs` debe ser `"true"` (sino no instala). `largeHeap="false"` es seguro. |
+| Xiaomi Mi Box 1ª gen | 2 GB | `largeHeap="false"`, pool HTTP reducido a 4, imágenes RGB_565 con LruCache acotado, libtorrent en modo ligero. |

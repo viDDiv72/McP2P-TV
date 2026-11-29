@@ -47,16 +47,16 @@
 .end method
 
 .method private again()V
-    .locals 1
+    .locals 0
 
     .line 486
-    iget-object v0, p0, Lcom/mcp2p/tv/TvFocus$DeviceWatcher;->decor:Ljava/lang/ref/WeakReference;
+    iget-object p0, p0, Lcom/mcp2p/tv/TvFocus$DeviceWatcher;->decor:Ljava/lang/ref/WeakReference;
 
-    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+    invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p0
 
-    check-cast v0, Landroid/view/View;
+    check-cast p0, Landroid/view/View;
 
     return-void
 .end method

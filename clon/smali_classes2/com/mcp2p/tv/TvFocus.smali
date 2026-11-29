@@ -40,9 +40,9 @@
 
     const/4 v0, 0x2
 
+    .line 218
     new-array v0, v0, [I
 
-    .line 218
     sput-object v0, Lcom/mcp2p/tv/TvFocus;->LOC:[I
 
     return-void
@@ -104,16 +104,16 @@
     move-result-object v1
 
     .line 81
-    new-instance v3, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda6;
+    new-instance v3, Lcom/mcp2p/tv/TvFocus$2;
 
-    invoke-direct {v3, v2}, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda6;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
+    invoke-direct {v3, v2}, Lcom/mcp2p/tv/TvFocus$2;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
 
     invoke-virtual {v1, v3}, Landroid/view/ViewTreeObserver;->addOnGlobalFocusChangeListener(Landroid/view/ViewTreeObserver$OnGlobalFocusChangeListener;)V
 
     .line 82
-    new-instance v3, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda7;
+    new-instance v3, Lcom/mcp2p/tv/TvFocus$3;
 
-    invoke-direct {v3, v2}, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda7;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
+    invoke-direct {v3, v2}, Lcom/mcp2p/tv/TvFocus$3;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
 
     invoke-virtual {v1, v3}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
@@ -152,14 +152,14 @@
 
     if-ge v0, v1, :cond_0
 
-    return-void
+    goto :goto_0
 
     .line 99
     :cond_0
     :try_start_0
-    new-instance v0, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda1;
+    new-instance v0, Lcom/mcp2p/tv/TvFocus$4;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda1;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
+    invoke-direct {v0, p0}, Lcom/mcp2p/tv/TvFocus$4;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnCapturedPointerListener(Landroid/view/View$OnCapturedPointerListener;)V
 
@@ -168,9 +168,9 @@
 
     move-result-object v0
 
-    new-instance v1, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda2;
+    new-instance v1, Lcom/mcp2p/tv/TvFocus$5;
 
-    invoke-direct {v1}, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda2;-><init>()V
+    invoke-direct {v1}, Lcom/mcp2p/tv/TvFocus$5;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/view/ViewTreeObserver;->addOnWindowFocusChangeListener(Landroid/view/ViewTreeObserver$OnWindowFocusChangeListener;)V
 
@@ -210,20 +210,20 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    :cond_1
+    :goto_0
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 118
     const-string p1, "Mcp2pTvFocus"
 
     const-string v0, "No se pudo capturar el puntero"
 
-    .line 118
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :cond_1
-    :goto_0
     return-void
 .end method
 
@@ -240,7 +240,7 @@
 
     if-nez v0, :cond_0
 
-    return-void
+    goto :goto_0
 
     .line 309
     :cond_0
@@ -279,6 +279,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
+    :goto_0
     return-void
 .end method
 
@@ -307,26 +308,26 @@
     return v0
 
     :cond_0
-    if-eqz p0, :cond_4
+    if-eqz p0, :cond_5
 
     .line 271
     instance-of v1, p0, Landroid/widget/EditText;
 
-    if-nez v1, :cond_4
+    if-nez v1, :cond_5
 
     instance-of v1, p0, Landroid/view/SurfaceView;
 
-    if-nez v1, :cond_4
+    if-nez v1, :cond_5
 
     instance-of v1, p0, Landroid/view/TextureView;
 
-    if-nez v1, :cond_4
+    if-nez v1, :cond_5
 
     instance-of v1, p0, Landroid/widget/AbsSeekBar;
 
     if-eqz v1, :cond_1
 
-    goto :goto_0
+    goto :goto_1
 
     .line 273
     :cond_1
@@ -338,14 +339,14 @@
 
     move-result-object v1
 
+    .line 274
     const-string v2, "RecyclerView"
 
-    .line 274
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v2
 
-    if-nez v2, :cond_4
+    if-nez v2, :cond_5
 
     const-string v2, "PlayerView"
 
@@ -353,7 +354,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_4
+    if-nez v2, :cond_5
 
     const-string v2, "VLCVideoLayout"
 
@@ -361,7 +362,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_4
+    if-nez v2, :cond_5
 
     const-string v2, "WebView"
 
@@ -372,7 +373,7 @@
 
     if-eqz v1, :cond_2
 
-    goto :goto_0
+    goto :goto_1
 
     .line 277
     :cond_2
@@ -380,7 +381,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_4
 
     .line 278
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
@@ -401,13 +402,21 @@
 
     cmpg-float p0, p0, v1
 
-    if-gez p0, :cond_4
+    if-gez p0, :cond_3
+
+    goto :goto_0
 
     :cond_3
-    const/4 v0, 0x1
+    return v0
 
     :cond_4
     :goto_0
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_5
+    :goto_1
     return v0
 .end method
 
@@ -714,13 +723,13 @@
     .line 238
     aget v2, v0, v2
 
-    if-lt p1, v2, :cond_5
+    if-lt p1, v2, :cond_4
 
     const/4 v3, 0x1
 
     aget v4, v0, v3
 
-    if-lt p2, v4, :cond_5
+    if-lt p2, v4, :cond_4
 
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
@@ -728,7 +737,7 @@
 
     add-int/2addr v2, v4
 
-    if-ge p1, v2, :cond_5
+    if-ge p1, v2, :cond_4
 
     aget v0, v0, v3
 
@@ -740,7 +749,7 @@
 
     if-lt p2, v0, :cond_1
 
-    goto :goto_2
+    goto :goto_1
 
     .line 239
     :cond_1
@@ -798,16 +807,10 @@
 
     if-eqz p1, :cond_4
 
-    goto :goto_1
-
-    :cond_4
-    move-object p0, v1
-
-    :goto_1
     return-object p0
 
-    :cond_5
-    :goto_2
+    :cond_4
+    :goto_1
     return-object v1
 .end method
 
@@ -882,28 +885,27 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 186
     const-string p1, "Mcp2pTvFocus"
 
     const-string v0, "No se pudo ocultar el puntero"
 
-    .line 186
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_0
     return-void
 .end method
 
 .method public static install(Landroid/app/Application;)V
     .locals 2
 
+    .line 43
     const-string v0, "Mcp2pTvFocus"
 
-    .line 43
     :try_start_0
     invoke-static {p0}, Lcom/mcp2p/dlna/DlnaRenderer;->isTv(Landroid/content/Context;)Z
 
@@ -921,24 +923,23 @@
 
     invoke-virtual {p0, v1}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
 
+    .line 45
     const-string p0, "Navegaci\u00f3n con mando activada"
 
-    .line 45
     invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 47
     const-string v1, "No se pudo activar la navegaci\u00f3n con mando"
 
-    .line 47
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_0
     return-void
 .end method
 
@@ -1058,9 +1059,9 @@
     .locals 1
 
     .line 81
-    new-instance v0, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda0;
+    new-instance v0, Lcom/mcp2p/tv/TvFocus$6;
 
-    invoke-direct {v0, p0, p1, p2}, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda0;-><init>(Lcom/mcp2p/tv/TvFocus$State;Landroid/view/View;Landroid/view/View;)V
+    invoke-direct {v0, p0, p1, p2}, Lcom/mcp2p/tv/TvFocus$6;-><init>(Lcom/mcp2p/tv/TvFocus$State;Landroid/view/View;Landroid/view/View;)V
 
     invoke-static {v0}, Lcom/mcp2p/tv/TvFocus;->safe(Ljava/lang/Runnable;)V
 
@@ -1080,9 +1081,9 @@
     .locals 1
 
     .line 82
-    new-instance v0, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda5;
+    new-instance v0, Lcom/mcp2p/tv/TvFocus$7;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda5;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
+    invoke-direct {v0, p0}, Lcom/mcp2p/tv/TvFocus$7;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
 
     invoke-static {v0}, Lcom/mcp2p/tv/TvFocus;->safe(Ljava/lang/Runnable;)V
 
@@ -1105,11 +1106,11 @@
     :catchall_0
     move-exception p0
 
+    .line 103
     const-string p1, "Mcp2pTvFocus"
 
     const-string p2, "Puntero capturado (ignorado)"
 
-    .line 103
     invoke-static {p1, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     const/4 p0, 0x0
@@ -1141,9 +1142,9 @@
     iput-boolean v0, p0, Lcom/mcp2p/tv/TvFocus$State;->recoveryPosted:Z
 
     .line 342
-    new-instance v0, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda3;
+    new-instance v0, Lcom/mcp2p/tv/TvFocus$0;
 
-    invoke-direct {v0, p0}, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda3;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
+    invoke-direct {v0, p0}, Lcom/mcp2p/tv/TvFocus$0;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
 
     invoke-static {v0}, Lcom/mcp2p/tv/TvFocus;->safe(Ljava/lang/Runnable;)V
 
@@ -1459,16 +1460,14 @@
 
     move-result-object p1
 
-    const/4 v0, 0x0
-
     if-eqz p1, :cond_2
 
     .line 295
     invoke-virtual {p2}, Landroid/view/View;->getWidth()I
 
-    move-result v1
+    move-result v0
 
-    int-to-float v1, v1
+    int-to-float v0, v0
 
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
@@ -1476,91 +1475,83 @@
 
     int-to-float p1, p1
 
-    const v2, 0x3f19999a    # 0.6f
+    const v1, 0x3f19999a    # 0.6f
 
-    mul-float/2addr p1, v2
+    mul-float/2addr p1, v1
 
-    cmpl-float p1, v1, p1
+    cmpl-float p1, v0, p1
 
     if-lez p1, :cond_2
 
-    const/4 p1, 0x1
+    const p1, 0x3f81eb85    # 1.015f
 
     goto :goto_0
 
     :cond_2
-    move p1, v0
-
-    :goto_0
-    if-eqz p1, :cond_3
-
-    const p1, 0x3f81eb85    # 1.015f
-
-    goto :goto_1
-
-    :cond_3
     const p1, 0x3f87ae14    # 1.06f
 
     .line 297
-    :goto_1
+    :goto_0
     invoke-static {}, Lcom/mcp2p/tv/AppInfo;->isLowMemory()Z
 
-    move-result v1
+    move-result v0
 
-    if-nez v1, :cond_4
+    if-nez v0, :cond_3
 
     invoke-virtual {p2}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {v1, p1}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {v0, p1}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {v1, p1}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {v0, p1}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    const-wide/16 v1, 0x78
+    const-wide/16 v0, 0x78
 
-    invoke-virtual {p1, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
     .line 298
-    :cond_4
+    :cond_3
     invoke-static {p2}, Lcom/mcp2p/tv/TvFocus;->ownsFocusStyle(Landroid/view/View;)Z
 
     move-result p1
 
-    if-nez p1, :cond_5
+    if-nez p1, :cond_4
 
     invoke-virtual {p2}, Landroid/view/View;->getWidth()I
 
     move-result p1
 
-    if-lez p1, :cond_5
+    if-lez p1, :cond_4
 
     invoke-virtual {p2}, Landroid/view/View;->getHeight()I
 
     move-result p1
 
-    if-lez p1, :cond_5
+    if-lez p1, :cond_4
 
     .line 299
     iget-object p1, p0, Lcom/mcp2p/tv/TvFocus$State;->ring:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {p2}, Landroid/view/View;->getWidth()I
 
-    move-result v1
+    move-result v0
 
     invoke-virtual {p2}, Landroid/view/View;->getHeight()I
 
-    move-result v2
+    move-result v1
 
-    invoke-virtual {p1, v0, v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setBounds(IIII)V
+    const/4 v2, 0x0
+
+    invoke-virtual {p1, v2, v2, v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setBounds(IIII)V
 
     .line 300
     invoke-virtual {p2}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
@@ -1572,7 +1563,7 @@
     invoke-virtual {p1, v0}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
 
     .line 302
-    :cond_5
+    :cond_4
     iput-object p2, p0, Lcom/mcp2p/tv/TvFocus$State;->highlighted:Landroid/view/View;
 
     return-void
@@ -1928,7 +1919,7 @@
 
     if-eqz v1, :cond_1
 
-    return-void
+    goto :goto_0
 
     .line 351
     :cond_1
@@ -1954,7 +1945,7 @@
 
     if-eqz v1, :cond_2
 
-    return-void
+    goto :goto_0
 
     .line 355
     :cond_2
@@ -2023,7 +2014,7 @@
 
     if-nez p1, :cond_0
 
-    return-void
+    goto :goto_1
 
     .line 331
     :cond_0
@@ -2055,6 +2046,7 @@
     goto :goto_0
 
     :cond_1
+    :goto_1
     return-void
 .end method
 
@@ -2093,19 +2085,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    return-void
 
     :catchall_0
     move-exception p0
 
+    .line 256
     const-string v0, "Mcp2pTvFocus"
 
     const-string v1, "Fallo en la ayuda de foco (ignorado)"
 
-    .line 256
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_0
     return-void
 .end method
 
@@ -2137,9 +2128,9 @@
     move-result-object v0
 
     .line 340
-    new-instance v1, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda4;
+    new-instance v1, Lcom/mcp2p/tv/TvFocus$1;
 
-    invoke-direct {v1, p0}, Lcom/mcp2p/tv/TvFocus$$ExternalSyntheticLambda4;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
+    invoke-direct {v1, p0}, Lcom/mcp2p/tv/TvFocus$1;-><init>(Lcom/mcp2p/tv/TvFocus$State;)V
 
     const-wide/16 v2, 0x96
 
@@ -2149,12 +2140,12 @@
 .end method
 
 .method static sendKey(Lcom/mcp2p/tv/TvFocus$State;I)V
-    .locals 11
+    .locals 8
 
     .line 169
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    move-result-wide v8
+    move-result-wide v1
 
     .line 171
     iget-object p0, p0, Lcom/mcp2p/tv/TvFocus$State;->activity:Landroid/app/Activity;
@@ -2168,34 +2159,28 @@
     move-result-object p0
 
     .line 172
-    new-instance v10, Landroid/view/KeyEvent;
+    new-instance v0, Landroid/view/KeyEvent;
 
     const/4 v5, 0x0
 
     const/4 v7, 0x0
 
-    move-object v0, v10
-
-    move-wide v1, v8
-
-    move-wide v3, v8
+    move-wide v3, v1
 
     move v6, p1
 
     invoke-direct/range {v0 .. v7}, Landroid/view/KeyEvent;-><init>(JJIII)V
 
-    invoke-interface {p0, v10}, Landroid/view/Window$Callback;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
+    invoke-interface {p0, v0}, Landroid/view/Window$Callback;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 
     .line 173
-    new-instance v10, Landroid/view/KeyEvent;
+    new-instance v0, Landroid/view/KeyEvent;
 
     const/4 v5, 0x1
 
-    move-object v0, v10
-
     invoke-direct/range {v0 .. v7}, Landroid/view/KeyEvent;-><init>(JJIII)V
 
-    invoke-interface {p0, v10}, Landroid/view/Window$Callback;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
+    invoke-interface {p0, v0}, Landroid/view/Window$Callback;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 
     return-void
 .end method
@@ -2309,7 +2294,7 @@
 
     if-ne v5, v4, :cond_5
 
-    return-void
+    goto :goto_3
 
     :cond_5
     add-int/lit8 v3, v3, 0x1
@@ -2357,11 +2342,10 @@
 
     const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
     :cond_0
     const/4 p0, 0x0
 
-    :goto_0
     return p0
 .end method

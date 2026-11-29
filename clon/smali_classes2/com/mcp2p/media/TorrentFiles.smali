@@ -192,7 +192,7 @@
 
     invoke-interface {v0, p0, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_0
+    return-void
 
     .line 108
     :cond_1
@@ -206,7 +206,6 @@
 
     invoke-interface {p1, p0}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    :goto_0
     return-void
 .end method
 
@@ -258,11 +257,11 @@
 .end method
 
 .method private static pick(Ljava/lang/String;ILjava/lang/Object;)I
-    .locals 6
+    .locals 7
 
     if-nez p0, :cond_0
 
-    return p1
+    goto :goto_0
 
     .line 124
     :cond_0
@@ -295,7 +294,7 @@
     :cond_1
     if-nez p2, :cond_2
 
-    return p1
+    goto :goto_0
 
     .line 127
     :cond_2
@@ -309,6 +308,8 @@
 
     new-array v3, v2, [Ljava/lang/Class;
 
+    const/4 v3, 0x0
+
     invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
@@ -318,24 +319,22 @@
 
     move-result-object v1
 
-    const-string v3, "fileSize"
+    const-string v4, "fileSize"
 
-    const/4 v4, 0x1
+    const/4 v5, 0x1
 
-    new-array v4, v4, [Ljava/lang/Class;
+    new-array v5, v5, [Ljava/lang/Class;
 
-    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v5, v4, v2
+    aput-object v6, v5, v2
 
-    invoke-virtual {v1, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v1, v4, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
-    new-array v2, v2, [Ljava/lang/Object;
-
     .line 129
-    invoke-virtual {v0, p2, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -385,9 +384,11 @@
     .line 132
     invoke-virtual {p0}, Ljava/lang/Integer;->intValue()I
 
-    move-result p1
+    move-result p0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return p0
 
     :catchall_0
     :cond_4
@@ -531,17 +532,16 @@
 
     const/16 p0, 0x2710
 
-    goto :goto_0
+    return p0
 
     :cond_0
     const/16 p0, 0x3a98
 
-    goto :goto_0
+    return p0
 
     :cond_1
     const/16 p0, 0xbb8
 
-    :goto_0
     return p0
 .end method
 
@@ -554,17 +554,16 @@
 
     const/16 p0, 0x1388
 
-    goto :goto_0
+    return p0
 
     :cond_0
     const/16 p0, 0x1f40
 
-    goto :goto_0
+    return p0
 
     :cond_1
     const/16 p0, 0x5dc
 
-    :goto_0
     return p0
 .end method
 
@@ -591,13 +590,13 @@
 
     invoke-direct {v1}, Lcom/mcp2p/media/TorrentFiles$Geometry;-><init>()V
 
+    .line 144
     const-string v2, "fileOffset"
 
     const/4 v3, 0x1
 
     new-array v4, v3, [Ljava/lang/Class;
 
-    .line 144
     sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
     const/4 v6, 0x0
@@ -608,13 +607,13 @@
 
     move-result-object v2
 
-    new-array v4, v3, [Ljava/lang/Object;
-
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v5
+    move-result-object v4
 
-    aput-object v5, v4, v6
+    filled-new-array {v4}, [Ljava/lang/Object;
+
+    move-result-object v4
 
     invoke-virtual {v2, p2, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -628,28 +627,28 @@
 
     iput-wide v4, v1, Lcom/mcp2p/media/TorrentFiles$Geometry;->offset:J
 
+    .line 145
     const-string v2, "fileSize"
 
-    new-array v4, v3, [Ljava/lang/Class;
+    new-array v3, v3, [Ljava/lang/Class;
 
-    .line 145
-    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v5, v4, v6
+    aput-object v4, v3, v6
 
-    invoke-virtual {v0, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v0, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v2
-
-    new-array v3, v3, [Ljava/lang/Object;
 
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p1
 
-    aput-object p1, v3, v6
+    filled-new-array {p1}, [Ljava/lang/Object;
 
-    invoke-virtual {v2, p2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object p1
+
+    invoke-virtual {v2, p2, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p1
 
@@ -661,16 +660,16 @@
 
     iput-wide v2, v1, Lcom/mcp2p/media/TorrentFiles$Geometry;->size:J
 
+    .line 146
     const-string p1, "pieceLength"
 
     new-array v2, v6, [Ljava/lang/Class;
 
-    .line 146
+    const/4 v2, 0x0
+
     invoke-virtual {v0, p1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object p1
-
-    new-array v2, v6, [Ljava/lang/Object;
 
     invoke-virtual {p1, p2, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -684,18 +683,16 @@
 
     iput p1, v1, Lcom/mcp2p/media/TorrentFiles$Geometry;->pieceLength:I
 
+    .line 147
     const-string p1, "numPieces"
 
-    new-array v2, v6, [Ljava/lang/Class;
+    new-array v3, v6, [Ljava/lang/Class;
 
-    .line 147
     invoke-virtual {v0, p1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object p1
 
-    new-array v0, v6, [Ljava/lang/Object;
-
-    invoke-virtual {p1, p2, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {p1, p2, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p1
 

@@ -42,14 +42,13 @@
 
     check-cast p0, Ljava/util/List;
 
-    goto :goto_0
+    return-object p0
 
     :cond_0
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
 
-    :goto_0
     return-object p0
 .end method
 
@@ -165,12 +164,11 @@
 
     move-result-wide p0
 
-    goto :goto_0
+    return-wide p0
 
     :cond_0
     const-wide/16 p0, 0x0
 
-    :goto_0
     return-wide p0
 .end method
 
@@ -192,15 +190,15 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget p1, p0, Lcom/mcp2p/media/Json;->i:I
+    iget p0, p0, Lcom/mcp2p/media/Json;->i:I
 
-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-direct {v0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     return-object v0
 .end method
@@ -244,9 +242,9 @@
 
     invoke-direct {p0, p1}, Lcom/mcp2p/media/Json;->err(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
 
-    move-result-object p1
+    move-result-object p0
 
-    throw p1
+    throw p0
 .end method
 
 .method private lit(Ljava/lang/String;)V
@@ -292,9 +290,9 @@
 
     invoke-direct {p0, p1}, Lcom/mcp2p/media/Json;->err(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
 
-    move-result-object p1
+    move-result-object p0
 
-    throw p1
+    throw p0
 .end method
 
 .method static lng(Ljava/util/Map;Ljava/lang/String;J)J
@@ -398,14 +396,13 @@
 
     move-result-object p0
 
-    goto :goto_0
+    return-object p0
 
     :cond_0
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
-    :goto_0
     return-object p0
 .end method
 
@@ -467,31 +464,31 @@
 
     invoke-static {v0}, Ljava/lang/Double;->valueOf(Ljava/lang/String;)Ljava/lang/Double;
 
-    move-result-object v0
+    move-result-object p0
     :try_end_0
     .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
 
-    return-object v0
+    return-object p0
 
+    .line 151
     :catch_0
     const-string v0, "n\u00famero no v\u00e1lido"
 
-    .line 151
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->err(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
 
-    move-result-object v0
+    move-result-object p0
 
-    throw v0
+    throw p0
 
+    .line 147
     :cond_1
     const-string v0, "valor no v\u00e1lido"
 
-    .line 147
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->err(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
 
-    move-result-object v0
+    move-result-object p0
 
-    throw v0
+    throw p0
 .end method
 
 .method static obj(Ljava/lang/Object;)Ljava/util/Map;
@@ -515,14 +512,13 @@
 
     check-cast p0, Ljava/util/Map;
 
-    goto :goto_0
+    return-object p0
 
     :cond_0
     new-instance p0, Ljava/util/LinkedHashMap;
 
     invoke-direct {p0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    :goto_0
     return-object p0
 .end method
 
@@ -633,15 +629,15 @@
 
     return-object v0
 
+    .line 90
     :cond_2
     const-string v0, "se esperaba una clave"
 
-    .line 90
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->err(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
 
-    move-result-object v0
+    move-result-object p0
 
-    throw v0
+    throw p0
 .end method
 
 .method static parse(Ljava/lang/String;)Ljava/lang/Object;
@@ -714,23 +710,22 @@
 
     iget-object v0, p0, Lcom/mcp2p/media/Json;->s:Ljava/lang/String;
 
-    iget v1, p0, Lcom/mcp2p/media/Json;->i:I
+    iget p0, p0, Lcom/mcp2p/media/Json;->i:I
 
-    invoke-virtual {v0, v1}, Ljava/lang/String;->charAt(I)C
+    invoke-virtual {v0, p0}, Ljava/lang/String;->charAt(I)C
 
-    move-result v0
+    move-result p0
 
-    if-ne v0, p1, :cond_0
+    if-ne p0, p1, :cond_0
 
-    const/4 p1, 0x1
+    const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
     :cond_0
-    const/4 p1, 0x0
+    const/4 p0, 0x0
 
-    :goto_0
-    return p1
+    return p0
 .end method
 
 .method static str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
@@ -757,7 +752,7 @@
 
     const/4 p0, 0x0
 
-    goto :goto_0
+    return-object p0
 
     .line 44
     :cond_0
@@ -771,14 +766,13 @@
 
     move-result-object p0
 
-    goto :goto_0
+    return-object p0
 
     :cond_1
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
-    :goto_0
     return-object p0
 .end method
 
@@ -829,9 +823,9 @@
     .line 124
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 
     :cond_0
     const/16 v2, 0x5c
@@ -941,15 +935,15 @@
 
     goto :goto_0
 
+    .line 135
     :cond_3
     const-string v0, "\\u incompleto"
 
-    .line 135
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->err(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
 
-    move-result-object v0
+    move-result-object p0
 
-    throw v0
+    throw p0
 
     :cond_4
     const/16 v1, 0x9
@@ -991,25 +985,25 @@
 
     goto/16 :goto_0
 
+    .line 126
     :cond_9
     const-string v0, "escape sin terminar"
 
-    .line 126
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->err(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
 
-    move-result-object v0
+    move-result-object p0
 
-    throw v0
+    throw p0
 
+    .line 122
     :cond_a
     const-string v0, "cadena sin cerrar"
 
-    .line 122
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->err(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
 
-    move-result-object v0
+    move-result-object p0
 
-    throw v0
+    throw p0
 .end method
 
 .method private value()Ljava/lang/Object;
@@ -1062,73 +1056,73 @@
     .line 79
     invoke-direct {p0}, Lcom/mcp2p/media/Json;->number()Ljava/lang/Double;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 
     .line 73
     :cond_0
     invoke-direct {p0}, Lcom/mcp2p/media/Json;->object()Ljava/util/Map;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 
+    .line 76
     :cond_1
     const-string v0, "true"
 
-    .line 76
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->lit(Ljava/lang/String;)V
 
-    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    return-object v0
+    return-object p0
 
+    .line 78
     :cond_2
     const-string v0, "null"
 
-    .line 78
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->lit(Ljava/lang/String;)V
 
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return-object v0
+    return-object p0
 
+    .line 77
     :cond_3
     const-string v0, "false"
 
-    .line 77
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->lit(Ljava/lang/String;)V
 
-    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+    sget-object p0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
-    return-object v0
+    return-object p0
 
     .line 74
     :cond_4
     invoke-direct {p0}, Lcom/mcp2p/media/Json;->array()Ljava/util/List;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 
     .line 75
     :cond_5
     invoke-direct {p0}, Lcom/mcp2p/media/Json;->string()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 
+    .line 70
     :cond_6
     const-string v0, "fin inesperado"
 
-    .line 70
     invoke-direct {p0, v0}, Lcom/mcp2p/media/Json;->err(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
 
-    move-result-object v0
+    move-result-object p0
 
-    throw v0
+    throw p0
 .end method
 
 .method private ws()V

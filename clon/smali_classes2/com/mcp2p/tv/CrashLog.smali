@@ -50,30 +50,30 @@
 .method private static copy(Landroid/content/Context;Ljava/lang/String;)V
     .locals 2
 
+    .line 146
     :try_start_0
     const-string v0, "clipboard"
 
-    .line 146
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Landroid/content/ClipboardManager;
 
+    .line 147
     const-string v1, "McP2P-TV informe"
 
-    .line 147
     invoke-static {v1, p1}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
 
     move-result-object p1
 
     invoke-virtual {v0, p1}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
+    .line 148
     const-string p1, "Informe copiado"
 
     const/4 v0, 0x0
 
-    .line 148
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p0
@@ -82,19 +82,18 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    goto :goto_0
+    return-void
 
     :catch_0
     move-exception p0
 
+    .line 150
     const-string p1, "Mcp2pCrash"
 
     const-string v0, "No se pudo copiar el informe"
 
-    .line 150
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_0
     return-void
 .end method
 
@@ -132,9 +131,9 @@
     move-result-object v0
 
     .line 46
-    new-instance v1, Lcom/mcp2p/tv/CrashLog$$ExternalSyntheticLambda0;
+    new-instance v1, Lcom/mcp2p/tv/CrashLog$0;
 
-    invoke-direct {v1, p0, v0}, Lcom/mcp2p/tv/CrashLog$$ExternalSyntheticLambda0;-><init>(Landroid/app/Application;Ljava/lang/Thread$UncaughtExceptionHandler;)V
+    invoke-direct {v1, p0, v0}, Lcom/mcp2p/tv/CrashLog$0;-><init>(Landroid/app/Application;Ljava/lang/Thread$UncaughtExceptionHandler;)V
 
     invoke-static {v1}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V
 
@@ -154,11 +153,11 @@
     :catchall_1
     move-exception p0
 
+    .line 56
     const-string v0, "Mcp2pCrash"
 
     const-string v1, "No se pudo instalar el registro de cierres"
 
-    .line 56
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     :goto_0
@@ -194,27 +193,27 @@
 
     invoke-direct {p2, p3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
+    .line 127
     const-string p3, "text/plain"
 
-    .line 127
     invoke-virtual {p2, p3}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
+    .line 128
     const-string p3, "android.intent.extra.SUBJECT"
 
     const-string v0, "McP2P-TV: informe de cierre"
 
-    .line 128
     invoke-virtual {p2, p3, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
+    .line 129
     const-string p3, "android.intent.extra.TEXT"
 
-    .line 129
     invoke-virtual {p2, p3, p0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
+    .line 131
     :try_start_0
     const-string p3, "Compartir informe"
 
-    .line 131
     invoke-static {p2, p3}, Landroid/content/Intent;->createChooser(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent;
 
     move-result-object p2
@@ -223,13 +222,12 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    goto :goto_0
+    return-void
 
     .line 133
     :catch_0
     invoke-static {p1, p0}, Lcom/mcp2p/tv/CrashLog;->copy(Landroid/content/Context;Ljava/lang/String;)V
 
-    :goto_0
     return-void
 .end method
 
@@ -250,7 +248,7 @@
 
     if-eqz v0, :cond_0
 
-    return-void
+    goto/16 :goto_1
 
     .line 110
     :cond_0
@@ -291,7 +289,7 @@
 
     if-eqz v0, :cond_2
 
-    return-void
+    goto :goto_1
 
     .line 120
     :cond_2
@@ -358,24 +356,24 @@
 
     move-result-object v0
 
-    new-instance v2, Lcom/mcp2p/tv/CrashLog$$ExternalSyntheticLambda1;
+    new-instance v2, Lcom/mcp2p/tv/CrashLog$2;
 
-    invoke-direct {v2, v1, p0}, Lcom/mcp2p/tv/CrashLog$$ExternalSyntheticLambda1;-><init>(Ljava/lang/String;Landroid/app/Activity;)V
-
-    const-string v3, "Compartir"
+    invoke-direct {v2, v1, p0}, Lcom/mcp2p/tv/CrashLog$2;-><init>(Ljava/lang/String;Landroid/app/Activity;)V
 
     .line 125
+    const-string v3, "Compartir"
+
     invoke-virtual {v0, v3, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    new-instance v2, Lcom/mcp2p/tv/CrashLog$$ExternalSyntheticLambda2;
+    new-instance v2, Lcom/mcp2p/tv/CrashLog$3;
 
-    invoke-direct {v2, p0, v1}, Lcom/mcp2p/tv/CrashLog$$ExternalSyntheticLambda2;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
-
-    const-string p0, "Copiar"
+    invoke-direct {v2, p0, v1}, Lcom/mcp2p/tv/CrashLog$3;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
 
     .line 136
+    const-string p0, "Copiar"
+
     invoke-virtual {v0, p0, v2}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
@@ -410,15 +408,16 @@
     invoke-virtual {p0}, Landroid/widget/Button;->requestFocus()Z
 
     :cond_4
+    :goto_1
     return-void
 .end method
 
 .method private static processName()Ljava/lang/String;
     .locals 5
 
+    .line 65
     const-string v0, "?"
 
-    .line 65
     :try_start_0
     new-instance v1, Ljava/io/BufferedReader;
 
@@ -448,12 +447,12 @@
 
     goto :goto_0
 
+    .line 67
     :cond_0
     const-string v3, "\u0000"
 
     const-string v4, ""
 
-    .line 67
     invoke-virtual {v2, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v2
@@ -502,9 +501,9 @@
 .method private static read(Ljava/io/File;)Ljava/lang/String;
     .locals 6
 
+    .line 99
     const-string v0, ""
 
-    .line 99
     :try_start_0
     new-instance v1, Ljava/io/FileInputStream;
 
@@ -649,13 +648,14 @@
 
     goto :goto_0
 
+    .line 80
     :catch_0
     const-string v3, "?"
 
+    .line 81
     :goto_0
     const-string v4, "McP2P-TV \u00b7 informe de cierre inesperado"
 
-    .line 81
     invoke-virtual {v1, v4}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
 
     .line 82

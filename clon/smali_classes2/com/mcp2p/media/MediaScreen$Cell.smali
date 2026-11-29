@@ -255,25 +255,25 @@
     .line 1251
     invoke-virtual {p1, v8}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
+    move-result p0
+
+    const/high16 v2, 0x40000000    # 2.0f
+
+    invoke-virtual {p1, v2}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
+
     move-result v2
-
-    const/high16 v3, 0x40000000    # 2.0f
-
-    invoke-virtual {p1, v3}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
-
-    move-result v3
 
     invoke-virtual {p1, v8}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
-    move-result v4
+    move-result v3
 
-    const/high16 v5, 0x40800000    # 4.0f
+    const/high16 v4, 0x40800000    # 4.0f
 
-    invoke-virtual {p1, v5}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
+    invoke-virtual {p1, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result p1
 
-    invoke-virtual {v1, v2, v3, v4, p1}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v1, p0, v2, v3, p1}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 1252
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V

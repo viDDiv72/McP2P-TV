@@ -61,65 +61,65 @@
 .method static constructor <clinit>()V
     .locals 5
 
+    .line 48
     const-string v0, "castellano|\\bcast\\b|espa[\u00f1n]ol|\\[esp\\]|\\(esp\\)|\\bspanish\\b"
 
     const/4 v1, 0x2
 
-    .line 48
     invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
     move-result-object v0
 
     sput-object v0, Lcom/mcp2p/media/Sources;->CAST:Ljava/util/regex/Pattern;
 
+    .line 50
     const-string v0, "castellano"
 
-    .line 50
     invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
     move-result-object v0
 
     sput-object v0, Lcom/mcp2p/media/Sources;->CAST_WORD:Ljava/util/regex/Pattern;
 
+    .line 51
     const-string v0, "latino|\\blat\\b|\ud83c\uddf2\ud83c\uddfd|mexic"
 
-    .line 51
     invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
     move-result-object v0
 
     sput-object v0, Lcom/mcp2p/media/Sources;->LATINO:Ljava/util/regex/Pattern;
 
+    .line 54
     const-string v0, "\\bvose\\b|v\\.?o\\.?s\\.?e?\\b|subtitulad|\\bv\\.o\\.|(esp|spa|spanish|espa[\u00f1n]ol)[ ._+-]*sub|sub(title)?s?[ ._:-]*(esp|spa|spanish|espa)"
 
-    .line 54
     invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
     move-result-object v0
 
     sput-object v0, Lcom/mcp2p/media/Sources;->SUBS:Ljava/util/regex/Pattern;
 
+    .line 57
     const-string v0, "ingl[e\u00e9]s|\\beng\\b|english|es-en|cast-eng"
 
-    .line 57
     invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
     move-result-object v0
 
     sput-object v0, Lcom/mcp2p/media/Sources;->ENGLISH:Ljava/util/regex/Pattern;
 
+    .line 59
     const-string v0, "saga|colecci[o\u00f3]n|collection|trilog|pack\\b|\\bmovies\\b|pel\u00edculas\\]|\\[\\d+ (movies|pel)"
 
-    .line 59
     invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
     move-result-object v0
 
     sput-object v0, Lcom/mcp2p/media/Sources;->PACK:Ljava/util/regex/Pattern;
 
+    .line 62
     const-string v0, "\\b(19[2-9]\\d|20[0-4]\\d)\\b"
 
-    .line 62
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object v0
@@ -147,9 +147,9 @@
 
     sput-object v0, Lcom/mcp2p/media/Sources;->ALLOWED:Ljava/util/Set;
 
+    .line 221
     const-string v0, "x265|h\\.?265|hevc"
 
-    .line 221
     invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
     move-result-object v0
@@ -234,9 +234,9 @@
 
     .line 274
     :cond_2
-    new-instance p0, Lcom/mcp2p/media/Sources$$ExternalSyntheticLambda0;
+    new-instance p0, Lcom/mcp2p/media/Sources$0;
 
-    invoke-direct {p0}, Lcom/mcp2p/media/Sources$$ExternalSyntheticLambda0;-><init>()V
+    invoke-direct {p0}, Lcom/mcp2p/media/Sources$0;-><init>()V
 
     invoke-static {v0, p0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
@@ -300,10 +300,10 @@
 .method static enc(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
+    .line 344
     :try_start_0
     const-string v0, "UTF-8"
 
-    .line 344
     invoke-static {p0, v0}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -421,12 +421,13 @@
 
     if-nez p2, :cond_0
 
+    .line 70
     const-string p2, ""
 
+    .line 72
     :cond_0
     const-string v0, "Peerflix"
 
-    .line 72
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
@@ -437,9 +438,9 @@
 
     if-eqz p0, :cond_2
 
+    .line 74
     const-string p0, "languages"
 
-    .line 74
     invoke-interface {p1, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -466,9 +467,9 @@
 
     move-result-object v2
 
+    .line 75
     const-string v3, "es-ES"
 
-    .line 75
     invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
@@ -558,13 +559,10 @@
 
     if-nez p0, :cond_6
 
-    goto :goto_2
+    return v1
 
     :cond_6
-    move v1, p1
-
-    :goto_2
-    return v1
+    return p1
 .end method
 
 .method static synthetic lambda$best$1(Lcom/mcp2p/media/Sources$Stream;Lcom/mcp2p/media/Sources$Stream;)I
@@ -1072,9 +1070,9 @@
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
+    .line 136
     const-string v1, "streams"
 
-    .line 136
     invoke-interface {p1, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p1
@@ -1104,18 +1102,18 @@
 
     move-result-object v1
 
+    .line 138
     const-string v2, "infoHash"
 
-    .line 138
     invoke-static {v1, v2}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     if-eqz v2, :cond_0
 
+    .line 139
     const-string v3, "(?i)[0-9a-f]{40}"
 
-    .line 139
     invoke-virtual {v2, v3}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
     move-result v3
@@ -1124,23 +1122,24 @@
 
     goto :goto_0
 
+    .line 140
     :cond_1
     const-string v3, "title"
 
-    .line 140
     invoke-static {v1, v3}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
     if-nez v3, :cond_2
 
+    .line 141
     const-string v3, "description"
 
-    .line 141
     invoke-static {v1, v3}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
+    .line 142
     :cond_2
     const-string v4, ""
 
@@ -1148,17 +1147,17 @@
 
     move-object v3, v4
 
+    .line 143
     :cond_3
     const-string v5, "\r"
 
-    .line 143
     invoke-virtual {v3, v5, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v3
 
+    .line 144
     const-string v4, "\n"
 
-    .line 144
     invoke-virtual {v3, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v4
@@ -1253,9 +1252,9 @@
     .line 153
     iput-object v6, v7, Lcom/mcp2p/media/Sources$Stream;->title:Ljava/lang/String;
 
+    .line 154
     const-string v2, "name"
 
-    .line 154
     invoke-static {v1, v2}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1279,12 +1278,12 @@
 
     goto/16 :goto_0
 
+    .line 156
     :cond_7
     const-string v2, "fileIdx"
 
     const-wide/16 v10, -0x1
 
-    .line 156
     invoke-static {v1, v2, v10, v11}, Lcom/mcp2p/media/Json;->lng(Ljava/util/Map;Ljava/lang/String;J)J
 
     move-result-wide v10
@@ -1310,9 +1309,9 @@
 
     iput v2, v7, Lcom/mcp2p/media/Sources$Stream;->seeds:I
 
+    .line 158
     const-string v2, "sizebytes"
 
-    .line 158
     invoke-static {v3}, Lcom/mcp2p/media/Sources;->sizeFrom(Ljava/lang/String;)J
 
     move-result-wide v10
@@ -1346,9 +1345,9 @@
     .line 161
     iput-boolean v9, v7, Lcom/mcp2p/media/Sources$Stream;->english:Z
 
+    .line 162
     const-string v2, "behaviorHints"
 
-    .line 162
     invoke-interface {v1, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v2
@@ -1357,9 +1356,9 @@
 
     move-result-object v2
 
+    .line 163
     const-string v3, "filename"
 
-    .line 163
     invoke-static {v2, v3}, Lcom/mcp2p/media/Json;->str(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1417,9 +1416,9 @@
     :cond_9
     iput-boolean v5, v7, Lcom/mcp2p/media/Sources$Stream;->pack:Z
 
+    .line 167
     const-string v2, "sources"
 
-    .line 167
     invoke-interface {v1, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
@@ -1449,9 +1448,9 @@
 
     move-result-object v2
 
+    .line 169
     const-string v3, "tracker:"
 
-    .line 169
     invoke-virtual {v2, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v3
@@ -1508,9 +1507,9 @@
 
     if-eqz v1, :cond_2
 
+    .line 230
     const-string v1, "4K"
 
-    .line 230
     iget-object v2, p0, Lcom/mcp2p/media/Sources$Stream;->quality:Ljava/lang/String;
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1562,9 +1561,9 @@
 .method static providerFrom(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
+    .line 189
     const-string v0, "(?:\u2699\ufe0f|\ud83c\udf10)\\s*([^\\n]+)"
 
-    .line 189
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object v0
@@ -1588,7 +1587,9 @@
 
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object p0
+
+    return-object p0
 
     :cond_0
     return-object p1
@@ -1638,9 +1639,9 @@
 
     move-result-object p0
 
+    .line 99
     const-string v0, "3d"
 
-    .line 99
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -1676,10 +1677,10 @@
 
     return-object p0
 
+    .line 100
     :cond_3
     const-string v0, "2160p"
 
-    .line 100
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -1704,10 +1705,10 @@
 
     goto :goto_2
 
+    .line 101
     :cond_4
     const-string v0, "1080p"
 
-    .line 101
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v2
@@ -1724,10 +1725,10 @@
 
     goto :goto_1
 
+    .line 102
     :cond_5
     const-string v0, "720p"
 
-    .line 102
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result p0
@@ -1736,12 +1737,12 @@
 
     return-object v0
 
+    .line 103
     :cond_6
     const-string p0, "\\b(ts|cam|telesync|hdcam|screener)\\b"
 
     const/4 v0, 0x2
 
-    .line 103
     invoke-static {p0, v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
     move-result-object p0
@@ -1761,10 +1762,12 @@
 
     if-eqz p0, :cond_8
 
+    .line 104
     const-string p0, "CINE"
 
     return-object p0
 
+    .line 105
     :cond_8
     const-string p0, "SD"
 
@@ -1774,6 +1777,7 @@
     :goto_1
     return-object v0
 
+    .line 100
     :cond_a
     :goto_2
     const-string p0, "4K"
@@ -2062,9 +2066,9 @@
 .method static seedsFrom(Ljava/lang/String;)I
     .locals 1
 
+    .line 177
     const-string v0, "\ud83d\udc64\\s*(\\d+)"
 
-    .line 177
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object v0
@@ -2090,12 +2094,11 @@
 
     move-result p0
 
-    goto :goto_0
+    return p0
 
     :cond_0
     const/4 p0, 0x0
 
-    :goto_0
     return p0
 .end method
 
@@ -2108,6 +2111,7 @@
 
     if-gtz v0, :cond_0
 
+    .line 352
     const-string p0, ""
 
     return-object p0
@@ -2119,9 +2123,9 @@
 
     if-ltz v0, :cond_1
 
+    .line 353
     const-string v0, "es-ES"
 
-    .line 353
     invoke-static {v0}, Ljava/util/Locale;->forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;
 
     move-result-object v0
@@ -2174,9 +2178,9 @@
 .method static sizeFrom(Ljava/lang/String;)J
     .locals 4
 
+    .line 182
     const-string v0, "\ud83d\udcbe\\s*([\\d.]+)\\s*(GB|MB)"
 
-    .line 182
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object v0
@@ -2252,9 +2256,9 @@
     .end annotation
 
     .line 238
-    new-instance v0, Lcom/mcp2p/media/Sources$$ExternalSyntheticLambda1;
+    new-instance v0, Lcom/mcp2p/media/Sources$1;
 
-    invoke-direct {v0}, Lcom/mcp2p/media/Sources$$ExternalSyntheticLambda1;-><init>()V
+    invoke-direct {v0}, Lcom/mcp2p/media/Sources$1;-><init>()V
 
     invoke-static {p0, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
@@ -2315,7 +2319,7 @@
 
     const/4 p0, 0x2
 
-    goto :goto_0
+    return p0
 
     :cond_0
     const/16 v0, 0x14
@@ -2324,12 +2328,11 @@
 
     const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
     :cond_1
     const/4 p0, 0x0
 
-    :goto_0
     return p0
 .end method
 

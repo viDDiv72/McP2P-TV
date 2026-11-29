@@ -53,9 +53,9 @@
     .line 28
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
+    .line 30
     const-string v0, ""
 
-    .line 30
     iput-object v0, p0, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
     .line 33

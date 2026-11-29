@@ -54,7 +54,7 @@
 
 # direct methods
 .method constructor <init>(Landroid/app/Activity;)V
-    .locals 3
+    .locals 2
 
     .line 65
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -94,29 +94,29 @@
 
     iput-object v0, p0, Lcom/mcp2p/tv/TvFocus$State;->ring:Landroid/graphics/drawable/GradientDrawable;
 
-    const/4 v1, 0x0
+    const/4 p0, 0x0
 
     .line 69
-    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    const/high16 v1, 0x40400000    # 3.0f
+    const/high16 p0, 0x40400000    # 3.0f
 
-    mul-float/2addr v1, p1
+    mul-float/2addr p0, p1
 
-    const/high16 v2, 0x3f000000    # 0.5f
+    const/high16 v1, 0x3f000000    # 0.5f
 
-    add-float/2addr v1, v2
+    add-float/2addr p0, v1
 
-    float-to-int v1, v1
+    float-to-int p0, p0
 
-    const v2, -0xb72638
+    const v1, -0xb72638
 
     .line 70
-    invoke-virtual {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+    invoke-virtual {v0, p0, v1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    const/high16 v1, 0x41600000    # 14.0f
+    const/high16 p0, 0x41600000    # 14.0f
 
-    mul-float/2addr p1, v1
+    mul-float/2addr p1, p0
 
     .line 71
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V

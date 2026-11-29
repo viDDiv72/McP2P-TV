@@ -54,9 +54,9 @@
 
     if-lt p2, p4, :cond_0
 
-    iget-object p1, p0, Lcom/mcp2p/media/MediaScreen$MoreOnScroll;->s:Lcom/mcp2p/media/MediaScreen$Screen;
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$MoreOnScroll;->s:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    invoke-virtual {p1}, Lcom/mcp2p/media/MediaScreen$Screen;->loadMore()V
+    invoke-virtual {p0}, Lcom/mcp2p/media/MediaScreen$Screen;->loadMore()V
 
     :cond_0
     return-void

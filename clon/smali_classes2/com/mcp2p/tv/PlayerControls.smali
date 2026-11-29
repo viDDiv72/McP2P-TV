@@ -28,7 +28,7 @@
 
 
 # direct methods
-.method public static synthetic $r8$lambda$0Ub-YLBfkxQBEv-aa7WKNZedy20()V
+.method public static synthetic $r8$lambda$geHR5i1nGdeN-nHSuwoWjMyDPt8()V
     .locals 0
 
     invoke-static {}, Lcom/mcp2p/tv/PlayerControls;->hideNow()V
@@ -60,9 +60,9 @@
     sput-object v0, Lcom/mcp2p/tv/PlayerControls;->current:Ljava/lang/ref/WeakReference;
 
     .line 30
-    new-instance v0, Lcom/mcp2p/tv/PlayerControls$$ExternalSyntheticLambda0;
+    new-instance v0, Lcom/mcp2p/tv/PlayerControls$0;
 
-    invoke-direct {v0}, Lcom/mcp2p/tv/PlayerControls$$ExternalSyntheticLambda0;-><init>()V
+    invoke-direct {v0}, Lcom/mcp2p/tv/PlayerControls$0;-><init>()V
 
     sput-object v0, Lcom/mcp2p/tv/PlayerControls;->HIDE:Ljava/lang/Runnable;
 
@@ -81,9 +81,9 @@
 .method private static hideNow()V
     .locals 10
 
+    .line 45
     const-string v0, "j0"
 
-    .line 45
     :try_start_0
     sget-object v1, Lcom/mcp2p/tv/PlayerControls;->current:Ljava/lang/ref/WeakReference;
 
@@ -104,10 +104,10 @@
 
     goto/16 :goto_0
 
+    .line 47
     :cond_0
     const-string v2, "Y"
 
-    .line 47
     invoke-static {v1, v2}, Lcom/mcp2p/tv/PlayerControls;->view(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v2
@@ -210,9 +210,9 @@
 
     if-eqz v0, :cond_6
 
+    .line 62
     const-string v0, "X"
 
-    .line 62
     invoke-static {v1, v0}, Lcom/mcp2p/tv/PlayerControls;->view(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v0
@@ -245,8 +245,6 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_1
-
     :cond_7
     :goto_0
     return-void
@@ -254,14 +252,13 @@
     :catchall_0
     move-exception v0
 
+    .line 67
     const-string v1, "Mcp2pControls"
 
     const-string v2, "No se pudo esconder la barra (ignorado)"
 
-    .line 67
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_1
     return-void
 .end method
 
@@ -328,11 +325,10 @@
 
     check-cast p0, Landroid/view/View;
 
-    goto :goto_0
+    return-object p0
 
     :cond_0
     const/4 p0, 0x0
 
-    :goto_0
     return-object p0
 .end method

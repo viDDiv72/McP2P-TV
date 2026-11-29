@@ -682,7 +682,7 @@ public final class MediaScreen {
             TvFocus.markOwnStyle(back);
             backBtn = back;
             txt.addView(back, new LinearLayout.LayoutParams(-2, -2));
-            heroTitle = text("", tv ? 28 : 22, TEXT, true);
+            heroTitle = text("", tv ? 26 : 20, TEXT, true);
             heroTitle.setPadding(dp(14), dp(tv ? 8 : 60), 0, dp(4));
             txt.addView(heroTitle);
             heroMeta = text("", 13.5f, MUTED, false);

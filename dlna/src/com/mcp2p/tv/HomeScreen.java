@@ -291,8 +291,8 @@ public final class HomeScreen {
             HttpURLConnection con = null;
             try {
                 con = (HttpURLConnection) new URL(url).openConnection();
-                con.setConnectTimeout(15000);
-                con.setReadTimeout(20000);
+                con.setConnectTimeout(25000);
+                con.setReadTimeout(35000);
                 con.setRequestProperty("User-Agent", "Mcp2p");
                 if (con.getResponseCode() != 200) return null;
                 java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
@@ -874,12 +874,32 @@ public final class HomeScreen {
             upd.setClickable(true);
             upd.setPadding(dp(12), dp(5), dp(12), dp(5));
             upd.setBackground(states(SURFACE, SURFACE2, 10, false));
-            upd.setContentDescription("Actualizar la lista tvonline");
+            upd.setContentDescription("Actualizar todas las listas");
             upd.setOnClickListener(v -> {
-                Toast.makeText(a, "Actualizando tvonline…", Toast.LENGTH_SHORT).show();
-                TvOnline.ensure(a, true, () -> {
-                    Toast.makeText(a, "tvonline actualizada", Toast.LENGTH_SHORT).show();
-                    if (isShown()) reload();
+                Toast.makeText(a, "Actualizando todas las listas…", Toast.LENGTH_SHORT).show();
+                io.execute(() -> {
+                    boolean updated = false;
+                    try {
+                        if (TvOnline.ensure(a, true, null)) updated = true;
+                    } catch (Throwable t) {
+                        Log.w(TAG, "No se pudo actualizar tvonline", t);
+                    }
+                    try {
+                        if (UrlLists.run(a, true)) updated = true;
+                    } catch (Throwable t) {
+                        Log.w(TAG, "No se pudieron actualizar listas por URL", t);
+                    }
+                    try {
+                        if (AgendaSync.check(a, true)) updated = true;
+                    } catch (Throwable t) {
+                        Log.w(TAG, "No se pudo actualizar agenda", t);
+                    }
+                    final boolean done = updated;
+                    MAIN.post(() -> {
+                        Toast.makeText(a, done ? "Listas actualizadas" : "No se han podido actualizar las listas",
+                                Toast.LENGTH_SHORT).show();
+                        if (isShown()) reload();
+                    });
                 });
             });
             LinearLayout.LayoutParams ul = new LinearLayout.LayoutParams(-2, -2);
@@ -1222,8 +1242,8 @@ public final class HomeScreen {
         View listCard(final PlaylistItem p) {
             // Al entrar se ven todas las carpetas de la lista (no se salta a la primera)
             LinearLayout c = card("list:" + p.id, 0, 88, v -> {
-                if (UrlLists.CAJAB_NAME.equals(p.name)) openTelegram(a);
-                else openPlaylistFromHome(a, p.id, false);
+                // PELICULAS ya solo se usa en Telegram: no se abre desde el Inicio
+                openPlaylistFromHome(a, p.id, false);
             }, v -> {
                 listOptions(p);
                 return true;

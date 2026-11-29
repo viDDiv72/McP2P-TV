@@ -43,6 +43,7 @@
 
     goto :goto_0
 
+    .line 44
     :catch_0
     const-string p0, "?"
 
@@ -97,6 +98,7 @@
 
     return-object p0
 
+    .line 35
     :catch_0
     const-string p0, "?"
 
@@ -151,12 +153,11 @@
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    return v0
 
     :cond_0
     const/4 v0, 0x0
 
-    :goto_0
     return v0
 .end method
 
@@ -178,10 +179,10 @@
     :cond_0
     const/4 v0, 0x0
 
+    .line 57
     :try_start_0
     const-string v1, "activity"
 
-    .line 57
     invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0

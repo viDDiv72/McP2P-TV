@@ -91,7 +91,7 @@
 
     if-nez v2, :cond_3
 
-    return-void
+    goto :goto_2
 
     .line 25
     :cond_3
@@ -188,7 +188,7 @@
 
     invoke-virtual {v1, v3, p0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    goto :goto_2
+    return-void
 
     .line 42
     :cond_4
@@ -201,8 +201,6 @@
     invoke-virtual {v1, v3, p0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    nop
 
     :catchall_0
     :cond_5

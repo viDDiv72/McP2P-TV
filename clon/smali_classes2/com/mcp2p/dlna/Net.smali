@@ -48,19 +48,18 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    goto :goto_0
+    return-void
 
     :catch_0
     move-exception p0
 
+    .line 65
     const-string p1, "Mcp2pDlna"
 
     const-string v0, "No se pudo atar el socket UDP a la red f\u00edsica"
 
-    .line 65
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_0
     return-void
 .end method
 
@@ -69,6 +68,7 @@
 
     if-nez p0, :cond_0
 
+    .line 240
     const-string p0, ""
 
     return-object p0
@@ -125,42 +125,42 @@
 
     goto :goto_1
 
+    .line 249
     :cond_1
     const-string v2, "&apos;"
 
-    .line 249
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
+    .line 245
     :cond_2
     const-string v2, "&amp;"
 
-    .line 245
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
+    .line 247
     :cond_3
     const-string v2, "&gt;"
 
-    .line 247
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
+    .line 246
     :cond_4
     const-string v2, "&lt;"
 
-    .line 246
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
+    .line 248
     :cond_5
     const-string v2, "&quot;"
 
-    .line 248
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     :goto_1
@@ -199,11 +199,11 @@
     .line 184
     invoke-virtual {p0, p2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
+    .line 185
     const-string p2, "User-Agent"
 
     const-string v1, "McP2P-TV/DLNA"
 
-    .line 185
     invoke-virtual {p0, p2, v1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 186
@@ -395,9 +395,9 @@
 
     .line 140
     :cond_0
-    new-instance v1, Lcom/mcp2p/dlna/Net$$ExternalSyntheticLambda0;
+    new-instance v1, Lcom/mcp2p/dlna/Net$0;
 
-    invoke-direct {v1}, Lcom/mcp2p/dlna/Net$$ExternalSyntheticLambda0;-><init>()V
+    invoke-direct {v1}, Lcom/mcp2p/dlna/Net$0;-><init>()V
 
     invoke-static {v0, v1}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
@@ -464,11 +464,11 @@
     :catch_0
     move-exception v0
 
+    .line 146
     const-string v1, "Mcp2pDlna"
 
     const-string v2, "No se pudo enumerar interfaces"
 
-    .line 146
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     :cond_3
@@ -493,7 +493,7 @@
 
     const/4 v0, 0x0
 
-    goto :goto_0
+    return-object v0
 
     .line 166
     :cond_0
@@ -501,7 +501,6 @@
 
     move-result-object v0
 
-    :goto_0
     return-object v0
 .end method
 
@@ -549,11 +548,11 @@
     :catch_0
     move-exception p0
 
+    .line 120
     const-string p1, "Mcp2pDlna"
 
     const-string v1, "Sin MulticastLock"
 
-    .line 120
     invoke-static {p1, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     return-object v0
@@ -594,11 +593,11 @@
     :catch_0
     move-exception p0
 
+    .line 76
     const-string p1, "Mcp2pDlna"
 
     const-string v1, "openConnection en red f\u00edsica fall\u00f3; uso la ruta por defecto"
 
-    .line 76
     invoke-static {p1, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 79
@@ -617,10 +616,10 @@
 
     const/4 v0, 0x0
 
+    .line 43
     :try_start_0
     const-string v1, "connectivity"
 
-    .line 43
     invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
@@ -704,11 +703,11 @@
     :catch_0
     move-exception p0
 
+    .line 54
     const-string v1, "Mcp2pDlna"
 
     const-string v2, "No se pudo obtener la red f\u00edsica"
 
-    .line 54
     invoke-static {v1, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     return-object v0
@@ -739,10 +738,10 @@
 
     move-result-object p0
 
+    .line 127
     :goto_0
     const-string v0, "eth"
 
-    .line 127
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
@@ -759,10 +758,10 @@
 
     goto :goto_3
 
+    .line 128
     :cond_1
     const-string v0, "wlan"
 
-    .line 128
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
@@ -779,10 +778,10 @@
 
     goto :goto_2
 
+    .line 129
     :cond_2
     const-string v0, "tun"
 
-    .line 129
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
@@ -871,6 +870,7 @@
 
     const/16 v1, 0x2000
 
+    .line 171
     new-array v1, v1, [B
 
     .line 173
@@ -964,9 +964,9 @@
 
     move-result-object p4
 
+    .line 202
     const-string v3, "UTF-8"
 
-    .line 202
     invoke-virtual {p4, v3}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object p4
@@ -992,21 +992,21 @@
     .line 207
     invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setDoOutput(Z)V
 
+    .line 208
     const-string p1, "POST"
 
-    .line 208
     invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
 
+    .line 209
     const-string p1, "Content-Type"
 
     const-string v4, "text/xml; charset=\"utf-8\""
 
-    .line 209
     invoke-virtual {p0, p1, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
+    .line 210
     const-string p1, "SOAPACTION"
 
-    .line 210
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -1027,11 +1027,11 @@
 
     invoke-virtual {p0, p1, p2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
+    .line 211
     const-string p1, "User-Agent"
 
     const-string p2, "McP2P-TV/DLNA"
 
-    .line 211
     invoke-virtual {p0, p1, p2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 212
@@ -1075,6 +1075,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
+    .line 218
     :goto_0
     const-string v2, ""
 
@@ -1084,7 +1085,6 @@
 
     goto :goto_1
 
-    .line 218
     :cond_1
     :try_start_1
     new-instance v4, Ljava/lang/String;
@@ -1103,16 +1103,16 @@
 
     if-eq p2, p4, :cond_4
 
+    .line 220
     const-string p2, "errorDescription"
 
-    .line 220
     invoke-static {v4, p2}, Lcom/mcp2p/dlna/Net;->tag(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
+    .line 221
     const-string p4, "errorCode"
 
-    .line 221
     invoke-static {v4, p4}, Lcom/mcp2p/dlna/Net;->tag(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p4
@@ -1266,7 +1266,9 @@
 
     invoke-static {p0}, Lcom/mcp2p/dlna/Net;->unescape(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
+
+    return-object p0
 
     :cond_1
     return-object v0
@@ -1281,10 +1283,10 @@
 
     return-object p0
 
+    .line 258
     :cond_0
     const-string v0, "<![CDATA["
 
-    .line 258
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
@@ -1313,12 +1315,12 @@
 
     return-object p0
 
+    .line 259
     :cond_1
     const-string v0, "&lt;"
 
     const-string v1, "<"
 
-    .line 259
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
@@ -1341,9 +1343,9 @@
 
     const-string v0, "&apos;"
 
+    .line 260
     const-string v1, "\'"
 
-    .line 260
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
@@ -1368,10 +1370,10 @@
 .method static watchNetworks(Landroid/content/Context;Ljava/lang/Runnable;)V
     .locals 2
 
+    .line 104
     :try_start_0
     const-string v0, "connectivity"
 
-    .line 104
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
@@ -1397,19 +1399,18 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    goto :goto_0
+    :cond_0
+    return-void
 
     :catch_0
     move-exception p0
 
+    .line 107
     const-string p1, "Mcp2pDlna"
 
     const-string v0, "No se pueden vigilar los cambios de red"
 
-    .line 107
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :cond_0
-    :goto_0
     return-void
 .end method
