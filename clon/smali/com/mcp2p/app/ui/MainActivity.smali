@@ -2384,6 +2384,10 @@
     .line 34
     invoke-virtual {p0, v0}, Lcom/mcp2p/app/ui/MainActivity;->M(Landroid/widget/EditText;)V
 
+    # McP2P-TV: Enter del teclado pasa al siguiente campo (los botones Cancelar / Guardar e importar)
+    const/4 v1, 0x5
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setImeOptions(I)V
+
     .line 35
     .line 36
     .line 37

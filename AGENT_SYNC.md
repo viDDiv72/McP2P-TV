@@ -38,6 +38,8 @@
 
 ## 4. Historial de versiones (Claude)
 
+- 1.19.2-beta3 (versionCode 99, Claude): en el diálogo «Nombre de la lista» (importación QR/URL, MainActivity.smali) el Enter del teclado pasa a Siguiente y lleva a los botones. Pendiente de prueba en la Vontar.
+
 - 1.19.2-beta2 (versionCode 98, Claude): nueva lista automática «FC Barcelona» (BarcelonaSync.java) con los partidos del FC Barcelona de agendas-deportivas.win/buscador (día, hora, partido y enlaces acestream), refresco cada 6 h. Pendiente: importación por QR (botones no alcanzables con el mando).
 
 - 1.19.2-beta1 (versionCode 97, Claude): quitada la lista PELÍCULAS (Telegram la lee directamente de archive.org); TvOnline.ensure ya no devuelve booleano (corrección de compilación).
