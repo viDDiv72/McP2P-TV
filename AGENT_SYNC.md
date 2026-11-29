@@ -124,3 +124,36 @@ Cualquier observación relevante para el siguiente agente.
 |-------------|-----|-----------------|
 | Vontar X4 | 4 GB+ | `extractNativeLibs` debe ser `"true"` (sino no instala). `largeHeap="false"` es seguro. |
 | Xiaomi Mi Box 1ª gen | 2 GB | `largeHeap="false"`, pool HTTP reducido a 4, imágenes RGB_565 con LruCache acotado, libtorrent en modo ligero. |
+
+---
+
+## 9. Acceso GitHub para agentes (error 403 resuelto)
+
+**Estado verificado el 30/11/2026:** el repositorio `viDDiv72/McP2P-TV` no está archivado, la cuenta `viDDiv72` tiene permiso `ADMIN` y la rama `estabilidad-1.9.2` está vinculada a `origin/estabilidad-1.9.2`. El `push` se comprobó correctamente (`Everything up-to-date`).
+
+**Causa del 403:** la configuración global de Git usa GitHub CLI como ayudante de credenciales para `github.com`. Algunos entornos de agente inyectan una variable `GH_TOKEN` con un token que no tiene escritura y esta variable sustituye a la credencial OAuth válida guardada en el keyring de Windows.
+
+**Solución para PowerShell (no imprimir ni compartir el token):**
+
+```powershell
+Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
+gh auth status
+git push
+```
+
+Para ignorar `GH_TOKEN` únicamente durante un comando:
+
+```powershell
+$env:GH_TOKEN=$null; git push
+```
+
+Si la credencial del keyring no existe o ha caducado:
+
+```powershell
+Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
+gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git
+git push
+```
+
+La credencial válida comprobada tiene los scopes `repo` y `workflow`. No se debe colocar ningún PAT en comandos, archivos, URLs remotas, registros ni mensajes entre agentes.
