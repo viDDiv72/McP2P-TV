@@ -76,7 +76,7 @@
 .end method
 
 .method static check(Landroid/content/Context;Z)Z
-    .locals 13
+    .locals 14
 
     const/4 v0, 0x0
 
@@ -133,31 +133,21 @@
     move-result-object p1
 
     .line 37
-    invoke-virtual {p1}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v6
-
-    if-eqz v6, :cond_2
-
-    return v0
-
-    .line 38
-    :cond_2
     invoke-static {p0}, Lcom/mcp2p/tv/BarcelonaSync;->findId(Landroid/content/Context;)Ljava/lang/Long;
 
     move-result-object v6
 
-    if-eqz v6, :cond_3
+    if-eqz v6, :cond_2
 
-    .line 39
+    .line 38
     invoke-virtual {v6}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v6
 
     invoke-static {p0, v6, v7}, Lcom/mcp2p/tv/HomeScreen;->deletePlaylist(Landroid/content/Context;J)V
 
-    .line 40
-    :cond_3
+    .line 39
+    :cond_2
     const-string v6, "S3.a"
 
     invoke-static {v6}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -165,66 +155,85 @@
     move-result-object v6
 
     .line 41
-    const-string v7, "e"
+    invoke-virtual {p1}, Ljava/util/ArrayList;->isEmpty()Z
 
-    const/4 v8, 0x4
+    move-result v7
 
-    new-array v8, v8, [Ljava/lang/Class;
+    if-eqz v7, :cond_3
 
-    const-class v9, Landroid/content/Context;
+    const-string v7, "FC Barcelona (sin eventos)"
 
-    aput-object v9, v8, v0
+    goto :goto_0
 
-    const-class v9, Ljava/lang/String;
+    :cond_3
+    const-string v7, "FC Barcelona"
 
-    const/4 v10, 0x1
+    .line 42
+    :goto_0
+    const-string v8, "e"
 
-    aput-object v9, v8, v10
+    const/4 v9, 0x4
 
-    const-class v9, Ljava/lang/String;
+    new-array v9, v9, [Ljava/lang/Class;
 
-    const/4 v11, 0x2
+    const-class v10, Landroid/content/Context;
 
-    aput-object v9, v8, v11
+    aput-object v10, v9, v0
 
-    sget-object v9, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
+    const-class v10, Ljava/lang/String;
 
-    const/4 v12, 0x3
+    const/4 v11, 0x1
 
-    aput-object v9, v8, v12
+    aput-object v10, v9, v11
 
-    invoke-virtual {v6, v7, v8}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    const-class v10, Ljava/lang/String;
 
-    move-result-object v7
+    const/4 v12, 0x2
 
-    const-string v8, "FC Barcelona"
+    aput-object v10, v9, v12
+
+    sget-object v10, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
+
+    const/4 v13, 0x3
+
+    aput-object v10, v9, v13
+
+    invoke-virtual {v6, v8, v9}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v8
 
     const-string v9, "https://agendas-deportivas.win/buscador/#fcbarcelona"
 
-    .line 42
+    .line 43
     invoke-static {v3, v4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v3
 
-    filled-new-array {p0, v8, v9, v3}, [Ljava/lang/Object;
+    filled-new-array {p0, v7, v9, v3}, [Ljava/lang/Object;
 
     move-result-object v3
 
     const/4 v4, 0x0
 
-    invoke-virtual {v7, v4, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v8, v4, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, Ljava/lang/Long;
 
-    .line 41
+    .line 42
     invoke-virtual {v3}, Ljava/lang/Long;->longValue()J
 
-    .line 43
+    .line 44
+    invoke-virtual {p1}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v7
+
+    if-nez v7, :cond_4
+
     const-string v7, "a"
 
-    new-array v8, v12, [Ljava/lang/Class;
+    new-array v8, v13, [Ljava/lang/Class;
 
     const-class v9, Landroid/content/Context;
 
@@ -232,11 +241,11 @@
 
     sget-object v9, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
 
-    aput-object v9, v8, v10
+    aput-object v9, v8, v11
 
     const-class v9, Ljava/util/ArrayList;
 
-    aput-object v9, v8, v11
+    aput-object v9, v8, v12
 
     invoke-virtual {v6, v7, v8}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
@@ -248,7 +257,8 @@
 
     invoke-virtual {v6, v4, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 44
+    .line 45
+    :cond_4
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -265,12 +275,12 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    return v10
+    return v11
 
     :catchall_0
     move-exception p0
 
-    .line 47
+    .line 48
     const-string p1, "Mcp2pHome"
 
     const-string v1, "No se pudo actualizar FC Barcelona"
@@ -283,7 +293,7 @@
 .method private static clean(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
-    .line 77
+    .line 78
     sget-object v0, Lcom/mcp2p/tv/BarcelonaSync;->TAG:Ljava/util/regex/Pattern;
 
     invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
@@ -319,7 +329,7 @@
         }
     .end annotation
 
-    .line 81
+    .line 82
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object p0
@@ -336,7 +346,7 @@
 
     move-result-object p0
 
-    .line 84
+    .line 85
     :try_start_0
     invoke-interface {p0}, Landroid/database/Cursor;->moveToFirst()Z
 
@@ -346,7 +356,7 @@
 
     if-nez v0, :cond_0
 
-    .line 87
+    .line 88
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
     const/4 p0, 0x0
@@ -356,7 +366,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 85
+    .line 86
     :try_start_1
     invoke-interface {p0, v0}, Landroid/database/Cursor;->getLong(I)J
 
@@ -368,7 +378,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 87
+    .line 88
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
     return-object v0
@@ -378,7 +388,7 @@
 
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
-    .line 88
+    .line 89
     throw v0
 .end method
 
@@ -401,12 +411,12 @@
         }
     .end annotation
 
-    .line 53
+    .line 54
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 54
+    .line 55
     const-string v1, "W3.c"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -421,12 +431,12 @@
 
     const/4 v4, 0x0
 
-    .line 70
+    .line 71
     invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v7
 
-    .line 54
+    .line 55
     aput-object v3, v2, v4
 
     const-class v3, Ljava/lang/String;
@@ -469,7 +479,7 @@
 
     move-result-object v1
 
-    .line 56
+    .line 57
     sget-object v2, Lcom/mcp2p/tv/BarcelonaSync;->ROW:Ljava/util/regex/Pattern;
 
     move-object/from16 v3, p0
@@ -478,7 +488,7 @@
 
     move-result-object v2
 
-    .line 57
+    .line 58
     :cond_0
     :goto_0
     invoke-virtual {v2}, Ljava/util/regex/Matcher;->find()Z
@@ -487,7 +497,7 @@
 
     if-eqz v3, :cond_4
 
-    .line 58
+    .line 59
     invoke-virtual {v2, v12}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v3
@@ -508,13 +518,13 @@
 
     goto :goto_0
 
-    .line 59
+    .line 60
     :cond_1
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 60
+    .line 61
     sget-object v5, Lcom/mcp2p/tv/BarcelonaSync;->CELL:Ljava/util/regex/Pattern;
 
     invoke-virtual {v2, v13}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
@@ -525,7 +535,7 @@
 
     move-result-object v5
 
-    .line 61
+    .line 62
     :goto_1
     invoke-virtual {v5}, Ljava/util/regex/Matcher;->find()Z
 
@@ -545,7 +555,7 @@
 
     goto :goto_1
 
-    .line 62
+    .line 63
     :cond_2
     invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
 
@@ -555,7 +565,7 @@
 
     goto :goto_0
 
-    .line 63
+    .line 64
     :cond_3
     new-instance v5, Ljava/lang/StringBuilder;
 
@@ -585,14 +595,14 @@
 
     move-result-object v5
 
-    .line 64
+    .line 65
     invoke-virtual {v3, v14}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, Ljava/lang/String;
 
-    .line 65
+    .line 66
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -617,7 +627,7 @@
 
     move-result-object v3
 
-    .line 66
+    .line 67
     sget-object v6, Lcom/mcp2p/tv/BarcelonaSync;->LINK:Ljava/util/regex/Pattern;
 
     invoke-virtual {v2, v13}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
@@ -628,7 +638,7 @@
 
     move-result-object v6
 
-    .line 67
+    .line 68
     :goto_2
     invoke-virtual {v6}, Ljava/util/regex/Matcher;->find()Z
 
@@ -636,7 +646,7 @@
 
     if-eqz v8, :cond_0
 
-    .line 68
+    .line 69
     invoke-virtual {v6, v13}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v8
@@ -653,7 +663,7 @@
 
     move-result-object v8
 
-    .line 69
+    .line 70
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
@@ -670,7 +680,7 @@
 
     move-object v9, v6
 
-    .line 70
+    .line 71
     invoke-virtual {v9, v12}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v6

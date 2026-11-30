@@ -34,13 +34,14 @@ final class BarcelonaSync {
             String html = HomeScreen.TvOnline.download(PAGE);
             if (html == null) return false;
             ArrayList<Object> entries = parse(html);
-            if (entries.isEmpty()) return false;
             Long id = findId(c);
             if (id != null) HomeScreen.deletePlaylist(c, id);
             Class<?> s3 = Class.forName("S3.a");
+            // Sin partidos: la lista existe igualmente, con 0 enlaces y el nombre «(sin eventos)»
+            String name = entries.isEmpty() ? NAME + " (sin eventos)" : NAME;
             long nid = (Long) s3.getMethod("e", Context.class, String.class, String.class, long.class)
-                    .invoke(null, c, NAME, SOURCE, 0L);
-            s3.getMethod("a", Context.class, long.class, ArrayList.class).invoke(null, c, nid, entries);
+                    .invoke(null, c, name, SOURCE, 0L);
+            if (!entries.isEmpty()) s3.getMethod("a", Context.class, long.class, ArrayList.class).invoke(null, c, nid, entries);
             HomeScreen.prefs(c).edit().putLong("barca_at", now).apply();
             return true;
         } catch (Throwable t) {

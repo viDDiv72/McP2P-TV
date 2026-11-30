@@ -38,6 +38,8 @@
 
 ## 4. Historial de versiones (Claude)
 
+- 1.19.3-beta2 (versionCode 102, Claude): la lista FC Barcelona no da error sin partidos: se crea «FC Barcelona (sin eventos)» con 0 enlaces. Si la página no responde, se conserva la lista anterior.
+
 - 1.19.3-beta1 (versionCode 101, Claude): búsqueda en Telegram filtra la lista por texto; búsqueda en Mediateca muestra también películas sin fuentes en castellano. Pendiente de prueba en la Vontar.
 
 - 1.19.2-beta3 (versionCode 99, Claude): en el diálogo «Nombre de la lista» (importación QR/URL, MainActivity.smali) el Enter del teclado pasa a Siguiente y lleva a los botones. Pendiente de prueba en la Vontar.
