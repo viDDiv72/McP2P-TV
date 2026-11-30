@@ -15,9 +15,11 @@
 
 .field public final synthetic f$3:I
 
+.field public final synthetic f$4:Ljava/lang/String;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;ILjava/util/List;I)V
+.method public synthetic constructor <init>(Lcom/mcp2p/media/MediaScreen$Screen;ILjava/util/List;ILjava/lang/String;)V
     .locals 0
 
     .line 0
@@ -31,13 +33,15 @@
 
     iput p4, p0, Lcom/mcp2p/media/MediaScreen$Screen$28;->f$3:I
 
+    iput-object p5, p0, Lcom/mcp2p/media/MediaScreen$Screen$28;->f$4:Ljava/lang/String;
+
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 3
+    .locals 4
 
     .line 0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Screen$28;->f$0:Lcom/mcp2p/media/MediaScreen$Screen;
@@ -46,9 +50,11 @@
 
     iget-object v2, p0, Lcom/mcp2p/media/MediaScreen$Screen$28;->f$2:Ljava/util/List;
 
-    iget p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$28;->f$3:I
+    iget v3, p0, Lcom/mcp2p/media/MediaScreen$Screen$28;->f$3:I
 
-    invoke-virtual {v0, v1, v2, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$loadMore$5$com-mcp2p-media-MediaScreen$Screen(ILjava/util/List;I)V
+    iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Screen$28;->f$4:Ljava/lang/String;
+
+    invoke-virtual {v0, v1, v2, v3, p0}, Lcom/mcp2p/media/MediaScreen$Screen;->lambda$loadMore$5$com-mcp2p-media-MediaScreen$Screen(ILjava/util/List;ILjava/lang/String;)V
 
     return-void
 .end method

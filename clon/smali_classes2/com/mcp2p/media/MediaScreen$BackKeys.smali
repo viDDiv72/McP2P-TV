@@ -22,10 +22,10 @@
 .method constructor <init>(Landroid/view/Window$Callback;Lcom/mcp2p/media/MediaScreen$Screen;)V
     .locals 0
 
-    .line 1652
+    .line 1662
     invoke-direct {p0, p1}, Lcom/mcp2p/tv/WindowCallbackWrapper;-><init>(Landroid/view/Window$Callback;)V
 
-    .line 1653
+    .line 1663
     iput-object p2, p0, Lcom/mcp2p/media/MediaScreen$BackKeys;->s:Lcom/mcp2p/media/MediaScreen$Screen;
 
     return-void
@@ -36,7 +36,7 @@
 .method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
     .locals 3
 
-    .line 1658
+    .line 1668
     :try_start_0
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
 
@@ -46,7 +46,7 @@
 
     if-ne v0, v1, :cond_2
 
-    .line 1659
+    .line 1669
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$BackKeys;->s:Lcom/mcp2p/media/MediaScreen$Screen;
 
     iget-object v0, v0, Lcom/mcp2p/media/MediaScreen$Screen;->detailView:Landroid/widget/LinearLayout;
@@ -63,7 +63,7 @@
 
     if-eqz v0, :cond_2
 
-    .line 1661
+    .line 1671
     :cond_0
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
 
@@ -91,14 +91,14 @@
     :catchall_0
     move-exception v0
 
-    .line 1666
+    .line 1676
     const-string v1, "Mcp2pMedia"
 
     const-string v2, "Tecla ATR\u00c1S (ignorado)"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1668
+    .line 1678
     :cond_2
     invoke-super {p0, p1}, Lcom/mcp2p/tv/WindowCallbackWrapper;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 

@@ -464,7 +464,12 @@ public final class MediaScreen {
                 loading = true;
                 status.setText("Cargando películas de Telegram…");
                 exec(io, () -> {
-                    final List<Catalog.Movie> ms = telegramMovies(a);
+                    List<Catalog.Movie> all = telegramMovies(a);
+                    final String tq = query == null ? null : query.trim().toLowerCase(Locale.ROOT);
+                    final List<Catalog.Movie> ms = new ArrayList<>();
+                    for (Catalog.Movie m : all) {
+                        if (tq == null || tq.isEmpty() || m.title.toLowerCase(Locale.ROOT).contains(tq)) ms.add(m);
+                    }
                     main.post(() -> {
                         loading = false;
                         for (Catalog.Movie m : ms) addMovie(m);
@@ -505,6 +510,11 @@ public final class MediaScreen {
                     pending = r.size();
                     if (pending == 0) pageDone(g);
                     for (Catalog.Movie m : r) {
+                        if (q != null) { // búsqueda: se muestra aunque no tenga fuentes en castellano (la ficha lo dirá)
+                            addMovie(m);
+                            pageDone(g);
+                            continue;
+                        }
                         Integer c = cachedCount(m.id);
                         if (c != null) {
                             counts.put(m.id, c);
