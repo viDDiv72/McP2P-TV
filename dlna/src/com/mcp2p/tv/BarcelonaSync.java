@@ -66,12 +66,33 @@ final class BarcelonaSync {
             String prefix = (when.trim() + " · " + match).trim();
             Matcher lm = LINK.matcher(row.group(2));
             while (lm.find()) {
-                String name = lm.group(2).replace("▶", "").trim();
-                String title = prefix + " · " + name;
+                String title = prefix + " · " + linkName(lm.group(2));
                 out.add(k.newInstance(title, lm.group(1), false, "", "", "FC Barcelona", false));
             }
         }
         return out;
+    }
+
+    /** «DAZN LA LIGA 1 FHD --> NEW ERA **» → «DAZN LA LIGA 1 · FHD · New Era». */
+    static String linkName(String raw) {
+        String t = raw.replace("▶", "").replace("*", "").trim();
+        String provider = "";
+        int arrow = t.indexOf("-->");
+        if (arrow >= 0) {
+            provider = t.substring(arrow + 3).trim();
+            t = t.substring(0, arrow).trim();
+        }
+        String quality = "";
+        Matcher qm = Pattern.compile("(?i)(2160p|4K|1080p|1080i|720p|FHD|HD)").matcher(t);
+        if (qm.find()) {
+            String q0 = qm.group(1);
+            quality = q0.matches("\\d+p") ? q0.toLowerCase(Locale.ROOT) : q0.toUpperCase(Locale.ROOT);
+            t = (t.substring(0, qm.start()) + t.substring(qm.end())).replaceAll(" +", " ").trim();
+        }
+        StringBuilder b = new StringBuilder(t);
+        if (!quality.isEmpty()) b.append(" · ").append(quality);
+        if (!provider.isEmpty()) b.append(" · ").append(provider);
+        return b.toString().trim();
     }
 
     private static String clean(String html) {

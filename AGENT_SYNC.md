@@ -38,6 +38,8 @@
 
 ## 4. Historial de versiones (Claude)
 
+- 1.19.3-beta3 (versionCode 103, Claude): nombres de los enlaces del FC Barcelona con canal, calidad y proveedor (p. ej. «DAZN LaLiga · 720p», «DAZN LA LIGA 1 · FHD · New Era»).
+
 - 1.19.3-beta2 (versionCode 102, Claude): la lista FC Barcelona no da error sin partidos: se crea «FC Barcelona (sin eventos)» con 0 enlaces. Si la página no responde, se conserva la lista anterior.
 
 - 1.19.3-beta1 (versionCode 101, Claude): búsqueda en Telegram filtra la lista por texto; búsqueda en Mediateca muestra también películas sin fuentes en castellano. Pendiente de prueba en la Vontar.
