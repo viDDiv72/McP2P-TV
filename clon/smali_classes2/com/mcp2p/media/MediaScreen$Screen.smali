@@ -1779,8 +1779,18 @@
     invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 743
+    sget-boolean v7, Lcom/mcp2p/media/MediaScreen;->TELEGRAM:Z
+
+    if-eqz v7, :cond_4
+
+    const-string v7, "\u2039  Telegram"
+
+    goto :goto_3
+
+    :cond_4
     const-string v7, "\u2039  Mediateca"
 
+    :goto_3
     const v9, -0x726d56
 
     const/4 v10, 0x0
@@ -1852,16 +1862,16 @@
     .line 752
     iget-boolean v7, v0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
-    if-eqz v7, :cond_4
+    if-eqz v7, :cond_5
 
     const/high16 v7, 0x41d00000    # 26.0f
 
-    goto :goto_3
+    goto :goto_4
 
-    :cond_4
+    :cond_5
     const/high16 v7, 0x41a00000    # 20.0f
 
-    :goto_3
+    :goto_4
     const-string v11, ""
 
     const v13, -0x110f08
@@ -1879,16 +1889,16 @@
 
     iget-boolean v15, v0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
-    if-eqz v15, :cond_5
+    if-eqz v15, :cond_6
 
     const/high16 v15, 0x41000000    # 8.0f
 
-    goto :goto_4
+    goto :goto_5
 
-    :cond_5
+    :cond_6
     const/high16 v15, 0x42700000    # 60.0f
 
-    :goto_4
+    :goto_5
     invoke-virtual {v0, v15}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v15
@@ -1961,16 +1971,16 @@
 
     iget-boolean v15, v0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
-    if-eqz v15, :cond_6
+    if-eqz v15, :cond_7
 
     const/high16 v15, 0x42f00000    # 120.0f
 
-    goto :goto_5
+    goto :goto_6
 
-    :cond_6
+    :cond_7
     const/4 v15, 0x0
 
-    :goto_5
+    :goto_6
     invoke-virtual {v0, v15}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v15
@@ -2053,16 +2063,16 @@
 
     iget-boolean v4, v0, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
-    if-eqz v4, :cond_7
+    if-eqz v4, :cond_8
 
     const/high16 v4, 0x43960000    # 300.0f
 
-    goto :goto_6
+    goto :goto_7
 
-    :cond_7
+    :cond_8
     const/high16 v4, 0x438c0000    # 280.0f
 
-    :goto_6
+    :goto_7
     invoke-virtual {v0, v4}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v4

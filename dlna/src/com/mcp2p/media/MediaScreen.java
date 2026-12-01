@@ -740,7 +740,7 @@ public final class MediaScreen {
             }
             LinearLayout txt = new LinearLayout(a);
             txt.setOrientation(LinearLayout.VERTICAL);
-            TextView back = text("‹  Mediateca", 14, MUTED, false);
+            TextView back = text(TELEGRAM ? "‹  Telegram" : "‹  Mediateca", 14, MUTED, false);
             back.setPadding(dp(14), dp(6), dp(14), dp(6));
             back.setFocusable(true);
             back.setClickable(true);

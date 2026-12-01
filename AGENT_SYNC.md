@@ -38,6 +38,8 @@
 
 ## 4. Historial de versiones (Claude)
 
+- 1.19.3-beta4 (versionCode 104, Claude): título del reproductor a 42 sp, también en el reproductor VLC de la Mediateca (arriba a la izquierda, sigue a los controles); en la ficha de Telegram el botón de volver dice «‹ Telegram». Pendiente de prueba en la Vontar.
+
 - 1.19.3-beta3 (versionCode 103, Claude): nombres de los enlaces del FC Barcelona con canal, calidad y proveedor (p. ej. «DAZN LaLiga · 720p», «DAZN LA LIGA 1 · FHD · New Era»).
 
 - 1.19.3-beta2 (versionCode 102, Claude): la lista FC Barcelona no da error sin partidos: se crea «FC Barcelona (sin eventos)» con 0 enlaces. Si la página no responde, se conserva la lista anterior.
@@ -67,6 +69,19 @@
 **Propósito:** Cada agente que modifique el proyecto debe anotar aquí sus cambios, indicando la versión y versionCode a la que corresponden.
 
 ---
+
+## 6. Limpieza de repositorio (versión 1.19.2-beta1, versionCode 97)
+
+| Acción | Qué se eliminó | Espacio liberado |
+|--------|---------------|------------------|
+| APKs antiguos en `build/` | Versiones 1.9.6 y 1.9.7 (34 archivos) | ~3 GB |
+| `jadx.log` | Log de descompilación jadx | ~232 KB |
+
+**APKs conservados:** `clon-signed.apk` y todas las versiones 1.19.x (1.19.1, 1.19.2-beta1/2/3, 1.19.3-beta1/2/3).
+
+---
+
+## 7. Pendiente (requiere cambios en smali o configuración de servidor)
 
 ### Nota
 El encabezado original decía «Versión actual: 1.9.6-beta20». La versión actual está en la sección 3.
