@@ -30,13 +30,14 @@
 
 ## 3. Estado actual
 
-- Última versión publicada: **1.19.1** (versionCode 96), commit 1044fa84. Anterior: 1.9.7 (versionCode 94).
-- Siguiente publicación: **1.19.2**.
-- Siguiente beta: **1.19.2-beta1** (versionCode 97).
+- Última versión publicada: **1.19.3** (versionCode 106), etiqueta `v1.19.3`. Anterior: 1.19.2, 1.19.1 (versionCode 96).
+- Siguiente beta: **1.19.4-beta1** (versionCode 107).
 
 ---
 
 ## 4. Historial de versiones (Claude)
+
+- 1.19.3 (versionCode 106, Claude): versión final. Incluye todas las betas 1.19.3-beta1…beta5 (búsqueda Telegram/Mediateca, título del reproductor a 40 sp, FC Barcelona manual, iconos y banner HD, caché de Telegram 1 h). Publicada como release estable con `build/McP2P-v1.19.3.apk`.
 
 - 1.19.3-beta5 (versionCode 105, Claude): caché de fuentes de la Mediateca de 6 h a 1 h; al abrir la app se vuelve a bajar la lista de Telegram (MediaScreen.refreshTelegramCache). Pendiente de prueba en la Vontar.
 

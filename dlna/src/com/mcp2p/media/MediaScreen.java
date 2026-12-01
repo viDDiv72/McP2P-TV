@@ -177,7 +177,7 @@ public final class MediaScreen {
     /** Películas de Telegram (lista de archive.org). Solo 4K, 1080p y 720p; agrupadas por película. */
     static List<Catalog.Movie> telegramMovies(Context c) {
         java.util.LinkedHashMap<String, Catalog.Movie> out = new java.util.LinkedHashMap<>();
-        for (String[] e : telegramEntries(c)) {
+        for (String[] e : telegramEntries(c, false)) {
             String t = e[0];
             if (!TG_QUALITY.matcher(t).find()) continue;
             String name = TG_TAGS.matcher(t).replaceAll("").trim();
@@ -206,13 +206,22 @@ public final class MediaScreen {
     /** Entradas {título, enlace, póster} del M3U de archive.org. Sin red usa la copia guardada. */
     /** Al abrir la app: vuelve a bajar la lista de Telegram (se guarda para usarla sin red). */
     public static void refreshTelegramCache(Context c) {
-        telegramEntries(c);
+        telegramEntries(c, true);
     }
 
-    static List<String[]> telegramEntries(Context c) {
+    /** Películas de Telegram ya resueltas en TMDB (id de la lista → ficha con detalles). Vive mientras la app. */
+    static final java.util.concurrent.ConcurrentHashMap<Long, Catalog.Movie> TG_DETAILS =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Vigencia de la copia local de la lista de Telegram: si es más reciente, no se descarga otra vez. */
+    static final long TG_LIST_FRESH_MS = 1L * 3600 * 1000;
+
+    static List<String[]> telegramEntries(Context c, boolean forceNet) {
         List<String[]> out = new ArrayList<>();
         java.io.File cache = new java.io.File(c.getCacheDir(), "telegram-peliculas.m3u");
-        String text = httpGetText(TG_SOURCE);
+        boolean fresh = !forceNet && cache.isFile()
+                && System.currentTimeMillis() - cache.lastModified() < TG_LIST_FRESH_MS;
+        String text = fresh ? null : httpGetText(TG_SOURCE); // fresca: se lee la copia guardada, sin red
         try {
             if (text != null) {
                 try (java.io.FileOutputStream o = new java.io.FileOutputStream(cache)) {
@@ -905,7 +914,8 @@ public final class MediaScreen {
             exec(io, () -> {
                 try {
                     // El póster de la lista es el de TMDB: se busca por título y se elige la película con ese mismo póster
-                    Catalog.Movie t = null;
+                    Catalog.Movie t = TG_DETAILS.get(m.id); // ya resuelta en esta sesión: sin red
+                    final boolean known = t != null;
                     for (int page = 1; page <= 2 && t == null; page++) {
                         for (Catalog.Movie c : cat.search(m.title, page)) {
                             boolean samePoster = c.poster != null && m.poster != null && m.poster.endsWith(c.poster);
@@ -920,7 +930,10 @@ public final class MediaScreen {
                     }
                     if (t == null) Log.i(TAG, "TMDB: sin coincidencia para «" + m.title + "» (" + m.year + ")");
                     if (t != null) {
-                        cat.details(t);
+                        if (!known) {
+                            cat.details(t);
+                            TG_DETAILS.put(m.id, t);
+                        }
                         m.overview = t.overview;
                         m.runtime = t.runtime;
                         m.genres.clear();

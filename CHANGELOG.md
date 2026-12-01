@@ -16,6 +16,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Numeració
 
 | Versión | versionCode | Estado | Resumen |
 |---|---|---|---|
+| [1.19.3](#1193) | 106 | Estable | Título del reproductor a la derecha (40 sp) en Telegram y Mediateca, búsqueda en Telegram, caché de Telegram de 1 h, iconos y banner HD, lista FC Barcelona manual |
 | [1.9.2](#192--2026-11-24) | 43 | Estable | Mediateca con Recientes y Favoritas, listas por carpetas, favoritos rápidos, carátulas en caché, estabilidad de reproducción |
 | [1.9.1](#191--2026-11-23) | 35 | Estable | Hilos de la Mediateca, arranque más rápido |
 | [1.9.0](#190--2026-11-23) | 34 | Anterior | Diseño limpio en TV, Mediateca con Peerflix/Torrentio en castellano, precarga |
@@ -26,6 +27,20 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Numeració
 | [1.6.0](#160--2026-11-22) | 22 | Estable | Enviar canales a la TVBox por DLNA |
 | [1.5.6-tvfix](#156-tvfix--2026-11-22) | 21 | Estable | Arreglo de las carpetas en TV |
 | [1.5.6-original](#156-original) | 20 | Referencia | App original sin modificar (punto de partida del clon) |
+
+---
+
+## [1.19.3] · 2026-12-01
+versionCode 106 · **Estable**. Betas 1.19.3-beta1…beta5 como historial.
+
+### Añadido
+- Búsqueda en Telegram (filtra la lista por texto) y en Mediateca (incluye películas sin fuentes en castellano).
+- Título de la película en el reproductor, a la derecha y a 40 sp, en Telegram (media3) y Mediateca (VLC).
+- Icono de la app y banner de TV en alta definición.
+
+### Cambiado
+- La lista FC Barcelona automática se ha quitado; la carga el usuario a mano.
+- La lista de Telegram se reutiliza durante 1 h y se actualiza al abrir la app.
 
 ---
 

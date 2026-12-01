@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 
 /**
  * Partidos del FC Barcelona de agendas-deportivas.win/buscador: día, hora, partido y enlaces acestream.
- * Se guarda como lista «FC Barcelona» y se actualiza cada 6 h (y con el botón Actualizar).
+ * Desactivada: la lista la carga el usuario a mano (ver check).
  */
 final class BarcelonaSync {
     static final String PAGE = "https://agendas-deportivas.win/buscador/";
@@ -26,28 +26,22 @@ final class BarcelonaSync {
 
     private BarcelonaSync() {}
 
-    /** true si creó o actualizó la lista. */
+    /**
+     * La lista FC Barcelona ya no se descarga ni se actualiza: el usuario la carga a mano.
+     * Solo borra las copias que quedaron de versiones anteriores (mismo origen SOURCE).
+     * Siempre devuelve false (no se ha creado ni actualizado ninguna lista).
+     */
     static boolean check(Context c, boolean force) {
         try {
-            long now = System.currentTimeMillis();
-            if (!force && now - HomeScreen.prefs(c).getLong("barca_at", 0) < EVERY_MS) return false;
-            String html = HomeScreen.TvOnline.download(PAGE);
-            if (html == null) return false;
-            ArrayList<Object> entries = parse(html);
-            Long id = findId(c);
-            if (id != null) HomeScreen.deletePlaylist(c, id);
-            Class<?> s3 = Class.forName("S3.a");
-            // Sin partidos: la lista existe igualmente, con 0 enlaces y el nombre «(sin eventos)»
-            String name = entries.isEmpty() ? NAME + " (sin eventos)" : NAME;
-            long nid = (Long) s3.getMethod("e", Context.class, String.class, String.class, long.class)
-                    .invoke(null, c, name, SOURCE, 0L);
-            if (!entries.isEmpty()) s3.getMethod("a", Context.class, long.class, ArrayList.class).invoke(null, c, nid, entries);
-            HomeScreen.prefs(c).edit().putLong("barca_at", now).apply();
-            return true;
+            for (int i = 0; i < 20; i++) {
+                Long id = findId(c);
+                if (id == null) break;
+                HomeScreen.deletePlaylist(c, id);
+            }
         } catch (Throwable t) {
-            Log.w("Mcp2pHome", "No se pudo actualizar FC Barcelona", t);
-            return false;
+            Log.w("Mcp2pHome", "No se pudo borrar la lista FC Barcelona antigua", t);
         }
+        return false;
     }
 
     static ArrayList<Object> parse(String html) throws ReflectiveOperationException {

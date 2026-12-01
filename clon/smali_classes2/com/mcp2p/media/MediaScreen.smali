@@ -52,6 +52,19 @@
 
 .field static final TEXT:I = -0x110f08
 
+.field static final TG_DETAILS:Ljava/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/ConcurrentHashMap<",
+            "Ljava/lang/Long;",
+            "Lcom/mcp2p/media/Catalog$Movie;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field static final TG_LIST_FRESH_MS:J = 0x36ee80L
+
 .field static final TG_QUALITY:Ljava/util/regex/Pattern;
 
 .field static final TG_SOURCE:Ljava/lang/String; = "https://archive.org/download/cajab/cajab.txt"
@@ -149,6 +162,13 @@
     move-result-object v0
 
     sput-object v0, Lcom/mcp2p/media/MediaScreen;->TG_TAGS:Ljava/util/regex/Pattern;
+
+    .line 213
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    sput-object v0, Lcom/mcp2p/media/MediaScreen;->TG_DETAILS:Ljava/util/concurrent/ConcurrentHashMap;
 
     return-void
 .end method
@@ -254,7 +274,7 @@
 
     const/4 v0, 0x0
 
-    .line 254
+    .line 263
     :try_start_0
     new-instance v1, Ljava/net/URL;
 
@@ -270,23 +290,23 @@
 
     const/16 v2, 0x61a8
 
-    .line 255
+    .line 264
     :try_start_1
     invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
     const v2, 0x88b8
 
-    .line 256
+    .line 265
     invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 257
+    .line 266
     const-string v2, "User-Agent"
 
     const-string v3, "Mcp2p"
 
     invoke-virtual {v1, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 258
+    .line 267
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v2
@@ -299,20 +319,20 @@
 
     if-eqz v1, :cond_0
 
-    .line 273
+    .line 282
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_0
     return-object v0
 
-    .line 259
+    .line 268
     :cond_1
     :try_start_2
     new-instance v2, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v2}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 260
+    .line 269
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v3
@@ -321,11 +341,11 @@
 
     const/16 v4, 0x4000
 
-    .line 261
+    .line 270
     :try_start_3
     new-array v4, v4, [B
 
-    .line 263
+    .line 272
     :cond_2
     invoke-virtual {v3, v4}, Ljava/io/InputStream;->read([B)I
 
@@ -337,10 +357,10 @@
 
     const/4 v6, 0x0
 
-    .line 264
+    .line 273
     invoke-virtual {v2, v4, v6, v5}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
-    .line 265
+    .line 274
     invoke-virtual {v2}, Ljava/io/ByteArrayOutputStream;->size()I
 
     move-result v5
@@ -353,7 +373,7 @@
 
     if-eqz v3, :cond_3
 
-    .line 267
+    .line 276
     :try_start_4
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
     :try_end_4
@@ -362,7 +382,7 @@
     :cond_3
     if-eqz v1, :cond_4
 
-    .line 273
+    .line 282
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_4
@@ -371,11 +391,11 @@
     :cond_5
     if-eqz v3, :cond_6
 
-    .line 267
+    .line 276
     :try_start_5
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
 
-    .line 268
+    .line 277
     :cond_6
     const-string v3, "UTF-8"
 
@@ -387,7 +407,7 @@
 
     if-eqz v1, :cond_7
 
-    .line 273
+    .line 282
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_7
@@ -398,7 +418,7 @@
 
     if-eqz v3, :cond_8
 
-    .line 260
+    .line 269
     :try_start_6
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
     :try_end_6
@@ -428,7 +448,7 @@
 
     move-object v1, v0
 
-    .line 270
+    .line 279
     :goto_1
     :try_start_8
     const-string v3, "Mcp2pMedia"
@@ -453,7 +473,7 @@
 
     if-eqz v1, :cond_9
 
-    .line 273
+    .line 282
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_9
@@ -466,7 +486,7 @@
 
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 274
+    .line 283
     :cond_a
     throw p0
 .end method
@@ -474,7 +494,7 @@
 .method public static install(Landroid/app/Activity;)V
     .locals 3
 
-    .line 279
+    .line 288
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getApplication()Landroid/app/Application;
 
@@ -482,7 +502,7 @@
 
     invoke-static {v0}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->install(Landroid/app/Application;)V
 
-    .line 280
+    .line 289
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v0
@@ -508,15 +528,15 @@
     :cond_0
     sput-boolean v1, Lcom/mcp2p/media/MediaScreen;->TELEGRAM:Z
 
-    .line 281
+    .line 290
     new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen;
 
     invoke-direct {v0, p0}, Lcom/mcp2p/media/MediaScreen$Screen;-><init>(Landroid/app/Activity;)V
 
-    .line 282
+    .line 291
     invoke-virtual {v0}, Lcom/mcp2p/media/MediaScreen$Screen;->show()V
 
-    .line 283
+    .line 292
     invoke-virtual {p0}, Landroid/app/Activity;->getApplication()Landroid/app/Application;
 
     move-result-object v1
@@ -534,7 +554,7 @@
     :catchall_0
     move-exception p0
 
-    .line 285
+    .line 294
     const-string v0, "Mcp2pMedia"
 
     const-string v1, "No se pudo montar la Mediateca nueva; se mantiene la original"
@@ -911,21 +931,23 @@
 .end method
 
 .method public static refreshTelegramCache(Landroid/content/Context;)V
-    .locals 0
+    .locals 1
+
+    const/4 v0, 0x1
 
     .line 209
-    invoke-static {p0}, Lcom/mcp2p/media/MediaScreen;->telegramEntries(Landroid/content/Context;)Ljava/util/List;
+    invoke-static {p0, v0}, Lcom/mcp2p/media/MediaScreen;->telegramEntries(Landroid/content/Context;Z)Ljava/util/List;
 
     return-void
 .end method
 
-.method static telegramEntries(Landroid/content/Context;)Ljava/util/List;
+.method static telegramEntries(Landroid/content/Context;Z)Ljava/util/List;
     .locals 8
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
             "Landroid/content/Context;",
-            ")",
+            "Z)",
             "Ljava/util/List<",
             "[",
             "Ljava/lang/String;",
@@ -933,12 +955,12 @@
         }
     .end annotation
 
-    .line 213
+    .line 220
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 214
+    .line 221
     new-instance v1, Ljava/io/File;
 
     invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
@@ -949,21 +971,55 @@
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 215
-    const-string p0, "https://archive.org/download/cajab/cajab.txt"
+    const/4 p0, 0x0
 
-    invoke-static {p0}, Lcom/mcp2p/media/MediaScreen;->httpGetText(Ljava/lang/String;)Ljava/lang/String;
+    if-nez p1, :cond_0
 
-    move-result-object p0
+    .line 222
+    invoke-virtual {v1}, Ljava/io/File;->isFile()Z
 
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    .line 223
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    invoke-virtual {v1}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v4
+
+    sub-long/2addr v2, v4
+
+    const-wide/32 v4, 0x36ee80
+
+    cmp-long p1, v2, v4
+
+    if-gez p1, :cond_0
+
+    move-object p1, p0
+
+    goto :goto_0
+
+    .line 224
+    :cond_0
+    const-string p1, "https://archive.org/download/cajab/cajab.txt"
+
+    invoke-static {p1}, Lcom/mcp2p/media/MediaScreen;->httpGetText(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    :goto_0
     const/4 v2, 0x0
 
-    .line 217
+    .line 226
     const-string v3, "UTF-8"
 
-    if-eqz p0, :cond_0
+    if-eqz p1, :cond_1
 
-    .line 218
+    .line 227
     :try_start_0
     new-instance v4, Ljava/io/FileOutputStream;
 
@@ -971,9 +1027,9 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_4
 
-    .line 219
+    .line 228
     :try_start_1
-    invoke-virtual {p0, v3}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+    invoke-virtual {p1, v3}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object v1
 
@@ -981,24 +1037,24 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 220
+    .line 229
     :try_start_2
     invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_4
 
-    goto :goto_3
+    goto :goto_4
 
     :catchall_0
     move-exception v1
 
-    .line 218
+    .line 227
     :try_start_3
     invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    goto :goto_0
+    goto :goto_1
 
     :catchall_1
     move-exception v3
@@ -1006,23 +1062,23 @@
     :try_start_4
     invoke-virtual {v1, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_0
+    :goto_1
     throw v1
 
-    .line 221
-    :cond_0
+    .line 230
+    :cond_1
     invoke-virtual {v1}, Ljava/io/File;->isFile()Z
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_3
 
-    .line 222
+    .line 231
     new-instance v4, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v4}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 223
+    .line 232
     new-instance v5, Ljava/io/FileInputStream;
 
     invoke-direct {v5, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
@@ -1031,50 +1087,50 @@
 
     const/16 v1, 0x4000
 
-    .line 224
+    .line 233
     :try_start_5
     new-array v1, v1, [B
 
-    .line 226
-    :goto_1
+    .line 235
+    :goto_2
     invoke-virtual {v5, v1}, Ljava/io/FileInputStream;->read([B)I
 
     move-result v6
 
     const/4 v7, -0x1
 
-    if-eq v6, v7, :cond_1
+    if-eq v6, v7, :cond_2
 
     invoke-virtual {v4, v1, v2, v6}, Ljava/io/ByteArrayOutputStream;->write([BII)V
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_2
 
-    goto :goto_1
+    goto :goto_2
 
-    .line 227
-    :cond_1
+    .line 236
+    :cond_2
     :try_start_6
     invoke-virtual {v5}, Ljava/io/FileInputStream;->close()V
 
-    .line 228
+    .line 237
     invoke-virtual {v4, v3}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-result-object p1
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_4
 
-    goto :goto_3
+    goto :goto_4
 
     :catchall_2
     move-exception v1
 
-    .line 223
+    .line 232
     :try_start_7
     invoke-virtual {v5}, Ljava/io/FileInputStream;->close()V
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_3
 
-    goto :goto_2
+    goto :goto_3
 
     :catchall_3
     move-exception v3
@@ -1082,7 +1138,7 @@
     :try_start_8
     invoke-virtual {v1, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_2
+    :goto_3
     throw v1
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_4
@@ -1090,154 +1146,152 @@
     :catchall_4
     move-exception v1
 
-    .line 231
+    .line 240
     const-string v3, "Mcp2pMedia"
 
     const-string v4, "No se pudo guardar o leer la lista de Telegram"
 
     invoke-static {v3, v4, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :cond_2
-    :goto_3
-    if-nez p0, :cond_3
-
-    goto :goto_6
-
-    .line 235
     :cond_3
+    :goto_4
+    if-nez p1, :cond_4
+
+    goto :goto_7
+
+    .line 244
+    :cond_4
     const-string v1, "\n"
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    invoke-virtual {p1, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
-    move-result-object p0
+    move-result-object p1
 
-    array-length v1, p0
+    array-length v1, p1
 
-    const/4 v3, 0x0
+    move-object v3, p0
 
     move-object v4, v3
 
-    move-object v5, v4
+    :goto_5
+    if-ge v2, v1, :cond_9
 
-    :goto_4
-    if-ge v2, v1, :cond_8
+    aget-object v5, p1, v2
 
-    aget-object v6, p0, v2
-
-    .line 236
-    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 237
-    const-string v7, "#EXTINF"
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_6
-
-    const/16 v4, 0x2c
-
-    .line 238
-    invoke-virtual {v6, v4}, Ljava/lang/String;->lastIndexOf(I)I
-
-    move-result v4
-
-    const/4 v5, 0x1
-
-    add-int/2addr v4, v5
-
-    invoke-virtual {v6, v4}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v4
-
-    .line 239
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_4
-
-    const-string v4, "Pel\u00edcula"
-
-    .line 240
-    :cond_4
-    const-string v7, "tvg-logo=\"([^\"]*)\""
-
-    invoke-static {v7}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v6}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v6
-
-    .line 241
-    invoke-virtual {v6}, Ljava/util/regex/Matcher;->find()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_5
-
-    invoke-virtual {v6, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    .line 245
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v5
 
-    goto :goto_5
+    .line 246
+    const-string v6, "#EXTINF"
 
+    invoke-virtual {v5, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_7
+
+    const/16 v3, 0x2c
+
+    .line 247
+    invoke-virtual {v5, v3}, Ljava/lang/String;->lastIndexOf(I)I
+
+    move-result v3
+
+    const/4 v4, 0x1
+
+    add-int/2addr v3, v4
+
+    invoke-virtual {v5, v3}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 248
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_5
+
+    const-string v3, "Pel\u00edcula"
+
+    .line 249
     :cond_5
-    move-object v5, v3
+    const-string v6, "tvg-logo=\"([^\"]*)\""
 
-    goto :goto_5
+    invoke-static {v6}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
-    .line 242
-    :cond_6
-    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+    move-result-object v6
 
-    move-result v7
+    invoke-virtual {v6, v5}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
-    if-nez v7, :cond_7
+    move-result-object v5
 
-    const-string v7, "#"
+    .line 250
+    invoke-virtual {v5}, Ljava/util/regex/Matcher;->find()Z
 
-    invoke-virtual {v6, v7}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    move-result v6
 
-    move-result v7
+    if-eqz v6, :cond_6
 
-    if-nez v7, :cond_7
-
-    if-eqz v4, :cond_7
-
-    .line 243
-    filled-new-array {v4, v6, v5}, [Ljava/lang/String;
+    invoke-virtual {v5, v4}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v4
 
-    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    goto :goto_6
+
+    :cond_6
+    move-object v4, p0
+
+    goto :goto_6
+
+    .line 251
+    :cond_7
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :cond_8
+
+    const-string v6, "#"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_8
+
+    if-eqz v3, :cond_8
+
+    .line 252
+    filled-new-array {v3, v5, v4}, [Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    move-object v3, p0
 
     move-object v4, v3
 
-    move-object v5, v4
-
-    :cond_7
-    :goto_5
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_4
-
     :cond_8
     :goto_6
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_5
+
+    :cond_9
+    :goto_7
     return-object v0
 .end method
 
 .method static telegramMovies(Landroid/content/Context;)Ljava/util/List;
-    .locals 12
+    .locals 13
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1254,8 +1308,10 @@
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
+    const/4 v1, 0x0
+
     .line 180
-    invoke-static {p0}, Lcom/mcp2p/media/MediaScreen;->telegramEntries(Landroid/content/Context;)Ljava/util/List;
+    invoke-static {p0, v1}, Lcom/mcp2p/media/MediaScreen;->telegramEntries(Landroid/content/Context;Z)Ljava/util/List;
 
     move-result-object p0
 
@@ -1266,217 +1322,215 @@
     :goto_0
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v1
+    move-result v2
 
-    if-eqz v1, :cond_5
+    if-eqz v2, :cond_5
 
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v2
 
-    check-cast v1, [Ljava/lang/String;
-
-    const/4 v2, 0x0
+    check-cast v2, [Ljava/lang/String;
 
     .line 181
-    aget-object v2, v1, v2
+    aget-object v3, v2, v1
 
     .line 182
-    sget-object v3, Lcom/mcp2p/media/MediaScreen;->TG_QUALITY:Ljava/util/regex/Pattern;
+    sget-object v4, Lcom/mcp2p/media/MediaScreen;->TG_QUALITY:Ljava/util/regex/Pattern;
 
-    invoke-virtual {v3, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    invoke-virtual {v4, v3}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-virtual {v3}, Ljava/util/regex/Matcher;->find()Z
+    invoke-virtual {v4}, Ljava/util/regex/Matcher;->find()Z
 
-    move-result v3
+    move-result v4
 
-    if-nez v3, :cond_0
+    if-nez v4, :cond_0
 
     goto :goto_0
 
     .line 183
     :cond_0
-    sget-object v3, Lcom/mcp2p/media/MediaScreen;->TG_TAGS:Ljava/util/regex/Pattern;
+    sget-object v4, Lcom/mcp2p/media/MediaScreen;->TG_TAGS:Ljava/util/regex/Pattern;
 
-    invoke-virtual {v3, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    invoke-virtual {v4, v3}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
-    move-result-object v3
+    move-result-object v4
 
-    const-string v4, ""
+    const-string v5, ""
 
-    invoke-virtual {v3, v4}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v5}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
 
     .line 184
-    const-string v5, "\\s*\\(\\d{4}\\).*$"
+    const-string v6, "\\s*\\(\\d{4}\\).*$"
 
-    invoke-virtual {v3, v5, v4}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v6, v5}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
 
     .line 185
-    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v4
+    move-result v5
 
-    if-eqz v4, :cond_1
+    if-eqz v5, :cond_1
 
-    move-object v3, v2
+    move-object v4, v3
 
     .line 186
     :cond_1
-    sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    sget-object v5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object v4
-
-    .line 187
-    invoke-virtual {v0, v4}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v4, v5}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object v5
 
-    check-cast v5, Lcom/mcp2p/media/Catalog$Movie;
+    .line 187
+    invoke-virtual {v0, v5}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    const/4 v6, 0x1
+    move-result-object v6
 
-    const/4 v7, 0x2
+    check-cast v6, Lcom/mcp2p/media/Catalog$Movie;
 
-    if-nez v5, :cond_3
+    const/4 v7, 0x1
+
+    const/4 v8, 0x2
+
+    if-nez v6, :cond_3
 
     .line 189
-    new-instance v5, Lcom/mcp2p/media/Catalog$Movie;
+    new-instance v6, Lcom/mcp2p/media/Catalog$Movie;
 
-    invoke-direct {v5}, Lcom/mcp2p/media/Catalog$Movie;-><init>()V
+    invoke-direct {v6}, Lcom/mcp2p/media/Catalog$Movie;-><init>()V
 
     .line 190
-    invoke-virtual {v4}, Ljava/lang/String;->hashCode()I
+    invoke-virtual {v5}, Ljava/lang/String;->hashCode()I
 
-    move-result v8
+    move-result v9
 
-    int-to-long v8, v8
+    int-to-long v9, v9
 
-    const-wide/32 v10, 0x7fffffff
+    const-wide/32 v11, 0x7fffffff
 
-    and-long/2addr v8, v10
+    and-long/2addr v9, v11
 
-    const-wide/32 v10, 0x3b9aca00
+    const-wide/32 v11, 0x3b9aca00
 
-    add-long/2addr v8, v10
+    add-long/2addr v9, v11
 
-    iput-wide v8, v5, Lcom/mcp2p/media/Catalog$Movie;->id:J
+    iput-wide v9, v6, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
     .line 191
-    iput-object v3, v5, Lcom/mcp2p/media/Catalog$Movie;->title:Ljava/lang/String;
+    iput-object v4, v6, Lcom/mcp2p/media/Catalog$Movie;->title:Ljava/lang/String;
 
     .line 192
-    aget-object v3, v1, v7
+    aget-object v4, v2, v8
 
-    iput-object v3, v5, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
+    iput-object v4, v6, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
 
     .line 193
-    iput-boolean v6, v5, Lcom/mcp2p/media/Catalog$Movie;->detailed:Z
+    iput-boolean v7, v6, Lcom/mcp2p/media/Catalog$Movie;->detailed:Z
 
     .line 194
-    const-string v3, "Pel\u00edcula de la lista Telegram."
+    const-string v4, "Pel\u00edcula de la lista Telegram."
 
-    iput-object v3, v5, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
+    iput-object v4, v6, Lcom/mcp2p/media/Catalog$Movie;->overview:Ljava/lang/String;
 
     .line 195
-    const-string v3, "\\((\\d{4})\\)"
+    const-string v4, "\\((\\d{4})\\)"
 
-    invoke-static {v3}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    invoke-static {v4}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-virtual {v3, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    invoke-virtual {v4, v3}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
-    move-result-object v3
+    move-result-object v4
 
     .line 196
-    invoke-virtual {v3}, Ljava/util/regex/Matcher;->find()Z
+    invoke-virtual {v4}, Ljava/util/regex/Matcher;->find()Z
 
-    move-result v8
+    move-result v9
 
-    if-eqz v8, :cond_2
+    if-eqz v9, :cond_2
 
-    invoke-virtual {v3, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    invoke-virtual {v4, v7}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    invoke-static {v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
-    move-result v3
+    move-result v4
 
-    iput v3, v5, Lcom/mcp2p/media/Catalog$Movie;->year:I
+    iput v4, v6, Lcom/mcp2p/media/Catalog$Movie;->year:I
 
     .line 197
     :cond_2
-    invoke-virtual {v0, v4, v5}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v5, v6}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 198
-    sget-object v3, Lcom/mcp2p/media/MediaScreen;->TG_VERSIONS:Ljava/util/Map;
+    sget-object v4, Lcom/mcp2p/media/MediaScreen;->TG_VERSIONS:Ljava/util/Map;
 
-    iget-wide v8, v5, Lcom/mcp2p/media/Catalog$Movie;->id:J
+    iget-wide v9, v6, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
-    invoke-static {v8, v9}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    invoke-static {v9, v10}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    move-result-object v4
+    move-result-object v5
 
-    new-instance v8, Ljava/util/ArrayList;
+    new-instance v9, Ljava/util/ArrayList;
 
-    invoke-direct {v8}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v9}, Ljava/util/ArrayList;-><init>()V
 
-    invoke-interface {v3, v4, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v4, v5, v9}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 200
     :cond_3
-    iget-object v3, v5, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
+    iget-object v4, v6, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
 
-    if-nez v3, :cond_4
+    if-nez v4, :cond_4
 
-    aget-object v3, v1, v7
+    aget-object v4, v2, v8
 
-    if-eqz v3, :cond_4
+    if-eqz v4, :cond_4
 
-    iput-object v3, v5, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
+    iput-object v4, v6, Lcom/mcp2p/media/Catalog$Movie;->poster:Ljava/lang/String;
 
     .line 201
     :cond_4
-    sget-object v3, Lcom/mcp2p/media/MediaScreen;->TG_VERSIONS:Ljava/util/Map;
+    sget-object v4, Lcom/mcp2p/media/MediaScreen;->TG_VERSIONS:Ljava/util/Map;
 
-    iget-wide v4, v5, Lcom/mcp2p/media/Catalog$Movie;->id:J
+    iget-wide v5, v6, Lcom/mcp2p/media/Catalog$Movie;->id:J
 
-    invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    invoke-static {v5, v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v5
+
+    invoke-interface {v4, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v4
 
-    invoke-interface {v3, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    check-cast v4, Ljava/util/List;
 
-    move-result-object v3
+    aget-object v5, v2, v7
 
-    check-cast v3, Ljava/util/List;
+    aget-object v2, v2, v8
 
-    aget-object v4, v1, v6
+    filled-new-array {v3, v5, v2}, [Ljava/lang/String;
 
-    aget-object v1, v1, v7
+    move-result-object v2
 
-    filled-new-array {v2, v4, v1}, [Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-interface {v3, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v4, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto/16 :goto_0
 
