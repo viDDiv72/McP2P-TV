@@ -204,6 +204,11 @@ public final class MediaScreen {
     }
 
     /** Entradas {título, enlace, póster} del M3U de archive.org. Sin red usa la copia guardada. */
+    /** Al abrir la app: vuelve a bajar la lista de Telegram (se guarda para usarla sin red). */
+    public static void refreshTelegramCache(Context c) {
+        telegramEntries(c);
+    }
+
     static List<String[]> telegramEntries(Context c) {
         List<String[]> out = new ArrayList<>();
         java.io.File cache = new java.io.File(c.getCacheDir(), "telegram-peliculas.m3u");
@@ -590,7 +595,7 @@ public final class MediaScreen {
             if (v == null) return null;
             try {
                 String[] p = v.split(":");
-                if (System.currentTimeMillis() - Long.parseLong(p[1]) > 6 * 3600 * 1000L) return null;
+                if (System.currentTimeMillis() - Long.parseLong(p[1]) > 1 * 3600 * 1000L) return null; // 1 h: datos recientes sin recargar todo
                 return Integer.parseInt(p[0]);
             } catch (Exception e) {
                 return null;

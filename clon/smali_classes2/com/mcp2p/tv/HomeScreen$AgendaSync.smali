@@ -22,7 +22,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 346
+    .line 347
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -33,7 +33,7 @@
 
     move-object/from16 v0, p0
 
-    .line 352
+    .line 353
     const-string v1, "https://telegra.ph/Agenda-deportiva-la-flotilla-"
 
     const/4 v2, 0x0
@@ -47,7 +47,7 @@
 
     const-wide/16 v5, 0x0
 
-    .line 353
+    .line 354
     const-string v7, "agenda_at"
 
     if-nez p1, :cond_0
@@ -71,7 +71,7 @@
 
     return v2
 
-    .line 355
+    .line 356
     :cond_0
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
@@ -81,7 +81,7 @@
 
     const/4 v10, 0x5
 
-    .line 356
+    .line 357
     invoke-virtual {v8, v10, v9}, Ljava/util/Calendar;->add(II)V
 
     move v9, v2
@@ -93,7 +93,7 @@
 
     if-ge v9, v12, :cond_3
 
-    .line 358
+    .line 359
     sget-object v13, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     const-string v14, "%02d-%02d"
@@ -135,7 +135,7 @@
 
     move-result-object v5
 
-    .line 359
+    .line 360
     sget-object v6, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     const-string v13, "Lista %02d/%02d/%d"
@@ -148,7 +148,7 @@
 
     move-result-object v14
 
-    .line 360
+    .line 361
     invoke-virtual {v8, v15}, Ljava/util/Calendar;->get(I)I
 
     move-result v16
@@ -175,12 +175,12 @@
 
     move-result-object v2
 
-    .line 359
+    .line 360
     invoke-static {v6, v13, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 361
+    .line 362
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -199,7 +199,7 @@
 
     if-eqz v6, :cond_2
 
-    .line 362
+    .line 363
     const-string v13, "acestream://"
 
     invoke-virtual {v6, v13}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -208,19 +208,19 @@
 
     if-eqz v13, :cond_2
 
-    .line 363
+    .line 364
     invoke-static {v6}, Lcom/mcp2p/tv/HomeScreen$AgendaSync;->parse(Ljava/lang/String;)Ljava/util/ArrayList;
 
     move-result-object v6
 
-    .line 364
+    .line 365
     invoke-virtual {v6}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v13
 
     if-nez v13, :cond_2
 
-    .line 365
+    .line 366
     new-instance v11, Ljava/lang/StringBuilder;
 
     invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
@@ -239,14 +239,14 @@
 
     if-eqz v11, :cond_1
 
-    .line 366
+    .line 367
     invoke-virtual {v11}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v13
 
     invoke-static {v0, v13, v14}, Lcom/mcp2p/tv/HomeScreen;->deletePlaylist(Landroid/content/Context;J)V
 
-    .line 367
+    .line 368
     :cond_1
     const-string v11, "S3.a"
 
@@ -254,7 +254,7 @@
 
     move-result-object v11
 
-    .line 368
+    .line 369
     const-string v13, "e"
 
     new-array v12, v12, [Ljava/lang/Class;
@@ -293,7 +293,7 @@
 
     move-result-object v5
 
-    .line 369
+    .line 370
     invoke-static/range {v18 .. v19}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v13
@@ -310,10 +310,10 @@
 
     check-cast v2, Ljava/lang/Long;
 
-    .line 368
+    .line 369
     invoke-virtual {v2}, Ljava/lang/Long;->longValue()J
 
-    .line 370
+    .line 371
     const-string v12, "a"
 
     new-array v13, v15, [Ljava/lang/Class;
@@ -349,7 +349,7 @@
     :cond_2
     move/from16 v2, v20
 
-    .line 374
+    .line 375
     :goto_1
     invoke-virtual {v8, v10, v2}, Ljava/util/Calendar;->add(II)V
 
@@ -364,10 +364,10 @@
     :cond_3
     move/from16 v17, v2
 
-    .line 376
+    .line 377
     invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen$AgendaSync;->pruneOld(Landroid/content/Context;)V
 
-    .line 377
+    .line 378
     invoke-static {v0}, Lcom/mcp2p/tv/HomeScreen;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -396,7 +396,7 @@
 
     move/from16 v17, v2
 
-    .line 380
+    .line 381
     :goto_2
     const-string v1, "Mcp2pHome"
 
@@ -415,7 +415,7 @@
         }
     .end annotation
 
-    .line 414
+    .line 415
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object p0
@@ -430,7 +430,7 @@
 
     move-result-object p0
 
-    .line 417
+    .line 418
     :try_start_0
     invoke-interface {p0}, Landroid/database/Cursor;->moveToFirst()Z
 
@@ -440,7 +440,7 @@
 
     if-nez p1, :cond_0
 
-    .line 420
+    .line 421
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
     const/4 p0, 0x0
@@ -450,7 +450,7 @@
     :cond_0
     const/4 p1, 0x0
 
-    .line 418
+    .line 419
     :try_start_1
     invoke-interface {p0, p1}, Landroid/database/Cursor;->getLong(I)J
 
@@ -462,7 +462,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 420
+    .line 421
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
     return-object p1
@@ -472,7 +472,7 @@
 
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
 
-    .line 421
+    .line 422
     throw p1
 .end method
 
@@ -495,12 +495,12 @@
         }
     .end annotation
 
-    .line 426
+    .line 427
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 427
+    .line 428
     const-string v1, "W3.c"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -515,12 +515,12 @@
 
     const/4 v4, 0x0
 
-    .line 437
+    .line 438
     invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v7
 
-    .line 427
+    .line 428
     aput-object v3, v2, v4
 
     const-class v3, Ljava/lang/String;
@@ -563,7 +563,7 @@
 
     move-result-object v1
 
-    .line 429
+    .line 430
     const-string v2, "(?s)<p>(.*?)</p>"
 
     invoke-static {v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -574,7 +574,7 @@
 
     move-result-object p0
 
-    .line 430
+    .line 431
     const-string v2, ""
 
     move-object v3, v2
@@ -583,7 +583,7 @@
 
     move-object v13, v12
 
-    .line 431
+    .line 432
     :cond_0
     :goto_0
     invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
@@ -592,7 +592,7 @@
 
     if-eqz v5, :cond_7
 
-    .line 432
+    .line 433
     invoke-virtual {p0, v4}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v5
@@ -611,7 +611,7 @@
 
     move-result-object v6
 
-    .line 433
+    .line 434
     const-string v5, "acestream://"
 
     invoke-virtual {v6, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -620,7 +620,7 @@
 
     if-eqz v5, :cond_4
 
-    .line 434
+    .line 435
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -683,12 +683,12 @@
 
     move-result-object v5
 
-    .line 435
+    .line 436
     invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v5
 
-    .line 436
+    .line 437
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
     move-result v8
@@ -697,7 +697,7 @@
 
     const-string v5, "Evento"
 
-    .line 437
+    .line 438
     :cond_3
     const-string v10, "Agenda"
 
@@ -719,7 +719,7 @@
 
     goto :goto_0
 
-    .line 438
+    .line 439
     :cond_4
     const-string v5, "(?s).*\\d{2}:\\d{2}\\s*\\|.*"
 
@@ -737,7 +737,7 @@
 
     goto/16 :goto_0
 
-    .line 440
+    .line 441
     :cond_5
     const-string v5, "\ud83d\udcfa"
 
@@ -747,7 +747,7 @@
 
     if-eqz v8, :cond_6
 
-    .line 441
+    .line 442
     invoke-virtual {v6, v5, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v5
@@ -764,7 +764,7 @@
 
     goto/16 :goto_0
 
-    .line 442
+    .line 443
     :cond_6
     const-string v5, "\ud83c\udd9a"
 
@@ -790,7 +790,7 @@
         }
     .end annotation
 
-    .line 387
+    .line 388
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v0
@@ -799,37 +799,37 @@
 
     const/4 v2, 0x0
 
-    .line 388
+    .line 389
     invoke-virtual {v0, v1, v2}, Ljava/util/Calendar;->set(II)V
 
     const/16 v1, 0xc
 
-    .line 389
+    .line 390
     invoke-virtual {v0, v1, v2}, Ljava/util/Calendar;->set(II)V
 
     const/16 v1, 0xd
 
-    .line 390
+    .line 391
     invoke-virtual {v0, v1, v2}, Ljava/util/Calendar;->set(II)V
 
     const/16 v1, 0xe
 
-    .line 391
+    .line 392
     invoke-virtual {v0, v1, v2}, Ljava/util/Calendar;->set(II)V
 
     const/4 v1, -0x3
 
     const/4 v3, 0x5
 
-    .line 392
+    .line 393
     invoke-virtual {v0, v3, v1}, Ljava/util/Calendar;->add(II)V
 
-    .line 393
+    .line 394
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 394
+    .line 395
     invoke-static {p0}, Lcom/mcp2p/tv/HomeScreen;->db(Landroid/content/Context;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object v4
@@ -846,7 +846,7 @@
 
     move-result-object v4
 
-    .line 397
+    .line 398
     :cond_0
     :goto_0
     :try_start_0
@@ -858,7 +858,7 @@
 
     const/4 v5, 0x1
 
-    .line 398
+    .line 399
     invoke-interface {v4, v5}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
     move-result-object v6
@@ -875,15 +875,15 @@
 
     move-result-object v6
 
-    .line 399
+    .line 400
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v7
 
-    .line 400
+    .line 401
     invoke-virtual {v7}, Ljava/util/Calendar;->clear()V
 
-    .line 401
+    .line 402
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v8
@@ -894,7 +894,7 @@
 
     invoke-virtual {v7, v5, v8}, Ljava/util/Calendar;->set(II)V
 
-    .line 402
+    .line 403
     aget-object v8, v6, v2
 
     invoke-static {v8}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -907,7 +907,7 @@
 
     invoke-virtual {v7, v9, v8}, Ljava/util/Calendar;->set(II)V
 
-    .line 403
+    .line 404
     aget-object v5, v6, v5
 
     invoke-static {v5}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -916,7 +916,7 @@
 
     invoke-virtual {v7, v3, v5}, Ljava/util/Calendar;->set(II)V
 
-    .line 404
+    .line 405
     invoke-virtual {v7, v0}, Ljava/util/Calendar;->before(Ljava/lang/Object;)Z
 
     move-result v5
@@ -937,11 +937,11 @@
 
     goto :goto_0
 
-    .line 407
+    .line 408
     :cond_1
     invoke-interface {v4}, Landroid/database/Cursor;->close()V
 
-    .line 409
+    .line 410
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -973,17 +973,17 @@
     :catchall_0
     move-exception p0
 
-    .line 407
+    .line 408
     invoke-interface {v4}, Landroid/database/Cursor;->close()V
 
-    .line 408
+    .line 409
     throw p0
 .end method
 
 .method static unescape(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
-    .line 450
+    .line 451
     const-string v0, "&amp;"
 
     const-string v1, "&"
@@ -1012,7 +1012,7 @@
 
     const-string v1, "\""
 
-    .line 451
+    .line 452
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0

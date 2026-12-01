@@ -254,7 +254,7 @@
 
     const/4 v0, 0x0
 
-    .line 249
+    .line 254
     :try_start_0
     new-instance v1, Ljava/net/URL;
 
@@ -270,23 +270,23 @@
 
     const/16 v2, 0x61a8
 
-    .line 250
+    .line 255
     :try_start_1
     invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
     const v2, 0x88b8
 
-    .line 251
+    .line 256
     invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 252
+    .line 257
     const-string v2, "User-Agent"
 
     const-string v3, "Mcp2p"
 
     invoke-virtual {v1, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 253
+    .line 258
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v2
@@ -299,20 +299,20 @@
 
     if-eqz v1, :cond_0
 
-    .line 268
+    .line 273
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_0
     return-object v0
 
-    .line 254
+    .line 259
     :cond_1
     :try_start_2
     new-instance v2, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v2}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 255
+    .line 260
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v3
@@ -321,11 +321,11 @@
 
     const/16 v4, 0x4000
 
-    .line 256
+    .line 261
     :try_start_3
     new-array v4, v4, [B
 
-    .line 258
+    .line 263
     :cond_2
     invoke-virtual {v3, v4}, Ljava/io/InputStream;->read([B)I
 
@@ -337,10 +337,10 @@
 
     const/4 v6, 0x0
 
-    .line 259
+    .line 264
     invoke-virtual {v2, v4, v6, v5}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
-    .line 260
+    .line 265
     invoke-virtual {v2}, Ljava/io/ByteArrayOutputStream;->size()I
 
     move-result v5
@@ -353,7 +353,7 @@
 
     if-eqz v3, :cond_3
 
-    .line 262
+    .line 267
     :try_start_4
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
     :try_end_4
@@ -362,7 +362,7 @@
     :cond_3
     if-eqz v1, :cond_4
 
-    .line 268
+    .line 273
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_4
@@ -371,11 +371,11 @@
     :cond_5
     if-eqz v3, :cond_6
 
-    .line 262
+    .line 267
     :try_start_5
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
 
-    .line 263
+    .line 268
     :cond_6
     const-string v3, "UTF-8"
 
@@ -387,7 +387,7 @@
 
     if-eqz v1, :cond_7
 
-    .line 268
+    .line 273
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_7
@@ -398,7 +398,7 @@
 
     if-eqz v3, :cond_8
 
-    .line 255
+    .line 260
     :try_start_6
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
     :try_end_6
@@ -428,7 +428,7 @@
 
     move-object v1, v0
 
-    .line 265
+    .line 270
     :goto_1
     :try_start_8
     const-string v3, "Mcp2pMedia"
@@ -453,7 +453,7 @@
 
     if-eqz v1, :cond_9
 
-    .line 268
+    .line 273
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_9
@@ -466,7 +466,7 @@
 
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 269
+    .line 274
     :cond_a
     throw p0
 .end method
@@ -474,7 +474,7 @@
 .method public static install(Landroid/app/Activity;)V
     .locals 3
 
-    .line 274
+    .line 279
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getApplication()Landroid/app/Application;
 
@@ -482,7 +482,7 @@
 
     invoke-static {v0}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->install(Landroid/app/Application;)V
 
-    .line 275
+    .line 280
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v0
@@ -508,15 +508,15 @@
     :cond_0
     sput-boolean v1, Lcom/mcp2p/media/MediaScreen;->TELEGRAM:Z
 
-    .line 276
+    .line 281
     new-instance v0, Lcom/mcp2p/media/MediaScreen$Screen;
 
     invoke-direct {v0, p0}, Lcom/mcp2p/media/MediaScreen$Screen;-><init>(Landroid/app/Activity;)V
 
-    .line 277
+    .line 282
     invoke-virtual {v0}, Lcom/mcp2p/media/MediaScreen$Screen;->show()V
 
-    .line 278
+    .line 283
     invoke-virtual {p0}, Landroid/app/Activity;->getApplication()Landroid/app/Application;
 
     move-result-object v1
@@ -534,7 +534,7 @@
     :catchall_0
     move-exception p0
 
-    .line 280
+    .line 285
     const-string v0, "Mcp2pMedia"
 
     const-string v1, "No se pudo montar la Mediateca nueva; se mantiene la original"
@@ -910,6 +910,15 @@
     return-object v1
 .end method
 
+.method public static refreshTelegramCache(Landroid/content/Context;)V
+    .locals 0
+
+    .line 209
+    invoke-static {p0}, Lcom/mcp2p/media/MediaScreen;->telegramEntries(Landroid/content/Context;)Ljava/util/List;
+
+    return-void
+.end method
+
 .method static telegramEntries(Landroid/content/Context;)Ljava/util/List;
     .locals 8
     .annotation system Ldalvik/annotation/Signature;
@@ -924,12 +933,12 @@
         }
     .end annotation
 
-    .line 208
+    .line 213
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 209
+    .line 214
     new-instance v1, Ljava/io/File;
 
     invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
@@ -940,7 +949,7 @@
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 210
+    .line 215
     const-string p0, "https://archive.org/download/cajab/cajab.txt"
 
     invoke-static {p0}, Lcom/mcp2p/media/MediaScreen;->httpGetText(Ljava/lang/String;)Ljava/lang/String;
@@ -949,12 +958,12 @@
 
     const/4 v2, 0x0
 
-    .line 212
+    .line 217
     const-string v3, "UTF-8"
 
     if-eqz p0, :cond_0
 
-    .line 213
+    .line 218
     :try_start_0
     new-instance v4, Ljava/io/FileOutputStream;
 
@@ -962,7 +971,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_4
 
-    .line 214
+    .line 219
     :try_start_1
     invoke-virtual {p0, v3}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
@@ -972,7 +981,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 215
+    .line 220
     :try_start_2
     invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
     :try_end_2
@@ -983,7 +992,7 @@
     :catchall_0
     move-exception v1
 
-    .line 213
+    .line 218
     :try_start_3
     invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
     :try_end_3
@@ -1000,7 +1009,7 @@
     :goto_0
     throw v1
 
-    .line 216
+    .line 221
     :cond_0
     invoke-virtual {v1}, Ljava/io/File;->isFile()Z
 
@@ -1008,12 +1017,12 @@
 
     if-eqz v4, :cond_2
 
-    .line 217
+    .line 222
     new-instance v4, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v4}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 218
+    .line 223
     new-instance v5, Ljava/io/FileInputStream;
 
     invoke-direct {v5, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
@@ -1022,11 +1031,11 @@
 
     const/16 v1, 0x4000
 
-    .line 219
+    .line 224
     :try_start_5
     new-array v1, v1, [B
 
-    .line 221
+    .line 226
     :goto_1
     invoke-virtual {v5, v1}, Ljava/io/FileInputStream;->read([B)I
 
@@ -1042,12 +1051,12 @@
 
     goto :goto_1
 
-    .line 222
+    .line 227
     :cond_1
     :try_start_6
     invoke-virtual {v5}, Ljava/io/FileInputStream;->close()V
 
-    .line 223
+    .line 228
     invoke-virtual {v4, v3}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -1059,7 +1068,7 @@
     :catchall_2
     move-exception v1
 
-    .line 218
+    .line 223
     :try_start_7
     invoke-virtual {v5}, Ljava/io/FileInputStream;->close()V
     :try_end_7
@@ -1081,7 +1090,7 @@
     :catchall_4
     move-exception v1
 
-    .line 226
+    .line 231
     const-string v3, "Mcp2pMedia"
 
     const-string v4, "No se pudo guardar o leer la lista de Telegram"
@@ -1094,7 +1103,7 @@
 
     goto :goto_6
 
-    .line 230
+    .line 235
     :cond_3
     const-string v1, "\n"
 
@@ -1115,12 +1124,12 @@
 
     aget-object v6, p0, v2
 
-    .line 231
+    .line 236
     invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v6
 
-    .line 232
+    .line 237
     const-string v7, "#EXTINF"
 
     invoke-virtual {v6, v7}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -1131,7 +1140,7 @@
 
     const/16 v4, 0x2c
 
-    .line 233
+    .line 238
     invoke-virtual {v6, v4}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result v4
@@ -1148,7 +1157,7 @@
 
     move-result-object v4
 
-    .line 234
+    .line 239
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
@@ -1157,7 +1166,7 @@
 
     const-string v4, "Pel\u00edcula"
 
-    .line 235
+    .line 240
     :cond_4
     const-string v7, "tvg-logo=\"([^\"]*)\""
 
@@ -1169,7 +1178,7 @@
 
     move-result-object v6
 
-    .line 236
+    .line 241
     invoke-virtual {v6}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v7
@@ -1187,7 +1196,7 @@
 
     goto :goto_5
 
-    .line 237
+    .line 242
     :cond_6
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
@@ -1205,7 +1214,7 @@
 
     if-eqz v4, :cond_7
 
-    .line 238
+    .line 243
     filled-new-array {v4, v6, v5}, [Ljava/lang/String;
 
     move-result-object v4

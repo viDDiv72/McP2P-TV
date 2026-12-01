@@ -38,6 +38,8 @@
 
 ## 4. Historial de versiones (Claude)
 
+- 1.19.3-beta5 (versionCode 105, Claude): caché de fuentes de la Mediateca de 6 h a 1 h; al abrir la app se vuelve a bajar la lista de Telegram (MediaScreen.refreshTelegramCache). Pendiente de prueba en la Vontar.
+
 - 1.19.3-beta4 (versionCode 104, Claude): título del reproductor a 42 sp, también en el reproductor VLC de la Mediateca (arriba a la izquierda, sigue a los controles); en la ficha de Telegram el botón de volver dice «‹ Telegram». Pendiente de prueba en la Vontar.
 
 - 1.19.3-beta3 (versionCode 103, Claude): nombres de los enlaces del FC Barcelona con canal, calidad y proveedor (p. ej. «DAZN LaLiga · 720p», «DAZN LA LIGA 1 · FHD · New Era»).

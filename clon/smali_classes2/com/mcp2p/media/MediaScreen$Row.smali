@@ -40,13 +40,13 @@
 
     move-object/from16 v1, p1
 
-    .line 1397
+    .line 1402
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    .line 1398
+    .line 1403
     iput-object v1, v0, Lcom/mcp2p/media/MediaScreen$Row;->s:Lcom/mcp2p/media/MediaScreen$Screen;
 
-    .line 1399
+    .line 1404
     new-instance v2, Landroid/widget/LinearLayout;
 
     iget-object v3, v1, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
@@ -57,18 +57,18 @@
 
     const/16 v3, 0x10
 
-    .line 1400
+    .line 1405
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     const/4 v3, 0x1
 
-    .line 1401
+    .line 1406
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setFocusable(Z)V
 
-    .line 1402
+    .line 1407
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 1403
+    .line 1408
     iget-boolean v4, v1, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     const/high16 v6, 0x41400000    # 12.0f
@@ -145,17 +145,17 @@
 
     const v9, -0xebe9db
 
-    .line 1404
+    .line 1409
     invoke-virtual {v1, v9, v4, v7}, Lcom/mcp2p/media/MediaScreen$Screen;->states(III)Landroid/graphics/drawable/StateListDrawable;
 
     move-result-object v4
 
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1405
+    .line 1410
     invoke-static {v2}, Lcom/mcp2p/tv/TvFocus;->markOwnStyle(Landroid/view/View;)V
 
-    .line 1406
+    .line 1411
     iget-boolean v4, v1, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     const/high16 v7, 0x41480000    # 12.5f
@@ -184,12 +184,12 @@
 
     const/16 v12, 0x11
 
-    .line 1407
+    .line 1412
     invoke-virtual {v4, v12}, Landroid/widget/TextView;->setGravity(I)V
 
     const/high16 v12, 0x40c00000    # 6.0f
 
-    .line 1408
+    .line 1413
     invoke-virtual {v1, v12}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v13
@@ -202,7 +202,7 @@
 
     invoke-virtual {v4, v14, v13, v14, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1409
+    .line 1414
     new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
     iget-boolean v13, v1, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
@@ -227,17 +227,17 @@
 
     invoke-virtual {v2, v4, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1410
+    .line 1415
     new-instance v4, Landroid/widget/LinearLayout;
 
     iget-object v12, v1, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {v4, v12}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1411
+    .line 1416
     invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1412
+    .line 1417
     iget-boolean v12, v1, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v12, :cond_6
@@ -260,7 +260,7 @@
 
     invoke-virtual {v4, v12, v14, v13, v14}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1413
+    .line 1418
     iget-boolean v12, v1, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v12, :cond_7
@@ -279,18 +279,18 @@
 
     iput-object v12, v0, Lcom/mcp2p/media/MediaScreen$Row;->title:Landroid/widget/TextView;
 
-    .line 1414
+    .line 1419
     invoke-virtual {v12, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 1415
+    .line 1420
     sget-object v13, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v12, v13}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 1416
+    .line 1421
     invoke-virtual {v4, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1417
+    .line 1422
     iget-boolean v12, v1, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v12, :cond_8
@@ -309,27 +309,27 @@
 
     iput-object v7, v0, Lcom/mcp2p/media/MediaScreen$Row;->sub:Landroid/widget/TextView;
 
-    .line 1418
+    .line 1423
     invoke-virtual {v7, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 1419
+    .line 1424
     sget-object v12, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v7, v12}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     const/high16 v12, 0x40800000    # 4.0f
 
-    .line 1420
+    .line 1425
     invoke-virtual {v1, v12}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v13
 
     invoke-virtual {v7, v14, v13, v14, v14}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1421
+    .line 1426
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1422
+    .line 1427
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v13, 0x3f800000    # 1.0f
@@ -338,7 +338,7 @@
 
     invoke-virtual {v2, v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1423
+    .line 1428
     iget-boolean v4, v1, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v4, :cond_9
@@ -370,7 +370,7 @@
 
     const/high16 v6, 0x41000000    # 8.0f
 
-    .line 1424
+    .line 1429
     invoke-virtual {v1, v6}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v7
@@ -393,19 +393,19 @@
 
     const/4 v6, 0x6
 
-    .line 1425
+    .line 1430
     invoke-virtual {v1, v5, v6}, Lcom/mcp2p/media/MediaScreen$Screen;->round(II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v5
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1426
+    .line 1431
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v5, v15, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1427
+    .line 1432
     iget-boolean v6, v1, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v6, :cond_b
@@ -419,25 +419,25 @@
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 1428
+    .line 1433
     invoke-virtual {v2, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1429
+    .line 1434
     new-instance v4, Landroid/widget/LinearLayout;
 
     iget-object v5, v1, Lcom/mcp2p/media/MediaScreen$Screen;->a:Landroid/app/Activity;
 
     invoke-direct {v4, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1430
+    .line 1435
     invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     const v5, 0x800005
 
-    .line 1431
+    .line 1436
     invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1432
+    .line 1437
     iget-boolean v5, v1, Lcom/mcp2p/media/MediaScreen$Screen;->tv:Z
 
     if-eqz v5, :cond_c
@@ -456,10 +456,10 @@
 
     iput-object v3, v0, Lcom/mcp2p/media/MediaScreen$Row;->seeds:Landroid/widget/TextView;
 
-    .line 1433
+    .line 1438
     invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1434
+    .line 1439
     invoke-virtual {v1, v10, v13, v9, v14}, Lcom/mcp2p/media/MediaScreen$Screen;->text(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v3
@@ -468,17 +468,17 @@
 
     const/high16 v0, 0x40000000    # 2.0f
 
-    .line 1435
+    .line 1440
     invoke-virtual {v1, v0}, Lcom/mcp2p/media/MediaScreen$Screen;->dp(F)I
 
     move-result v0
 
     invoke-virtual {v3, v14, v0, v14, v14}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1436
+    .line 1441
     invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1437
+    .line 1442
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     return-void
@@ -489,7 +489,7 @@
 .method bind(Lcom/mcp2p/media/Sources$Stream;)V
     .locals 8
 
-    .line 1441
+    .line 1446
     iget-object v0, p1, Lcom/mcp2p/media/Sources$Stream;->quality:Ljava/lang/String;
 
     const-string v1, "CINE"
@@ -505,13 +505,13 @@
     :cond_0
     iget-object v1, p1, Lcom/mcp2p/media/Sources$Stream;->quality:Ljava/lang/String;
 
-    .line 1442
+    .line 1447
     :goto_0
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Row;->q:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1444
+    .line 1449
     iget-object v0, p1, Lcom/mcp2p/media/Sources$Stream;->quality:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
@@ -602,7 +602,7 @@
 
     const v1, -0xb5b990
 
-    .line 1450
+    .line 1455
     :goto_2
     iget-object v3, p0, Lcom/mcp2p/media/MediaScreen$Row;->q:Landroid/widget/TextView;
 
@@ -616,12 +616,12 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1451
+    .line 1456
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Row;->q:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1452
+    .line 1457
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Row;->title:Landroid/widget/TextView;
 
     iget-boolean v1, p1, Lcom/mcp2p/media/Sources$Stream;->pack:Z
@@ -642,7 +642,7 @@
     :goto_3
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1453
+    .line 1458
     new-instance v0, Ljava/lang/StringBuilder;
 
     iget-boolean v1, p1, Lcom/mcp2p/media/Sources$Stream;->english:Z
@@ -659,7 +659,7 @@
     :goto_4
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 1454
+    .line 1459
     iget-boolean v1, p1, Lcom/mcp2p/media/Sources$Stream;->dualEnglish:Z
 
     if-eqz v1, :cond_6
@@ -678,7 +678,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1455
+    .line 1460
     :cond_6
     iget-wide v3, p1, Lcom/mcp2p/media/Sources$Stream;->size:J
 
@@ -686,7 +686,7 @@
 
     move-result-object v1
 
-    .line 1456
+    .line 1461
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -699,7 +699,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1457
+    .line 1462
     :cond_7
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Row;->s:Lcom/mcp2p/media/MediaScreen$Screen;
 
@@ -713,7 +713,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1458
+    .line 1463
     :cond_8
     iget-boolean v1, p1, Lcom/mcp2p/media/Sources$Stream;->pack:Z
 
@@ -729,7 +729,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1459
+    .line 1464
     :cond_9
     iget v1, p1, Lcom/mcp2p/media/Sources$Stream;->reachable:I
 
@@ -739,7 +739,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1460
+    .line 1465
     :cond_a
     iget-wide v3, p1, Lcom/mcp2p/media/Sources$Stream;->size:J
 
@@ -765,7 +765,7 @@
     :goto_5
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1461
+    .line 1466
     :cond_c
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Row;->rec:Landroid/widget/TextView;
 
@@ -781,7 +781,7 @@
     :goto_6
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 1462
+    .line 1467
     iget-object v1, p0, Lcom/mcp2p/media/MediaScreen$Row;->sub:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -790,7 +790,7 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1463
+    .line 1468
     iget-object v0, p1, Lcom/mcp2p/media/Sources$Stream;->acestream:Ljava/lang/String;
 
     if-eqz v0, :cond_e
@@ -805,7 +805,7 @@
 
     invoke-virtual {v0, v5}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1464
+    .line 1469
     :cond_e
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Row;->seeds:Landroid/widget/TextView;
 
@@ -825,7 +825,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1465
+    .line 1470
     iget-object v0, p0, Lcom/mcp2p/media/MediaScreen$Row;->seeds:Landroid/widget/TextView;
 
     iget v1, p1, Lcom/mcp2p/media/Sources$Stream;->seeds:I
@@ -842,7 +842,7 @@
     :goto_7
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1466
+    .line 1471
     iget-object p0, p0, Lcom/mcp2p/media/MediaScreen$Row;->seedsLbl:Landroid/widget/TextView;
 
     iget p1, p1, Lcom/mcp2p/media/Sources$Stream;->seeds:I

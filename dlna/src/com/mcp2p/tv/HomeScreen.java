@@ -264,6 +264,7 @@ public final class HomeScreen {
                     if (AgendaSync.check(c, force)) ok = true;
                     if (BarcelonaSync.check(c, force)) ok = true;
                     if (UrlLists.run(c, force)) ok = true;
+                    com.mcp2p.media.MediaScreen.refreshTelegramCache(c);
                 } catch (Throwable t) {
                     Log.w(TAG, "No se pudo actualizar tvonline", t);
                 } finally {

@@ -43,7 +43,7 @@
 .method static constructor <clinit>()V
     .locals 2
 
-    .line 1611
+    .line 1616
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -60,7 +60,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 1515
+    .line 1520
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -79,7 +79,7 @@
 
     goto/16 :goto_3
 
-    .line 1550
+    .line 1555
     :cond_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -89,7 +89,7 @@
 
     move-result-object v1
 
-    .line 1551
+    .line 1556
     const-string v2, "org.videolan.libvlc.MediaPlayer"
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -100,7 +100,7 @@
 
     return-object p0
 
-    .line 1552
+    .line 1557
     :cond_1
     const-string v2, "android."
 
@@ -128,7 +128,7 @@
 
     goto :goto_3
 
-    .line 1553
+    .line 1558
     :cond_2
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -141,7 +141,7 @@
 
     if-eq v1, v3, :cond_7
 
-    .line 1554
+    .line 1559
     invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
     move-result-object v3
@@ -154,7 +154,7 @@
 
     goto :goto_3
 
-    .line 1555
+    .line 1560
     :cond_3
     invoke-virtual {v1}, Ljava/lang/Class;->getDeclaredFields()[Ljava/lang/reflect/Field;
 
@@ -169,7 +169,7 @@
 
     aget-object v6, v3, v5
 
-    .line 1556
+    .line 1561
     invoke-virtual {v6}, Ljava/lang/reflect/Field;->getType()Ljava/lang/Class;
 
     move-result-object v7
@@ -185,11 +185,11 @@
     :cond_4
     const/4 v7, 0x1
 
-    .line 1558
+    .line 1563
     :try_start_0
     invoke-virtual {v6, v7}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 1559
+    .line 1564
     invoke-virtual {v6, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v6
@@ -213,7 +213,7 @@
 
     goto :goto_1
 
-    .line 1553
+    .line 1558
     :cond_6
     invoke-virtual {v1}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
@@ -233,7 +233,7 @@
 
     monitor-enter v0
 
-    .line 1521
+    .line 1526
     :try_start_0
     sget-boolean v1, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->installed:Z
 
@@ -246,10 +246,10 @@
     :cond_0
     const/4 v1, 0x1
 
-    .line 1522
+    .line 1527
     sput-boolean v1, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->installed:Z
 
-    .line 1523
+    .line 1528
     new-instance v1, Lcom/mcp2p/media/MediaScreen$PlayerTracker;
 
     invoke-direct {v1}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;-><init>()V
@@ -258,12 +258,12 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1524
+    .line 1529
     monitor-exit v0
 
     return-void
 
-    .line 1521
+    .line 1526
     :cond_1
     :goto_0
     monitor-exit v0
@@ -284,7 +284,7 @@
 .method static synthetic lambda$seekWhenPlaying$0(Landroid/app/Activity;Ljava/lang/String;)V
     .locals 2
 
-    .line 1582
+    .line 1587
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "Reanudando en "
@@ -315,7 +315,7 @@
 .method static synthetic lambda$seekWhenPlaying$1(Landroid/app/Activity;)V
     .locals 2
 
-    .line 1594
+    .line 1599
     const-string v0, "No se ha podido reanudar: empieza desde el principio"
 
     const/4 v1, 0x1
@@ -334,7 +334,7 @@
 
     move-wide/from16 v0, p2
 
-    .line 1572
+    .line 1577
     const-string v2, "setTime"
 
     const/4 v3, 0x0
@@ -350,18 +350,18 @@
 
     const-wide/16 v7, 0x1f4
 
-    .line 1573
+    .line 1578
     :try_start_0
     invoke-static {v7, v8}, Ljava/lang/Thread;->sleep(J)V
 
-    .line 1574
+    .line 1579
     invoke-static/range {p0 .. p1}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->player(J)Landroid/app/Activity;
 
     move-result-object v5
 
     if-eqz v5, :cond_6
 
-    .line 1575
+    .line 1580
     invoke-virtual {v5}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v7
@@ -376,7 +376,7 @@
 
     goto/16 :goto_3
 
-    .line 1576
+    .line 1581
     :cond_0
     invoke-static {v5}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->vlcPlayer(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -386,7 +386,7 @@
 
     goto/16 :goto_3
 
-    .line 1578
+    .line 1583
     :cond_1
     sget-object v8, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -414,7 +414,7 @@
 
     if-eqz v8, :cond_6
 
-    .line 1579
+    .line 1584
     invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v8
@@ -443,7 +443,7 @@
 
     if-lez v8, :cond_6
 
-    .line 1581
+    .line 1586
     sget-object v4, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     const-string v8, "%d:%02d"
@@ -476,7 +476,7 @@
 
     move-result-object v4
 
-    .line 1582
+    .line 1587
     sget-object v8, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->UI:Landroid/os/Handler;
 
     new-instance v9, Lcom/mcp2p/media/MediaScreen$PlayerTracker$0;
@@ -485,7 +485,7 @@
 
     invoke-virtual {v8, v9}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1583
+    .line 1588
     invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v4
@@ -512,7 +512,7 @@
 
     invoke-virtual {v4, v7, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1584
+    .line 1589
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -540,10 +540,10 @@
 
     if-ge v4, v9, :cond_5
 
-    .line 1587
+    .line 1592
     invoke-static {v14, v15}, Ljava/lang/Thread;->sleep(J)V
 
-    .line 1588
+    .line 1593
     invoke-virtual {v5}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v9
@@ -558,7 +558,7 @@
 
     goto :goto_2
 
-    .line 1589
+    .line 1594
     :cond_2
     invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -608,7 +608,7 @@
     :cond_5
     move-wide/from16 v16, v12
 
-    .line 1592
+    .line 1597
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -629,7 +629,7 @@
 
     invoke-static {v6, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1593
+    .line 1598
     invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -654,7 +654,7 @@
 
     invoke-virtual {v0, v7, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1594
+    .line 1599
     sget-object v0, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->UI:Landroid/os/Handler;
 
     new-instance v1, Lcom/mcp2p/media/MediaScreen$PlayerTracker$1;
@@ -676,7 +676,7 @@
 
     goto :goto_4
 
-    .line 1598
+    .line 1603
     :cond_7
     const-string v0, "No se retom\u00f3 el minuto: el reproductor no empez\u00f3 a tiempo"
 
@@ -686,7 +686,7 @@
 
     return-void
 
-    .line 1600
+    .line 1605
     :goto_4
     const-string v1, "No se pudo retomar el minuto"
 
@@ -698,12 +698,12 @@
 .method static player(J)Landroid/app/Activity;
     .locals 5
 
-    .line 1528
+    .line 1533
     sget-object v0, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->last:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_0
 
-    .line 1529
+    .line 1534
     sget-wide v1, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->lastAt:J
 
     const-wide/16 v3, 0x3e8
@@ -731,7 +731,7 @@
 .method static saveResume(Landroid/app/Activity;)V
     .locals 10
 
-    .line 1625
+    .line 1630
     sget-wide v0, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->nowMovie:J
 
     const-wide/16 v2, 0x0
@@ -742,7 +742,7 @@
 
     return-void
 
-    .line 1627
+    .line 1632
     :cond_0
     invoke-static {p0}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->vlcTime(Landroid/app/Activity;)J
 
@@ -752,7 +752,7 @@
 
     move-result-wide v6
 
-    .line 1628
+    .line 1633
     const-string v8, "mcp2p_media"
 
     const/4 v9, 0x0
@@ -769,7 +769,7 @@
 
     cmp-long v8, v4, v8
 
-    .line 1629
+    .line 1634
     const-string v9, "resume_"
 
     if-lez v8, :cond_2
@@ -801,7 +801,7 @@
 
     goto :goto_0
 
-    .line 1630
+    .line 1635
     :cond_2
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -815,7 +815,7 @@
 
     invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
-    .line 1631
+    .line 1636
     :goto_0
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
@@ -825,12 +825,12 @@
 .method static seekWhenPlaying(J)V
     .locals 4
 
-    .line 1569
+    .line 1574
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 1570
+    .line 1575
     new-instance v2, Ljava/lang/Thread;
 
     new-instance v3, Lcom/mcp2p/media/MediaScreen$PlayerTracker$2;
@@ -841,7 +841,7 @@
 
     invoke-direct {v2, v3, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1602
+    .line 1607
     invoke-virtual {v2}, Ljava/lang/Thread;->start()V
 
     return-void
@@ -850,7 +850,7 @@
 .method static vlcLength(Landroid/app/Activity;)J
     .locals 5
 
-    .line 1614
+    .line 1619
     invoke-static {p0}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->vlcPlayer(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -861,7 +861,7 @@
 
     return-wide v0
 
-    .line 1617
+    .line 1622
     :cond_0
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -901,7 +901,7 @@
 
     const/4 v0, 0x0
 
-    .line 1545
+    .line 1550
     invoke-static {p0, v0}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->findVlc(Ljava/lang/Object;I)Ljava/lang/Object;
 
     move-result-object p0
@@ -912,7 +912,7 @@
 .method static vlcTime(Landroid/app/Activity;)J
     .locals 5
 
-    .line 1534
+    .line 1539
     invoke-static {p0}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->vlcPlayer(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -923,7 +923,7 @@
 
     return-wide v0
 
-    .line 1537
+    .line 1542
     :cond_0
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -963,7 +963,7 @@
 .method public onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V
     .locals 0
 
-    .line 1646
+    .line 1651
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p0
@@ -980,14 +980,14 @@
 
     if-eqz p0, :cond_0
 
-    .line 1647
+    .line 1652
     new-instance p0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {p0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object p0, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->last:Ljava/lang/ref/WeakReference;
 
-    .line 1648
+    .line 1653
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide p0
@@ -1007,7 +1007,7 @@
 .method public onActivityPaused(Landroid/app/Activity;)V
     .locals 1
 
-    .line 1639
+    .line 1644
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p0
@@ -1026,10 +1026,10 @@
 
     const/4 p0, 0x0
 
-    .line 1640
+    .line 1645
     sput-boolean p0, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->playing:Z
 
-    .line 1641
+    .line 1646
     invoke-static {p1}, Lcom/mcp2p/media/MediaScreen$PlayerTracker;->saveResume(Landroid/app/Activity;)V
 
     :cond_0
@@ -1039,7 +1039,7 @@
 .method public onActivityResumed(Landroid/app/Activity;)V
     .locals 0
 
-    .line 1635
+    .line 1640
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p0
